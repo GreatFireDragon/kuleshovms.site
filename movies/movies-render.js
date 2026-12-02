@@ -158,9 +158,6 @@
     var url = esc(m.url || imdbUrl(m.imdb));
     var title = esc(m._t[state.lang]);
     var orig = state.lang === "ru" && m._t.en !== m._t.ru ? '<span class="movie-orig">' + esc(m._t.en) + "</span>" : "";
-    var genres = (m.season ? [] : m.genres || []).map(function (g) {
-      return '<button type="button" class="movie-genre" data-genre="' + esc(g) + '">' + esc(genreName(g)) + "</button>";
-    }).join("");
     var r = review(m);
     var n = m.stills || 0;
     var badges = (m.year ? '<span class="movie-badge">' + yearText(m) + "</span>" : "") +
@@ -179,7 +176,6 @@
         '<div class="movie-info">' +
           '<h3 class="movie-title"><a href="' + url + '" target="_blank" rel="noopener">' + title + "</a></h3>" +
           orig +
-          (genres ? '<div class="movie-genres">' + genres + "</div>" : "") +
           (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
           '<div class="movie-imdb"><a href="' + url + '" target="_blank" rel="noopener">IMDb ↗</a></div>' +
         "</div>" +
@@ -274,9 +270,7 @@
         "</button>" +
         '<div class="movie-info">' +
           '<h3 class="movie-title">' + title + "</h3>" +
-          '<span class="movie-orig">' + (p.show ? t.seasons(list.length) : t.packInfo(list.length)) + "</span>" +
           (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
-          '<span class="pack-hint">' + t.packHint + " ▸</span>" +
         "</div>" +
         '<div class="pack-panel" role="region" aria-label="' + title + '">' +
           '<div class="pack-panel-head"><span>' + (p.show ? "📺 " : "📦 ") + title + (y ? ' <span class="pack-years">' + y + "</span>" : "") + "</span>" +
