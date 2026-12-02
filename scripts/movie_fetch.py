@@ -113,7 +113,7 @@ def fetch(tt, n_stills):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="+")
-    ap.add_argument("--stills", type=int, default=5)
+    ap.add_argument("--stills", type=int, default=0)
     a = ap.parse_args()
     for tt in a.ids:
         print(json.dumps(fetch(tt, a.stills), ensure_ascii=False) + ",", flush=True)
