@@ -295,6 +295,7 @@ window.MOVIES = [
   {
     imdb: "tt0073629",
     title: { en: "The Rocky Horror Picture Show", ru: "Шоу ужасов Рокки Хоррора" },
+    review: "LET'S DO THE TIME WARP AGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN",
     year: 1975,
     genres: ["Comedy", "Horror", "Musical"],
     stills: 5,
