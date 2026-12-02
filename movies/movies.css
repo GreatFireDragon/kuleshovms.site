@@ -1,0 +1,247 @@
+/* Страница «Фильмы» */
+#movies-intro h1 {
+  margin-top: 0;
+  font-family: var(--heading-font);
+}
+
+#movies-intro .back {
+  margin-bottom: 0;
+}
+
+.movies-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--margin);
+  margin-top: var(--padding);
+}
+
+.movies-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px solid var(--sidebar-text-color);
+  border-radius: var(--round-borders);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 3px 3px 0 var(--sidebar-text-color);
+  font-family: var(--heading-font);
+  font-weight: bold;
+  transition: all 0.15s;
+}
+
+.movies-jump a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--sidebar-text-color);
+  text-decoration: none;
+}
+
+.movies-jump .count,
+.movies-cat .count {
+  font-family: var(--font);
+  font-weight: normal;
+  font-size: 0.8em;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--sidebar-background-color);
+  color: var(--content-background-color);
+}
+
+.movies-cat h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--sidebar-background-color);
+}
+
+.movies-cat .cat-note {
+  margin: 6px 0 var(--padding);
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.movies-cat:target {
+  outline: 3px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+/* сетка карточек */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--padding);
+}
+
+.movie-card {
+  --accent: var(--link-color);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid var(--sidebar-text-color);
+  border-radius: var(--round-borders);
+  box-shadow: 4px 4px 0 var(--sidebar-text-color);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.movie-card:hover {
+  transform: translate(-2px, -2px) rotate(-0.6deg);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.movies-cat.top .movie-card {
+  --accent: #c8901e;
+}
+
+/* постер или «VHS-кассета», если постера нет */
+.movie-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-bottom: 2px solid var(--sidebar-text-color);
+  background: #2a2119;
+  line-height: 0;
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-vhs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  line-height: 1.2;
+  text-align: center;
+  color: #fff3df;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, hsl(var(--hue) 45% 38%), hsl(calc(var(--hue) + 40) 50% 16%));
+}
+
+.movie-vhs::before,
+.movie-vhs::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #ffb347 0 14px, #e0533a 14px 28px, #3d3831 28px 42px);
+  opacity: 0.85;
+}
+
+.movie-vhs::before { top: 14px; }
+.movie-vhs::after { bottom: 14px; }
+
+.movie-vhs .vhs-title {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 1.15em;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  overflow-wrap: anywhere;
+}
+
+.movie-vhs .vhs-label {
+  margin-top: 8px;
+  font-size: 0.75em;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.movie-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f5c518;
+  color: #000;
+  font-family: var(--heading-font);
+  font-size: 0.7em;
+  font-weight: bold;
+  line-height: 1.3;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  padding: 10px;
+}
+
+.movie-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1em;
+  line-height: 1.25;
+}
+
+.movie-title a,
+.movie-title a:visited {
+  color: var(--text-color);
+}
+
+.movie-title a:hover {
+  color: var(--link-color);
+}
+
+.movie-year {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.movie-review {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.9em;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.movie-imdb {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.movie-imdb a,
+.movie-imdb a:visited {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f5c518;
+  color: #000;
+  font-family: var(--heading-font);
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
+.movie-imdb a:hover {
+  background: #000;
+  color: #f5c518;
+  text-decoration: none;
+}
+
+.movies-empty {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--margin);
+  }
+}

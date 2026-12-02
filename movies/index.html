@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title>Фильмы — Кулешов Михаил</title>
+    <meta
+      content="Фильмы, которые посмотрел Михаил Кулешов: прям заебатые и просто норм кинчик, со ссылками на IMDb и короткими отзывами."
+      name="description"
+    />
+    <link rel="canonical" href="https://kuleshovms.site/movies/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/Layout/sidebar.html?v=25"
+      as="fetch"
+      crossorigin="anonymous"
+      fetchpriority="high"
+    />
+    <link href="/style.css?v=25" rel="stylesheet" />
+    <link href="/fonts.css" rel="stylesheet" />
+    <link href="/crt.css?v=3" rel="stylesheet" />
+    <script src="/layout.js?v=29" defer fetchpriority="high"></script>
+    <link href="/movies/movies.css?v=1" rel="stylesheet" />
+    <!-- список фильмов редактируется в /movies/movies.js — при правке поднять ?v= -->
+    <script src="/movies/movies.js?v=1" defer></script>
+    <script src="/movies/movies-render.js?v=1" defer></script>
+  </head>
+  <body>
+    <a href="#content" id="skip-to-content-link">Skip to content</a>
+
+    <div class="layout">
+      <main id="content">
+        <noscript>Please enable JavaScript to view this website!</noscript>
+
+        <section id="movies-intro">
+          <h1>🎬 Кино, которое я посмотрел</h1>
+          <p>
+            Личный список без претензий на критику. Две полки: то, что прям
+            заебато и хочется советовать всем, и просто норм кинчик на вечер.
+            Клик по карточке — страница фильма на IMDb.
+          </p>
+          <div class="movies-jump">
+            <a href="#top">🔥 Заебатые <span class="count" data-count="top">0</span></a>
+            <a href="#ok">👍 Норм кинчик <span class="count" data-count="ok">0</span></a>
+          </div>
+          <p class="back"><a href="/">← назад к резюме</a></p>
+        </section>
+
+        <section class="movies-cat top" id="top">
+          <h2>🔥 Прям заебатые <span class="count" data-count="top">0</span></h2>
+          <p class="cat-note">Смотреть обязательно. Без вариантов.</p>
+          <div class="movie-grid"></div>
+        </section>
+
+        <section class="movies-cat ok" id="ok">
+          <h2>👍 Норм кинчик <span class="count" data-count="ok">0</span></h2>
+          <p class="cat-note">Не шедевр, но вечер не пропал.</p>
+          <div class="movie-grid"></div>
+        </section>
+      </main>
+    </div>
+    <div id="crt-overlay" aria-hidden="true"></div>
+  </body>
+</html>
