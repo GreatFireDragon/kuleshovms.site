@@ -23,10 +23,10 @@
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/crt.css?v=3" rel="stylesheet" />
     <script src="/layout.js?v=29" defer fetchpriority="high"></script>
-    <link href="/movies/movies.css?v=6" rel="stylesheet" />
+    <link href="/movies/movies.css?v=12" rel="stylesheet" />
     <!-- список фильмов редактируется в /movies/movies.js — при правке поднять ?v= -->
-    <script src="/movies/movies.js?v=9" defer></script>
-    <script src="/movies/movies-render.js?v=6" defer></script>
+    <script src="/movies/movies.js?v=13" defer></script>
+    <script src="/movies/movies-render.js?v=10" defer></script>
   </head>
   <body>
     <a href="#content" id="skip-to-content-link">Skip to content</a>
@@ -52,7 +52,6 @@
             <input type="search" id="movies-q" autocomplete="off" aria-label="Search" />
             <label><span id="lbl-genre">Genre</span><select id="movies-genre"></select></label>
             <label><span id="lbl-decade">Decade</span><select id="movies-decade"></select></label>
-            <label><span id="lbl-type">Type</span><select id="movies-type"></select></label>
             <label><span id="lbl-sort">Sort</span><select id="movies-sort"></select></label>
           </div>
           <div class="movies-status">
@@ -60,6 +59,17 @@
             <button type="button" id="movies-reset" hidden>Reset</button>
           </div>
           <div class="movie-grid" id="movie-grid"></div>
+        </section>
+
+        <section id="channels">
+          <h2 id="channels-title"></h2>
+          <p id="channels-text"></p>
+          <div id="channels-grid"></div>
+        </section>
+
+        <section id="heavy-list" hidden>
+          <h2 id="heavy-title"></h2>
+          <div class="movie-grid" id="heavy-grid"></div>
         </section>
 
         <dialog id="movie-shots" aria-labelledby="shots-title">

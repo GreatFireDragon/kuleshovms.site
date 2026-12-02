@@ -10,12 +10,15 @@
   var UI = {
     en: {
       title: "🎬 Movies & shows I've watched",
-      intro: "A personal list, no pretending to be a critic. Just stuff I think is worth your evening. Click a poster to see shots, click a pack to open it.",
+      intro: "A personal list, no pretending to be a critic. Just stuff I think is worth your evening. Click a pack or a show to see what's inside.",
       back: "← back to résumé",
       search: "Search…",
       genre: "Genre", decade: "Decade", sort: "Sort", type: "Type", all: "All",
-      types: { movie: "Movies", series: "Series" },
-      series: "Series", poster: "poster", still: "shot", top: "top",
+      types: { movie: "Movies", series: "Series", anime: "Anime", mult: "Cartoons" },
+      series: "Series", poster: "poster", still: "shot", top: "top", heavy: "heavy", anime: "Anime", mult: "Cartoon",
+      qheavy: "⚠ heavy", qcool: "✦ cool", qtop: "★ top",
+      season: function (n) { return "Season " + n; },
+      seasons: function (n) { return n + (n === 1 ? " season" : " seasons"); },
       shots: function (n) { return n + (n === 1 ? " shot" : " shots"); },
       prev: "Previous", next: "Next",
       sorts: { added: "Recently added", yearDesc: "Year: newest", yearAsc: "Year: oldest", az: "Title: A → Z", za: "Title: Z → A" },
@@ -26,15 +29,23 @@
       packInfo: function (n) { return n + (n === 1 ? " film" : " films"); },
       packHint: "click to open",
       close: "Close",
+      channelsTitle: "📺 What I grew up on",
+      channelsText: "YouTube channels that raised me. More to come.",
+      heavyTitle: "⚠ Heavy but important",
     },
     ru: {
       title: "🎬 Кино и сериалы, которые я посмотрел",
-      intro: "Личный список без претензий на критику. Просто то, на что не жалко вечера. Клик по постеру — кадры, клик по паку — что внутри.",
+      intro: "Личный список без претензий на критику. Просто то, на что не жалко вечера. Клик по паку или сериалу — что внутри.",
       back: "← назад к резюме",
       search: "Поиск…",
       genre: "Жанр", decade: "Десятилетие", sort: "Сортировка", type: "Тип", all: "Все",
-      types: { movie: "Фильмы", series: "Сериалы" },
-      series: "Сериал", poster: "постер", still: "кадр", top: "топ",
+      types: { movie: "Фильмы", series: "Сериалы", anime: "Аниме", mult: "Мульты" },
+      series: "Сериал", poster: "постер", still: "кадр", top: "топ", heavy: "тяжёлое", anime: "Аниме", mult: "Мульт",
+      qheavy: "⚠ тяжёлый", qcool: "✦ пиздатый", qtop: "★ охуенный",
+      season: function (n) { return "Сезон " + n; },
+      seasons: function (n) {
+        return n + (n % 10 === 1 && n % 100 !== 11 ? " сезон" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? " сезона" : " сезонов");
+      },
       shots: function (n) {
         return n + (n % 10 === 1 && n % 100 !== 11 ? " кадр" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? " кадра" : " кадров");
       },
@@ -50,6 +61,9 @@
       packInfo: function (n) { return UI.ru.count(n, n); },
       packHint: "нажми, чтобы открыть",
       close: "Закрыть",
+      channelsTitle: "📺 На чём я вырос",
+      channelsText: "Ютуб-каналы, на которых я вырос. Будет больше.",
+      heavyTitle: "⚠ Тяжёлые, но важные",
     },
   };
 
@@ -63,12 +77,28 @@
   }
   function movie(m) { return Object.assign({}, m, { _i: seq++, _t: titles(m.title) }); }
 
+  /* сериал с seasons превращается в пак сезонов */
+  function seasonPack(e) {
+    return Object.assign({}, e, {
+      pack: e.imdb,
+      show: true,
+      movies: e.seasons.map(function (y, i) {
+        return Object.assign({}, e, {
+          title: { en: UI.en.season(i + 1), ru: UI.ru.season(i + 1) },
+          season: i + 1, year: y[0], yearEnd: y[1], seasons: null, review: null, top: null,
+          img: e.imdb + "-s" + (i + 1),
+          url: imdbUrl(e.imdb) + "episodes/?season=" + (i + 1),
+        });
+      }),
+    });
+  }
   var entries = (window.MOVIES || []).map(function (e) {
+    if (e.seasons) e = seasonPack(e);
     if (!e.movies) return movie(e);
     var i = seq;
-    return { pack: e.pack, _i: i, _t: titles(e.title), review: e.review, top: e.top, movies: e.movies.map(movie) };
+    return { pack: e.pack, show: e.show, imdb: e.imdb, _i: i, _t: titles(e.title), review: e.review, top: e.top, heavy: e.heavy, movies: e.movies.map(movie) };
   });
-  var total = entries.reduce(function (n, e) { return n + (e.movies ? e.movies.length : 1); }, 0);
+  var total = entries.reduce(function (n, e) { return n + (e.movies && !e.show ? e.movies.length : 1); }, 0);
 
   var byId = {};
   function allMovies() {
@@ -111,10 +141,11 @@
       return '<span class="movie-vhs" style="--hue:' + hue(m._t.en) + '"><span class="vhs-title">' + esc(m._t[state.lang]) +
         '</span><span class="vhs-label">' + (m.year ? esc(m.year) + " · " : "") + "VHS</span></span>";
     }
-    var b = "posters/" + m.imdb;
+    var b = "posters/" + (m.img || m.imdb);
     return '<img class="blurimg" style="background-image:url(' + IMG + b + '-tiny.webp)" src="' + IMG + b + '-200.webp" srcset="' + srcset(b, [200, 400]) + '" sizes="' + sizes + '"' +
       ' alt="' + esc(m._t[state.lang] + (m.year ? " (" + m.year + ")" : "") + " — " + UI[state.lang].poster) + '"' +
-      (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" width="200" height="300" />';
+      (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" width="200" height="300" />' +
+      (m.season ? '<span class="movie-season">' + m.season + "</span>" : "");
   }
   function yearText(m) {
     if (!m.year) return "";
@@ -124,17 +155,17 @@
   function card(m, eager, sizes) {
     var t = UI[state.lang];
     byId[m.imdb] = m;
-    var url = esc(imdbUrl(m.imdb));
+    var url = esc(m.url || imdbUrl(m.imdb));
     var title = esc(m._t[state.lang]);
     var orig = state.lang === "ru" && m._t.en !== m._t.ru ? '<span class="movie-orig">' + esc(m._t.en) + "</span>" : "";
-    var genres = (m.genres || []).map(function (g) {
+    var genres = (m.season ? [] : m.genres || []).map(function (g) {
       return '<button type="button" class="movie-genre" data-genre="' + esc(g) + '">' + esc(genreName(g)) + "</button>";
     }).join("");
     var r = review(m);
     var n = m.stills || 0;
     var badges = (m.year ? '<span class="movie-badge">' + yearText(m) + "</span>" : "") +
-      (m.top ? '<span class="movie-top">★ ' + t.top + "</span>" : "") +
-      (m.type === "series" ? '<span class="movie-series">' + t.series + "</span>" : "");
+      tags(m, t) +
+      qualityBadge(m, t);
     var poster = posterImg(m, sizes || "(max-width: 600px) 46vw, 190px", eager);
     return (
       '<article class="movie-card' + (m.type === "series" ? " series" : "") + '">' +
@@ -144,7 +175,7 @@
               '<span class="shots-hint"><span class="shots-play">▶</span><span>' + t.shots(n) + "</span></span>" +
               '<span class="shots-chip">▶ ' + n + "</span>" +
             "</button>"
-          : '<a class="movie-poster" href="' + url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + poster + badges + "</a>") +
+          : '<div class="movie-poster">' + poster + badges + "</div>") +
         '<div class="movie-info">' +
           '<h3 class="movie-title"><a href="' + url + '" target="_blank" rel="noopener">' + title + "</a></h3>" +
           orig +
@@ -154,6 +185,25 @@
         "</div>" +
       "</article>"
     );
+  }
+
+  function kindsOf(m) {
+    var k = (m.tags || []).filter(function (x) { return ["series", "anime", "mult"].indexOf(x) >= 0; });
+    if (m.type === "series" && k.indexOf("series") < 0) k.unshift("series");
+    return k;
+  }
+  function qualityOf(m) {
+    return m.quality || (m.heavy ? "heavy" : m.top ? "top" : null);
+  }
+  function qualityBadge(m, t) {
+    var q = qualityOf(m);
+    return q ? '<span class="movie-quality q-' + q + '">' + esc(t["q" + q]) + "</span>" : "";
+  }
+  function tags(m, t, series) {
+    var h = kindsOf(m).map(function (k) {
+      return '<span class="movie-tag movie-kind">' + esc(t[k] || k) + "</span>";
+    }).join("");
+    return h ? '<span class="movie-tags">' + h + "</span>" : "";
   }
 
   function years(list) {
@@ -213,22 +263,23 @@
     var r = review(p);
     var y = years(list);
     return (
-      '<article class="movie-card pack" data-pack="' + esc(p.pack || p._i) + '" style="--n:' + list.length + ";--mcols:" + (list.length > 3 ? 2 : list.length) + '">' +
+      '<article class="movie-card pack' + (p.show ? " series" : "") + '" data-pack="' + esc(p.pack || p._i) + '" style="--n:' + Math.min(list.length, 5) + ";--mcols:" + (p.show ? Math.min(list.length, 3) : list.length > 3 ? 2 : list.length) + '">' +
         '<button type="button" class="pack-cover" aria-expanded="false" aria-label="' + title + '">' +
           layers +
           '<span class="pack-count">×' + list.length + "</span>" +
-          '<span class="pack-open-hint">📦 ' + t.packHint + "</span>" +
+          '<span class="pack-open-hint">' + (p.show ? "📺 " : "📦 ") + '' + t.packHint + "</span>" +
           (y ? '<span class="movie-badge">' + y + "</span>" : "") +
-          (p.top ? '<span class="movie-top">★ ' + t.top + "</span>" : "") +
+          tags(p, t) +
+          qualityBadge(p, t) +
         "</button>" +
         '<div class="movie-info">' +
           '<h3 class="movie-title">' + title + "</h3>" +
-          '<span class="movie-orig">' + t.packInfo(list.length) + "</span>" +
+          '<span class="movie-orig">' + (p.show ? t.seasons(list.length) : t.packInfo(list.length)) + "</span>" +
           (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
           '<span class="pack-hint">' + t.packHint + " ▸</span>" +
         "</div>" +
         '<div class="pack-panel" role="region" aria-label="' + title + '">' +
-          '<div class="pack-panel-head"><span>📦 ' + title + (y ? ' <span class="pack-years">' + y + "</span>" : "") + "</span>" +
+          '<div class="pack-panel-head"><span>' + (p.show ? "📺 " : "📦 ") + title + (y ? ' <span class="pack-years">' + y + "</span>" : "") + "</span>" +
             '<button type="button" class="pack-close" aria-label="' + t.close + '">✕</button></div>' +
           '<div class="pack-grid">' + list.map(function (m) { return card(m, false, "(max-width: 600px) 30vw, 150px"); }).join("") + "</div>" +
         "</div>" +
@@ -248,12 +299,13 @@
     $("#movies-title").textContent = t.title;
     $("#movies-text").textContent = t.intro;
     $("#movies-back").textContent = t.back;
+    var ct = $("#channels-title"); if (ct) ct.textContent = t.channelsTitle;
+    var cx = $("#channels-text"); if (cx) cx.textContent = t.channelsText;
     $("#movies-q").placeholder = t.search;
     $("#movies-reset").textContent = t.reset;
     $("#lbl-genre").textContent = t.genre;
     $("#lbl-decade").textContent = t.decade;
     $("#lbl-sort").textContent = t.sort;
-    $("#lbl-type").textContent = t.type;
 
     var genres = {};
     var decades = {};
@@ -265,12 +317,34 @@
     options($("#movies-genre"), [["", t.all]].concat(Object.keys(genres).map(function (g) { return [g, genreName(g)]; })
       .sort(function (a, b) { return a[1].localeCompare(b[1], state.lang); })), state.genre);
     options($("#movies-decade"), [["", t.all]].concat(Object.keys(decades).sort().reverse().map(function (d) { return [d, t.decadeLabel(d)]; })), state.decade);
-    options($("#movies-type"), [["", t.all], ["movie", t.types.movie], ["series", t.types.series]], state.type);
     options($("#movies-sort"), Object.keys(t.sorts).map(function (k) { return [k, t.sorts[k]]; }), state.sort);
 
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.lang === state.lang ? "true" : "false");
     });
+  }
+
+  function isHeavy(e) { return qualityOf(e) === "heavy"; }
+
+  function renderChannels() {
+    var grid = $("#channels-grid");
+    if (!grid) return;
+    var list = window.CHANNELS || [];
+    grid.innerHTML = list.map(function (c) {
+      var ct = titles(c.title);
+      var note = c.note ? (state.lang === "ru" ? c.note.ru || c.note.en : c.note.en || c.note.ru) : "";
+      var vids = (c.videos || []).map(function (v) {
+        return '<a class="yt-video" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener">' +
+          '<img src="' + IMG + esc(v.img) + '" alt="' + esc(v.title) + '" loading="lazy" decoding="async" />' +
+          '<span class="yt-title">' + esc(v.title) + "</span>" +
+        "</a>";
+      }).join("");
+      return '<div class="channel-group">' +
+        '<div class="channel-head"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(ct[state.lang]) + "</a>" +
+        (note ? '<span class="channel-note">' + esc(note) + "</span>" : "") + "</div>" +
+        '<div class="yt-videos">' + vids + "</div>" +
+      "</div>";
+    }).join("");
   }
 
   function renderList() {
@@ -279,7 +353,6 @@
     function match(m, packTitle) {
       if (state.genre && (m.genres || []).indexOf(state.genre) < 0) return false;
       if (state.decade && String(decadeOf(m)) !== state.decade) return false;
-      if (state.type && (m.type === "series" ? "series" : "movie") !== state.type) return false;
       if (q && (m._t.en + " " + m._t.ru + " " + (packTitle || "")).toLowerCase().indexOf(q) < 0) return false;
       return true;
     }
@@ -294,7 +367,7 @@
       var ms = e.movies.filter(function (m) { return match(m, pt); })
         .sort(function (a, b) { return (a.year || 0) - (b.year || 0); });
       if (!ms.length) return;
-      shown += ms.length;
+      shown += e.show ? 1 : ms.length;
       var ys = ms.map(function (m) { return m.year || 0; });
       list.push({ e: e, ms: ms, year: Math.min.apply(null, ys), yearMax: Math.max.apply(null, ys), title: e._t });
     });
@@ -308,11 +381,24 @@
     };
     list.sort(sorters[state.sort] || sorters.added);
 
+    var normal = [], heavy = [];
+    list.forEach(function (x) { (isHeavy(x.e) ? heavy : normal).push(x); });
+    shown = normal.reduce(function (n, x) { return n + (x.ms ? (x.e.show ? 1 : x.ms.length) : 1); }, 0) +
+      heavy.reduce(function (n, x) { return n + (x.ms ? (x.e.show ? 1 : x.ms.length) : 1); }, 0);
+
     $("#movies-count").textContent = t.count(shown, total);
-    $("#movies-reset").hidden = !(state.q || state.genre || state.decade || state.type);
-    $("#movie-grid").innerHTML = list.length
-      ? list.map(function (x, i) { return x.ms ? packCard(x.e, x.ms, i < 4) : card(x.e, i < 4); }).join("")
+    $("#movies-reset").hidden = !(state.q || state.genre || state.decade);
+    $("#movie-grid").innerHTML = normal.length
+      ? normal.map(function (x, i) { return x.ms ? packCard(x.e, x.ms, i < 4) : card(x.e, i < 4); }).join("")
       : '<p class="movies-empty">' + t.empty + "</p>";
+    var heavySection = $("#heavy-list");
+    if (heavySection) {
+      heavySection.hidden = !heavy.length;
+      if (heavy.length) {
+        $("#heavy-title").textContent = t.heavyTitle;
+        $("#heavy-grid").innerHTML = heavy.map(function (x, i) { return x.ms ? packCard(x.e, x.ms, false) : card(x.e, false); }).join("");
+      }
+    }
     watchPacks();
   }
 
@@ -343,7 +429,7 @@
     }
   }
 
-  function render() { renderControls(); renderList(); }
+  function render() { renderControls(); renderList(); renderChannels(); }
 
   /* Галерея кадров: картинки грузятся только при открытии */
   var shots = { m: null, i: 0, from: null };
@@ -417,9 +503,8 @@
     $("#movies-genre").addEventListener("change", function (e) { state.genre = e.target.value; renderList(); });
     $("#movies-decade").addEventListener("change", function (e) { state.decade = e.target.value; renderList(); });
     $("#movies-sort").addEventListener("change", function (e) { state.sort = e.target.value; renderList(); });
-    $("#movies-type").addEventListener("change", function (e) { state.type = e.target.value; renderList(); });
     $("#movies-reset").addEventListener("click", function () {
-      state.q = state.genre = state.decade = state.type = "";
+      state.q = state.genre = state.decade = "";
       $("#movies-q").value = "";
       render();
     });
@@ -455,8 +540,8 @@
       $("#movies-controls").scrollIntoView({ block: "nearest" });
     });
     /* снимаем прозрачность по мере загрузки картинок (фон уже виден) */
-    $("#movie-grid").addEventListener("load", function (e) {
-      if (e.target.tagName === "IMG") e.target.classList.add("loaded");
+    document.addEventListener("load", function (e) {
+      if (e.target.tagName === "IMG" && e.target.classList.contains("blurimg")) e.target.classList.add("loaded");
     }, true);
     initShots();
     render();
