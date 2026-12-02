@@ -56,7 +56,7 @@
 
 #movies-controls {
   display: grid;
-  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
   gap: var(--margin);
   align-items: end;
 }
@@ -104,7 +104,7 @@
 
 @media (max-width: 800px) {
   #movies-controls {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #movies-q {
@@ -140,6 +140,10 @@
 .movie-poster {
   position: relative;
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
   aspect-ratio: 2 / 3;
   overflow: hidden;
   border-bottom: 2px solid var(--sidebar-text-color);
@@ -310,4 +314,469 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--margin);
   }
+}
+
+/* -------- Паки: несколько фильмов в одной карточке -------- */
+#movies-list {
+  overflow: visible;
+}
+
+.movie-card.pack {
+  position: relative;
+  overflow: visible;
+  --accent: #c8901e;
+}
+
+.movie-card.pack:hover {
+  transform: none;
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.pack-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--sidebar-text-color);
+  border-radius: calc(var(--round-borders) - 2px) calc(var(--round-borders) - 2px) 0 0;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 179, 71, 0.08) 0 10px, transparent 10px 20px),
+    radial-gradient(ellipse at 50% 40%, #4a3622, #17110a 75%);
+}
+
+.pack-layer {
+  position: absolute;
+  top: 10%;
+  left: 17%;
+  width: 66%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 2px solid #17110a;
+  border-radius: 4px;
+  background: #2a2119;
+  box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pack-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pack-layer .vhs-title { font-size: 0.85em; }
+
+.pack-layer.l1 { z-index: 1; transform: translateX(-16%) rotate(-7deg); }
+.pack-layer.l2 { z-index: 3; transform: translateY(-2%); }
+.pack-layer.l3 { z-index: 2; transform: translateX(16%) rotate(7deg); }
+.pack-layer.lh { z-index: 0; transform: translateY(4%) scale(0.85); opacity: 0; }
+
+.pack-layer {
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.4s;
+}
+
+.pack-cover:hover .pack-layer.l1 { transform: translateX(-24%) translateY(2%) rotate(-11deg); }
+.pack-cover:hover .pack-layer.l2 { transform: translateY(-4%) scale(1.03); }
+.pack-cover:hover .pack-layer.l3 { transform: translateX(24%) translateY(2%) rotate(11deg); }
+
+.pack.open .pack-layer.l1 { transform: translateX(-30%) translateY(4%) rotate(-15deg); }
+.pack.open .pack-layer.l2 { transform: translateY(-6%) scale(1.04); }
+.pack.open .pack-layer.l3 { transform: translateX(30%) translateY(4%) rotate(15deg); }
+
+.pack-count {
+  position: absolute;
+  z-index: 4;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border: 2px solid #17110a;
+  border-radius: 4px;
+  background: #ffb347;
+  color: #17110a;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 0.85em;
+  box-shadow: 2px 2px 0 #17110a;
+}
+
+.pack-cover .movie-badge { z-index: 4; }
+
+.pack-hint {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.8em;
+  color: var(--link-color);
+}
+
+/* раскрытая панель — поверх сетки */
+.pack-panel {
+  position: absolute;
+  z-index: 20;
+  top: -12px;
+  padding: 10px 14px 14px;
+  border: 2px solid var(--sidebar-text-color);
+  border-radius: var(--round-borders);
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 3px),
+    var(--content-background-color);
+  box-shadow: 8px 8px 0 var(--sidebar-text-color), 0 0 40px rgba(255, 170, 60, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0s 0.3s;
+}
+
+.pack.open .pack-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0s;
+}
+
+.pack-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--margin);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--sidebar-background-color);
+  font-family: var(--heading-font);
+  font-weight: bold;
+}
+
+.pack-years {
+  margin-left: 4px;
+  font-family: var(--font);
+  font-weight: normal;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.pack-close {
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--text-color);
+  font-size: 1.1em;
+  cursor: pointer;
+}
+
+.pack-close:hover { color: var(--link-color); }
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* фильмы в паке вылетают по очереди */
+.pack.open .pack-grid .movie-card {
+  animation: pack-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.pack.open .pack-grid .movie-card:nth-child(2) { animation-delay: 0.05s; }
+.pack.open .pack-grid .movie-card:nth-child(3) { animation-delay: 0.1s; }
+.pack.open .pack-grid .movie-card:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes pack-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+.pack-grid .movie-title { font-size: 0.9em; }
+
+@media (max-width: 600px) {
+  .pack-grid {
+    grid-template-columns: repeat(var(--mcols), minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pack-grid .movie-info { padding: 6px; }
+  .pack-grid .movie-title { font-size: 0.8em; }
+
+  .pack-panel { padding: 8px 10px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shots-play,
+  #shots-img.in,
+  .pack-layer,
+  .pack-panel,
+  .pack.open .pack-grid .movie-card { transition: none; animation: none; }
+}
+
+/* -------- Подсказки «кликни» на постерах -------- */
+.movie-poster.has-shots { cursor: zoom-in; }
+
+.shots-hint,
+.pack-open-hint {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: radial-gradient(circle, rgba(23, 17, 10, 0.35), rgba(23, 17, 10, 0.75));
+  color: #fff3df;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 0.9em;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 #000;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.pack-open-hint {
+  justify-content: flex-end;
+  padding-bottom: 14%;
+  background: linear-gradient(to top, rgba(23, 17, 10, 0.85), transparent 55%);
+}
+
+.movie-poster:hover .shots-hint,
+.movie-poster:focus-visible .shots-hint,
+.pack-cover:hover .pack-open-hint,
+.pack-cover:focus-visible .pack-open-hint { opacity: 1; }
+
+.shots-play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 4px;
+  border: 3px solid #17110a;
+  border-radius: 50%;
+  background: #ffb347;
+  color: #17110a;
+  font-size: 1.3em;
+  text-shadow: none;
+  box-shadow: 3px 3px 0 #17110a;
+  animation: shots-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes shots-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 3px 3px 0 #17110a, 0 0 0 0 rgba(255, 179, 71, 0.6); }
+  50% { transform: scale(1.08); box-shadow: 3px 3px 0 #17110a, 0 0 0 12px rgba(255, 179, 71, 0); }
+}
+
+.movie-top {
+  position: absolute;
+  z-index: 4;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border: 2px solid #17110a;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #ffb347, #e0533a);
+  color: #17110a;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0 #17110a;
+}
+
+/* у сериала плашка «топ» уезжает ниже, чтобы не накрывать Series */
+.movie-card.series .movie-top { top: 30px; }
+
+/* всегда видимая метка «есть кадры» — для телефонов, где нет наведения */
+.shots-chip {
+  position: absolute;
+  z-index: 4;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border: 2px solid #17110a;
+  border-radius: 4px;
+  background: rgba(255, 179, 71, 0.92);
+  color: #17110a;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 0.75em;
+  line-height: 1.3;
+  box-shadow: 2px 2px 0 #17110a;
+  transition: opacity 0.2s;
+}
+
+.movie-poster:hover .shots-chip { opacity: 0; }
+
+.movie-series {
+  position: absolute;
+  z-index: 4;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e0533a;
+  color: #fff;
+  font-family: var(--heading-font);
+  font-size: 0.7em;
+  font-weight: bold;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* -------- Галерея кадров -------- */
+#movie-shots {
+  width: min(1100px, 96vw);
+  max-height: 96vh;
+  padding: 12px;
+  border: 2px solid var(--sidebar-text-color);
+  border-radius: var(--round-borders);
+  background: #17110a;
+  color: #fff3df;
+  box-shadow: 8px 8px 0 #000, 0 0 60px rgba(255, 170, 60, 0.35);
+}
+
+#movie-shots[open] { animation: shots-open 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+#movie-shots::backdrop {
+  background: rgba(10, 7, 4, 0.8);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes shots-open {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+.shots-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#shots-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1.15em;
+  color: #ffb347;
+}
+
+#shots-year { opacity: 0.7; }
+
+#shots-imdb {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f5c518;
+  color: #000;
+  font-family: var(--heading-font);
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
+#shots-close {
+  border: 0;
+  background: none;
+  color: #fff3df;
+  font-size: 1.3em;
+  cursor: pointer;
+}
+
+#shots-close:hover { color: #ffb347; }
+
+.shots-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+
+#shots-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#shots-img.in { animation: shot-in 0.35s ease-out; }
+
+@keyframes shot-in {
+  from { opacity: 0.2; transform: scale(1.03); }
+  to { opacity: 1; transform: none; }
+}
+
+.shots-nav {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 64px;
+  margin-top: -32px;
+  border: 2px solid #17110a;
+  border-radius: 6px;
+  background: rgba(255, 179, 71, 0.85);
+  color: #17110a;
+  font-size: 2em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #17110a;
+}
+
+.shots-nav:hover { background: #ffb347; }
+#shots-prev { left: 10px; }
+#shots-next { right: 10px; }
+
+#shots-n {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(23, 17, 10, 0.85);
+  font-family: var(--heading-font);
+  font-size: 0.8em;
+}
+
+.shots-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.shots-thumbs button {
+  flex: 0 0 auto;
+  width: 120px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.shots-thumbs button:hover,
+.shots-thumbs button[aria-current="true"] {
+  opacity: 1;
+  border-color: #ffb347;
+}
+
+.shots-thumbs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+@media (max-width: 600px) {
+  #movie-shots { padding: 8px; }
+  .shots-nav { width: 34px; height: 48px; margin-top: -24px; font-size: 1.5em; }
+  .shots-thumbs button { width: 84px; }
 }

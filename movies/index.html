@@ -3,7 +3,7 @@
   <head>
     <title>Фильмы — Кулешов Михаил</title>
     <meta
-      content="Фильмы, которые посмотрел Михаил Кулешов: постеры, жанры, ссылки на IMDb и короткие отзывы."
+      content="Фильмы и сериалы, которые посмотрел Михаил Кулешов: постеры, кадры, жанры, ссылки на IMDb и короткие отзывы."
       name="description"
     />
     <link rel="canonical" href="https://kuleshovms.site/movies/" />
@@ -23,10 +23,10 @@
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/crt.css?v=3" rel="stylesheet" />
     <script src="/layout.js?v=29" defer fetchpriority="high"></script>
-    <link href="/movies/movies.css?v=2" rel="stylesheet" />
+    <link href="/movies/movies.css?v=5" rel="stylesheet" />
     <!-- список фильмов редактируется в /movies/movies.js — при правке поднять ?v= -->
-    <script src="/movies/movies.js?v=2" defer></script>
-    <script src="/movies/movies-render.js?v=2" defer></script>
+    <script src="/movies/movies.js?v=6" defer></script>
+    <script src="/movies/movies-render.js?v=5" defer></script>
   </head>
   <body>
     <a href="#content" id="skip-to-content-link">Skip to content</a>
@@ -52,6 +52,7 @@
             <input type="search" id="movies-q" autocomplete="off" aria-label="Search" />
             <label><span id="lbl-genre">Genre</span><select id="movies-genre"></select></label>
             <label><span id="lbl-decade">Decade</span><select id="movies-decade"></select></label>
+            <label><span id="lbl-type">Type</span><select id="movies-type"></select></label>
             <label><span id="lbl-sort">Sort</span><select id="movies-sort"></select></label>
           </div>
           <div class="movies-status">
@@ -60,6 +61,22 @@
           </div>
           <div class="movie-grid" id="movie-grid"></div>
         </section>
+
+        <dialog id="movie-shots" aria-labelledby="shots-title">
+          <div class="shots-head">
+            <h2 id="shots-title"></h2>
+            <span id="shots-year"></span>
+            <a id="shots-imdb" href="#" target="_blank" rel="noopener">IMDb ↗</a>
+            <button type="button" id="shots-close">✕</button>
+          </div>
+          <div class="shots-stage">
+            <img id="shots-img" alt="" width="1280" height="720" sizes="(max-width: 1100px) 94vw, 1040px" />
+            <button type="button" id="shots-prev" class="shots-nav">‹</button>
+            <button type="button" id="shots-next" class="shots-nav">›</button>
+            <span id="shots-n"></span>
+          </div>
+          <div class="shots-thumbs"></div>
+        </dialog>
       </main>
     </div>
     <div id="crt-overlay" aria-hidden="true"></div>

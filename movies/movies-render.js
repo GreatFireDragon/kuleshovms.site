@@ -9,23 +9,36 @@
 
   var UI = {
     en: {
-      title: "🎬 Movies I've watched",
-      intro: "A personal list, no pretending to be a critic. Just films I think are worth your evening. Click a card to open it on IMDb.",
+      title: "🎬 Movies & shows I've watched",
+      intro: "A personal list, no pretending to be a critic. Just stuff I think is worth your evening. Click a poster to see shots, click a pack to open it.",
       back: "← back to résumé",
       search: "Search…",
-      genre: "Genre", decade: "Decade", sort: "Sort", all: "All",
+      genre: "Genre", decade: "Decade", sort: "Sort", type: "Type", all: "All",
+      types: { movie: "Movies", series: "Series" },
+      series: "Series", poster: "poster", still: "shot", top: "top",
+      shots: function (n) { return n + (n === 1 ? " shot" : " shots"); },
+      prev: "Previous", next: "Next",
       sorts: { added: "Recently added", yearDesc: "Year: newest", yearAsc: "Year: oldest", az: "Title: A → Z", za: "Title: Z → A" },
       count: function (n, t) { return n === t ? n + (n === 1 ? " film" : " films") : n + " of " + t; },
       empty: "Nothing found. Try other filters.",
       reset: "Reset",
       decadeLabel: function (d) { return d + "s"; },
+      packInfo: function (n) { return n + (n === 1 ? " film" : " films"); },
+      packHint: "click to open",
+      close: "Close",
     },
     ru: {
-      title: "🎬 Кино, которое я посмотрел",
-      intro: "Личный список без претензий на критику. Просто фильмы, на которые не жалко вечера. Клик по карточке — страница фильма на IMDb.",
+      title: "🎬 Кино и сериалы, которые я посмотрел",
+      intro: "Личный список без претензий на критику. Просто то, на что не жалко вечера. Клик по постеру — кадры, клик по паку — что внутри.",
       back: "← назад к резюме",
       search: "Поиск…",
-      genre: "Жанр", decade: "Десятилетие", sort: "Сортировка", all: "Все",
+      genre: "Жанр", decade: "Десятилетие", sort: "Сортировка", type: "Тип", all: "Все",
+      types: { movie: "Фильмы", series: "Сериалы" },
+      series: "Сериал", poster: "постер", still: "кадр", top: "топ",
+      shots: function (n) {
+        return n + (n % 10 === 1 && n % 100 !== 11 ? " кадр" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? " кадра" : " кадров");
+      },
+      prev: "Назад", next: "Дальше",
       sorts: { added: "Недавно добавленные", yearDesc: "Год: сначала новые", yearAsc: "Год: сначала старые", az: "Название: А → Я", za: "Название: Я → А" },
       count: function (n, t) {
         var w = n % 10 === 1 && n % 100 !== 11 ? "фильм" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "фильма" : "фильмов";
@@ -34,16 +47,33 @@
       empty: "Ничего не нашлось. Попробуй другие фильтры.",
       reset: "Сбросить",
       decadeLabel: function (d) { return d + "-е"; },
+      packInfo: function (n) { return UI.ru.count(n, n); },
+      packHint: "нажми, чтобы открыть",
+      close: "Закрыть",
     },
   };
 
-  var state = { lang: "en", q: "", genre: "", decade: "", sort: "added" };
+  var state = { lang: "en", q: "", genre: "", decade: "", type: "", sort: "added" };
   try { state.lang = localStorage.getItem("movies-lang") === "ru" ? "ru" : "en"; } catch (e) {}
 
-  var movies = (window.MOVIES || []).map(function (m, i) {
-    var t = typeof m.title === "string" ? { en: m.title } : m.title || {};
-    return Object.assign({}, m, { _i: i, _t: { en: t.en || t.ru || "", ru: t.ru || t.en || "" } });
+  var seq = 0;
+  function titles(t) {
+    t = typeof t === "string" ? { en: t } : t || {};
+    return { en: t.en || t.ru || "", ru: t.ru || t.en || "" };
+  }
+  function movie(m) { return Object.assign({}, m, { _i: seq++, _t: titles(m.title) }); }
+
+  var entries = (window.MOVIES || []).map(function (e) {
+    if (!e.movies) return movie(e);
+    var i = seq;
+    return { pack: e.pack, _i: i, _t: titles(e.title), review: e.review, top: e.top, movies: e.movies.map(movie) };
   });
+  var total = entries.reduce(function (n, e) { return n + (e.movies ? e.movies.length : 1); }, 0);
+
+  var byId = {};
+  function allMovies() {
+    return entries.reduce(function (a, e) { return a.concat(e.movies || [e]); }, []);
+  }
 
   function $(s) { return document.querySelector(s); }
 
@@ -71,29 +101,136 @@
     return typeof m.review === "string" ? m.review : m.review[state.lang] || m.review.en || m.review.ru || "";
   }
 
-  function card(m) {
+  var IMG = "/movies/img/";
+  function srcset(base, ws) {
+    return ws.map(function (w) { return IMG + base + "-" + w + ".webp " + w + "w"; }).join(", ");
+  }
+  /* sizes — какой ширины картинка на экране, чтобы браузер выбрал 200w или 400w */
+  function posterImg(m, sizes, eager) {
+    if (m.poster === false) {
+      return '<span class="movie-vhs" style="--hue:' + hue(m._t.en) + '"><span class="vhs-title">' + esc(m._t[state.lang]) +
+        '</span><span class="vhs-label">' + (m.year ? esc(m.year) + " · " : "") + "VHS</span></span>";
+    }
+    var b = "posters/" + m.imdb;
+    return '<img src="' + IMG + b + '-200.webp" srcset="' + srcset(b, [200, 400]) + '" sizes="' + sizes + '"' +
+      ' alt="' + esc(m._t[state.lang] + (m.year ? " (" + m.year + ")" : "") + " — " + UI[state.lang].poster) + '"' +
+      (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" width="200" height="300" />';
+  }
+  function yearText(m) {
+    if (!m.year) return "";
+    return m.yearEnd && m.yearEnd !== m.year ? m.year + "–" + m.yearEnd : String(m.year);
+  }
+
+  function card(m, eager, sizes) {
+    var t = UI[state.lang];
+    byId[m.imdb] = m;
     var url = esc(imdbUrl(m.imdb));
     var title = esc(m._t[state.lang]);
     var orig = state.lang === "ru" && m._t.en !== m._t.ru ? '<span class="movie-orig">' + esc(m._t.en) + "</span>" : "";
-    var poster = m.poster
-      ? '<img src="' + esc(m.poster) + '" alt="" loading="lazy" decoding="async" width="300" height="450" />'
-      : '<span class="movie-vhs" style="--hue:' + hue(m._t.en) + '"><span class="vhs-title">' + title +
-        '</span><span class="vhs-label">' + (m.year ? esc(m.year) + " · " : "") + "VHS</span></span>";
     var genres = (m.genres || []).map(function (g) {
       return '<button type="button" class="movie-genre" data-genre="' + esc(g) + '">' + esc(genreName(g)) + "</button>";
     }).join("");
     var r = review(m);
+    var n = m.stills || 0;
+    var badges = (m.year ? '<span class="movie-badge">' + yearText(m) + "</span>" : "") +
+      (m.top ? '<span class="movie-top">★ ' + t.top + "</span>" : "") +
+      (m.type === "series" ? '<span class="movie-series">' + t.series + "</span>" : "");
+    var poster = posterImg(m, sizes || "(max-width: 600px) 46vw, 190px", eager);
     return (
-      '<article class="movie-card">' +
-        '<a class="movie-poster" href="' + url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' +
-          poster + (m.year ? '<span class="movie-badge">' + esc(m.year) + "</span>" : "") +
-        "</a>" +
+      '<article class="movie-card' + (m.type === "series" ? " series" : "") + '">' +
+        (n
+          ? '<button type="button" class="movie-poster has-shots" data-imdb="' + esc(m.imdb) + '" aria-haspopup="dialog" aria-label="' +
+              title + " — " + t.shots(n) + '">' + poster + badges +
+              '<span class="shots-hint"><span class="shots-play">▶</span><span>' + t.shots(n) + "</span></span>" +
+              '<span class="shots-chip">▶ ' + n + "</span>" +
+            "</button>"
+          : '<a class="movie-poster" href="' + url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + poster + badges + "</a>") +
         '<div class="movie-info">' +
           '<h3 class="movie-title"><a href="' + url + '" target="_blank" rel="noopener">' + title + "</a></h3>" +
           orig +
           (genres ? '<div class="movie-genres">' + genres + "</div>" : "") +
           (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
           '<div class="movie-imdb"><a href="' + url + '" target="_blank" rel="noopener">IMDb ↗</a></div>' +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function years(list) {
+    var ys = list.map(function (m) { return m.year; }).filter(Boolean);
+    if (!ys.length) return "";
+    var a = Math.min.apply(null, ys), b = Math.max.apply(null, ys);
+    return a === b ? String(a) : a + "–" + b;
+  }
+
+  /* Места постеров в веере: l2 — передний, l3 — следующий справа, l1 — слева, lh — спрятан позади */
+  function layerPos(n) {
+    if (n === 2) return ["l3", "l1"];
+    var p = ["l2", "l3"];
+    for (var i = 3; i < n; i++) p.push("lh");
+    return n > 2 ? p.concat("l1") : ["l2"];
+  }
+  function rotatePack(pack) {
+    var ls = pack.querySelectorAll(".pack-layer");
+    var n = ls.length;
+    if (n < 2) return;
+    var pos = layerPos(n);
+    var s = (+pack.dataset.step || 0) + 1;
+    pack.dataset.step = s;
+    ls.forEach(function (l, k) { l.className = "pack-layer " + pos[(k - s % n + n) % n]; });
+  }
+  /* паки в зоне видимости сами перетасовывают постеры раз в ~3 сек, по очереди */
+  var visiblePacks = new Set();
+  var packIO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { visiblePacks[e.isIntersecting ? "add" : "delete"](e.target); });
+  }) : null;
+  var tick = 0;
+  function packTimer() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(function () {
+      tick++;
+      if (document.hidden) return;
+      var i = 0;
+      document.querySelectorAll("#movie-grid > .pack").forEach(function (p) {
+        if ((tick + i++) % 3 === 0 && visiblePacks.has(p) && !p.classList.contains("open") && !p.matches(":hover")) rotatePack(p);
+      });
+    }, 1000);
+  }
+  function watchPacks() {
+    if (!packIO) return;
+    packIO.disconnect();
+    visiblePacks.clear();
+    document.querySelectorAll("#movie-grid > .pack").forEach(function (p) { packIO.observe(p); });
+  }
+
+  function packCard(p, list, eager) {
+    var t = UI[state.lang];
+    var title = esc(p._t[state.lang]);
+    var pos = layerPos(list.length);
+    var layers = list.map(function (m, i) {
+      return '<span class="pack-layer ' + pos[i] + '">' + posterImg(m, "(max-width: 600px) 31vw, 125px", eager && i < 3) + "</span>";
+    }).join("");
+    var r = review(p);
+    var y = years(list);
+    return (
+      '<article class="movie-card pack" data-pack="' + esc(p.pack || p._i) + '" style="--n:' + list.length + ";--mcols:" + (list.length > 3 ? 2 : list.length) + '">' +
+        '<button type="button" class="pack-cover" aria-expanded="false" aria-label="' + title + '">' +
+          layers +
+          '<span class="pack-count">×' + list.length + "</span>" +
+          '<span class="pack-open-hint">📦 ' + t.packHint + "</span>" +
+          (y ? '<span class="movie-badge">' + y + "</span>" : "") +
+          (p.top ? '<span class="movie-top">★ ' + t.top + "</span>" : "") +
+        "</button>" +
+        '<div class="movie-info">' +
+          '<h3 class="movie-title">' + title + "</h3>" +
+          '<span class="movie-orig">' + t.packInfo(list.length) + "</span>" +
+          (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
+          '<span class="pack-hint">' + t.packHint + " ▸</span>" +
+        "</div>" +
+        '<div class="pack-panel" role="region" aria-label="' + title + '">' +
+          '<div class="pack-panel-head"><span>📦 ' + title + (y ? ' <span class="pack-years">' + y + "</span>" : "") + "</span>" +
+            '<button type="button" class="pack-close" aria-label="' + t.close + '">✕</button></div>' +
+          '<div class="pack-grid">' + list.map(function (m) { return card(m, false, "(max-width: 600px) 30vw, 150px"); }).join("") + "</div>" +
         "</div>" +
       "</article>"
     );
@@ -116,10 +253,11 @@
     $("#lbl-genre").textContent = t.genre;
     $("#lbl-decade").textContent = t.decade;
     $("#lbl-sort").textContent = t.sort;
+    $("#lbl-type").textContent = t.type;
 
     var genres = {};
     var decades = {};
-    movies.forEach(function (m) {
+    allMovies().forEach(function (m) {
       (m.genres || []).forEach(function (g) { genres[g] = 1; });
       var d = decadeOf(m);
       if (d) decades[d] = 1;
@@ -127,6 +265,7 @@
     options($("#movies-genre"), [["", t.all]].concat(Object.keys(genres).map(function (g) { return [g, genreName(g)]; })
       .sort(function (a, b) { return a[1].localeCompare(b[1], state.lang); })), state.genre);
     options($("#movies-decade"), [["", t.all]].concat(Object.keys(decades).sort().reverse().map(function (d) { return [d, t.decadeLabel(d)]; })), state.decade);
+    options($("#movies-type"), [["", t.all], ["movie", t.types.movie], ["series", t.types.series]], state.type);
     options($("#movies-sort"), Object.keys(t.sorts).map(function (k) { return [k, t.sorts[k]]; }), state.sort);
 
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
@@ -137,36 +276,148 @@
   function renderList() {
     var t = UI[state.lang];
     var q = state.q.trim().toLowerCase();
-    var list = movies.filter(function (m) {
+    function match(m, packTitle) {
       if (state.genre && (m.genres || []).indexOf(state.genre) < 0) return false;
       if (state.decade && String(decadeOf(m)) !== state.decade) return false;
-      if (q && (m._t.en + " " + m._t.ru).toLowerCase().indexOf(q) < 0) return false;
+      if (state.type && (m.type === "series" ? "series" : "movie") !== state.type) return false;
+      if (q && (m._t.en + " " + m._t.ru + " " + (packTitle || "")).toLowerCase().indexOf(q) < 0) return false;
       return true;
+    }
+    var shown = 0;
+    var list = [];
+    entries.forEach(function (e) {
+      if (!e.movies) {
+        if (match(e)) { list.push({ e: e, year: e.year, title: e._t }); shown++; }
+        return;
+      }
+      var pt = e._t.en + " " + e._t.ru;
+      var ms = e.movies.filter(function (m) { return match(m, pt); })
+        .sort(function (a, b) { return (a.year || 0) - (b.year || 0); });
+      if (!ms.length) return;
+      shown += ms.length;
+      var ys = ms.map(function (m) { return m.year || 0; });
+      list.push({ e: e, ms: ms, year: Math.min.apply(null, ys), yearMax: Math.max.apply(null, ys), title: e._t });
     });
-    var byTitle = function (a, b) { return a._t[state.lang].localeCompare(b._t[state.lang], state.lang, { sensitivity: "base" }); };
+    var byTitle = function (a, b) { return a.title[state.lang].localeCompare(b.title[state.lang], state.lang, { sensitivity: "base" }); };
     var sorters = {
-      added: function (a, b) { return a._i - b._i; },
-      yearDesc: function (a, b) { return (b.year || 0) - (a.year || 0) || byTitle(a, b); },
+      added: function (a, b) { return a.e._i - b.e._i; },
+      yearDesc: function (a, b) { return (b.yearMax || b.year || 0) - (a.yearMax || a.year || 0) || byTitle(a, b); },
       yearAsc: function (a, b) { return (a.year || 9999) - (b.year || 9999) || byTitle(a, b); },
       az: byTitle,
       za: function (a, b) { return byTitle(b, a); },
     };
     list.sort(sorters[state.sort] || sorters.added);
 
-    $("#movies-count").textContent = t.count(list.length, movies.length);
-    $("#movies-reset").hidden = !(state.q || state.genre || state.decade);
-    $("#movie-grid").innerHTML = list.length ? list.map(card).join("") : '<p class="movies-empty">' + t.empty + "</p>";
+    $("#movies-count").textContent = t.count(shown, total);
+    $("#movies-reset").hidden = !(state.q || state.genre || state.decade || state.type);
+    $("#movie-grid").innerHTML = list.length
+      ? list.map(function (x, i) { return x.ms ? packCard(x.e, x.ms, i < 4) : card(x.e, i < 4); }).join("")
+      : '<p class="movies-empty">' + t.empty + "</p>";
+    watchPacks();
+  }
+
+  /* Панель пака: шире карточки, поэтому ставим её по центру карточки,
+     но так, чтобы не вылезала за края сетки. */
+  function placePanel(pack) {
+    var grid = $("#movie-grid");
+    var panel = pack.querySelector(".pack-panel");
+    var gw = grid.clientWidth;
+    var n = +pack.style.getPropertyValue("--n") || 3;
+    var w = Math.min(gw, n * 150 + (n - 1) * 12 + 28);
+    var cardLeft = pack.offsetLeft - grid.offsetLeft;
+    var left = cardLeft + pack.offsetWidth / 2 - w / 2;
+    left = Math.max(0, Math.min(left, gw - w));
+    panel.style.width = w + "px";
+    panel.style.left = left - cardLeft + "px";
+    panel.style.transformOrigin = cardLeft - left + pack.offsetWidth / 2 + "px 30%";
+  }
+
+  function setOpen(pack, on) {
+    document.querySelectorAll(".pack.open").forEach(function (p) {
+      if (p !== pack || !on) { p.classList.remove("open"); p.querySelector(".pack-cover").setAttribute("aria-expanded", "false"); }
+    });
+    if (on && pack) {
+      placePanel(pack);
+      pack.classList.add("open");
+      pack.querySelector(".pack-cover").setAttribute("aria-expanded", "true");
+    }
   }
 
   function render() { renderControls(); renderList(); }
+
+  /* Галерея кадров: картинки грузятся только при открытии */
+  var shots = { m: null, i: 0, from: null };
+  function stillBase(m, i) { return "stills/" + m.imdb + "-" + (i + 1); }
+  function showShot(i) {
+    var m = shots.m, n = m.stills, t = UI[state.lang];
+    shots.i = (i + n) % n;
+    var b = stillBase(m, shots.i);
+    var img = $("#shots-img");
+    img.classList.remove("in");
+    void img.offsetWidth;
+    img.src = IMG + b + "-640.webp";
+    img.srcset = srcset(b, [640, 1280]);
+    img.alt = m._t[state.lang] + " — " + t.still + " " + (shots.i + 1);
+    img.classList.add("in");
+    $("#shots-n").textContent = shots.i + 1 + " / " + n;
+    document.querySelectorAll(".shots-thumbs button").forEach(function (b, k) {
+      b.setAttribute("aria-current", k === shots.i ? "true" : "false");
+    });
+    var pre = new Image();
+    pre.sizes = img.sizes;
+    pre.srcset = srcset(stillBase(m, (shots.i + 1) % n), [640, 1280]);
+  }
+  function openShots(m, from) {
+    var t = UI[state.lang], d = $("#movie-shots");
+    shots.m = m; shots.from = from;
+    $("#shots-title").textContent = m._t[state.lang];
+    $("#shots-year").textContent = yearText(m);
+    $("#shots-imdb").href = imdbUrl(m.imdb);
+    $("#shots-prev").setAttribute("aria-label", t.prev);
+    $("#shots-next").setAttribute("aria-label", t.next);
+    $("#shots-close").setAttribute("aria-label", t.close);
+    var th = "";
+    for (var k = 0; k < m.stills; k++) {
+      th += '<button type="button" data-i="' + k + '" aria-label="' + t.still + " " + (k + 1) + '"><img src="' + IMG + stillBase(m, k) +
+        '-320.webp" alt="" width="320" height="180" decoding="async" /></button>';
+    }
+    $(".shots-thumbs").innerHTML = th;
+    showShot(0);
+    d.showModal();
+  }
+  function initShots() {
+    var d = $("#movie-shots");
+    $("#shots-prev").addEventListener("click", function () { showShot(shots.i - 1); });
+    $("#shots-next").addEventListener("click", function () { showShot(shots.i + 1); });
+    $("#shots-close").addEventListener("click", function () { d.close(); });
+    $(".shots-thumbs").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) showShot(+b.dataset.i);
+    });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") showShot(shots.i - 1);
+      if (e.key === "ArrowRight") showShot(shots.i + 1);
+    });
+    d.addEventListener("close", function () { if (shots.from && document.contains(shots.from)) shots.from.focus(); });
+    var x0 = null;
+    d.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    d.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) showShot(shots.i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
 
   document.addEventListener("DOMContentLoaded", function () {
     $("#movies-q").addEventListener("input", function (e) { state.q = e.target.value; renderList(); });
     $("#movies-genre").addEventListener("change", function (e) { state.genre = e.target.value; renderList(); });
     $("#movies-decade").addEventListener("change", function (e) { state.decade = e.target.value; renderList(); });
     $("#movies-sort").addEventListener("change", function (e) { state.sort = e.target.value; renderList(); });
+    $("#movies-type").addEventListener("change", function (e) { state.type = e.target.value; renderList(); });
     $("#movies-reset").addEventListener("click", function () {
-      state.q = state.genre = state.decade = "";
+      state.q = state.genre = state.decade = state.type = "";
       $("#movies-q").value = "";
       render();
     });
@@ -177,13 +428,32 @@
         render();
       });
     });
-    $("#movie-grid").addEventListener("click", function (e) {
+    var grid = $("#movie-grid");
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".pack") && !e.target.closest("#movie-shots")) setOpen(null, false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !$("#movie-shots").open) setOpen(null, false);
+    });
+    window.addEventListener("resize", function () { setOpen(null, false); });
+    grid.addEventListener("click", function (e) {
+      var cover = e.target.closest(".pack-cover");
+      if (cover) {
+        var p = cover.closest(".pack");
+        setOpen(p, !p.classList.contains("open"));
+        return;
+      }
+      var shot = e.target.closest(".has-shots");
+      if (shot) { openShots(byId[shot.dataset.imdb], shot); return; }
+      if (e.target.closest(".pack-close")) { setOpen(null, false); return; }
       var g = e.target.closest(".movie-genre");
       if (!g) return;
       state.genre = state.genre === g.dataset.genre ? "" : g.dataset.genre;
       render();
       $("#movies-controls").scrollIntoView({ block: "nearest" });
     });
+    initShots();
     render();
+    packTimer();
   });
 })();
