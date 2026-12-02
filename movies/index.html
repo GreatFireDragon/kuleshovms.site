@@ -23,10 +23,10 @@
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/crt.css?v=3" rel="stylesheet" />
     <script src="/layout.js?v=29" defer fetchpriority="high"></script>
-    <link href="/movies/movies.css?v=5" rel="stylesheet" />
+    <link href="/movies/movies.css?v=6" rel="stylesheet" />
     <!-- список фильмов редактируется в /movies/movies.js — при правке поднять ?v= -->
-    <script src="/movies/movies.js?v=7" defer></script>
-    <script src="/movies/movies-render.js?v=5" defer></script>
+    <script src="/movies/movies.js?v=9" defer></script>
+    <script src="/movies/movies-render.js?v=6" defer></script>
   </head>
   <body>
     <a href="#content" id="skip-to-content-link">Skip to content</a>
@@ -70,7 +70,7 @@
             <button type="button" id="shots-close">✕</button>
           </div>
           <div class="shots-stage">
-            <img id="shots-img" alt="" width="1280" height="720" sizes="(max-width: 1100px) 94vw, 1040px" />
+            <img id="shots-img" class="blurimg" alt="" width="1280" height="720" sizes="(max-width: 1100px) 94vw, 1040px" />
             <button type="button" id="shots-prev" class="shots-nav">‹</button>
             <button type="button" id="shots-next" class="shots-nav">›</button>
             <span id="shots-n"></span>

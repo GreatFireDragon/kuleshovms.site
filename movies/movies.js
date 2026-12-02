@@ -17,6 +17,26 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    pack: "miyazaki",
+    title: { en: "Hayao Miyazaki Pack", ru: "Пак Хаяо Миядзаки" },
+    movies: [
+      { imdb: "tt0087544", title: { en: "Nausicaä of the Valley of the Wind", ru: "Навсикая из Долины ветров" }, year: 1984, genres: ["Animation", "Adventure", "Sci-Fi"], stills: 5 },
+      { imdb: "tt0096283", title: { en: "My Neighbor Totoro", ru: "Мой сосед Тоторо" }, year: 1988, genres: ["Animation", "Adventure", "Family"], stills: 5 },
+      { imdb: "tt0104652", title: { en: "Porco Rosso", ru: "Порко Россо" }, year: 1992, genres: ["Animation", "Adventure", "Comedy"], stills: 5 },
+      { imdb: "tt0119698", title: { en: "Princess Mononoke", ru: "Принцесса Мононокэ" }, year: 1997, genres: ["Animation", "Adventure", "Fantasy"], stills: 5 },
+      { imdb: "tt0245429", title: { en: "Spirited Away", ru: "Унесённые призраками" }, year: 2001, genres: ["Animation", "Adventure", "Family"], stills: 5 },
+      { imdb: "tt0347149", title: { en: "Howl's Moving Castle", ru: "Ходячий замок" }, year: 2004, genres: ["Animation", "Adventure", "Family"], stills: 5 },
+    ],
+  },
+  {
+    imdb: "tt2359704",
+    title: { en: "JoJo's Bizarre Adventure", ru: "Невероятное приключение ДжоДжо" },
+    type: "series", year: 2012,
+    genres: ["Animation", "Action", "Adventure"],
+    review: { en: "First three seasons.", ru: "Первые три сезона." },
+    stills: 5,
+  },
+  {
     pack: "weed",
     title: { en: "Weed Pack", ru: "Пак про травку" },
     review: {

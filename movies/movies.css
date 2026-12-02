@@ -151,7 +151,18 @@
   line-height: 0;
 }
 
-.movie-poster img {
+/* картинка с мини-превью в фоне: пока грузится — размытый постер */
+.blurimg {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.blurimg.loaded { opacity: 1; }
+
+.movie-poster img,
+.pack-layer img {
   width: 100%;
   height: 100%;
   object-fit: cover;

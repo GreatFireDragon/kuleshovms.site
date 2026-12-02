@@ -67,6 +67,9 @@ def save(url, path_tpl, widths, ratio=None):
         else:
             nh = round(w / ratio)
             im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    if "%tiny" in path_tpl:
+        tw = 24
+        im.resize((tw, round(tw * im.height / im.width)), Image.LANCZOS).save(path_tpl % "tiny", "WEBP", quality=60, method=6)
     for w in widths:
         h = round(w * im.height / im.width)
         im.resize((w, h), Image.LANCZOS).save(path_tpl % w, "WEBP", quality=72, method=6)
@@ -76,7 +79,7 @@ def fetch(tt, n_stills):
     t = imdb(tt)
     os.makedirs(os.path.join(ROOT, "posters"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "stills"), exist_ok=True)
-    save(t["primaryImage"]["url"], os.path.join(ROOT, "posters", tt + "-%d.webp"), POSTER_W, 2 / 3)
+    save(t["primaryImage"]["url"], os.path.join(ROOT, "posters", tt + "-%s.webp"), POSTER_W, 2 / 3)
     have = set()
     d = os.path.join(ROOT, "stills")
     if os.path.isdir(d):
@@ -88,7 +91,7 @@ def fetch(tt, n_stills):
         if n == n_stills:
             break
         try:
-            save(s["url"], os.path.join(ROOT, "stills", "%s-%d-%%d.webp" % (tt, n + 1)), STILL_W, 16 / 9)
+            save(s["url"], os.path.join(ROOT, "stills", "%s-%d-%%s.webp" % (tt, n + 1)), STILL_W, 16 / 9)
             n += 1
         except OSError as e:
             print("%s: кадр пропущен (%s)" % (tt, e), file=sys.stderr)

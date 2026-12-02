@@ -112,7 +112,7 @@
         '</span><span class="vhs-label">' + (m.year ? esc(m.year) + " · " : "") + "VHS</span></span>";
     }
     var b = "posters/" + m.imdb;
-    return '<img src="' + IMG + b + '-200.webp" srcset="' + srcset(b, [200, 400]) + '" sizes="' + sizes + '"' +
+    return '<img class="blurimg" style="background-image:url(' + IMG + b + '-tiny.webp)" src="' + IMG + b + '-200.webp" srcset="' + srcset(b, [200, 400]) + '" sizes="' + sizes + '"' +
       ' alt="' + esc(m._t[state.lang] + (m.year ? " (" + m.year + ")" : "") + " — " + UI[state.lang].poster) + '"' +
       (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" width="200" height="300" />';
   }
@@ -353,8 +353,10 @@
     shots.i = (i + n) % n;
     var b = stillBase(m, shots.i);
     var img = $("#shots-img");
-    img.classList.remove("in");
+    img.classList.remove("in", "loaded");
     void img.offsetWidth;
+    img.onload = function () { img.classList.add("loaded"); };
+    img.style.backgroundImage = "url(" + IMG + b + "-tiny.webp)";
     img.src = IMG + b + "-640.webp";
     img.srcset = srcset(b, [640, 1280]);
     img.alt = m._t[state.lang] + " — " + t.still + " " + (shots.i + 1);
@@ -378,8 +380,8 @@
     $("#shots-close").setAttribute("aria-label", t.close);
     var th = "";
     for (var k = 0; k < m.stills; k++) {
-      th += '<button type="button" data-i="' + k + '" aria-label="' + t.still + " " + (k + 1) + '"><img src="' + IMG + stillBase(m, k) +
-        '-320.webp" alt="" width="320" height="180" decoding="async" /></button>';
+      th += '<button type="button" data-i="' + k + '" aria-label="' + t.still + " " + (k + 1) + '" style="background-image:url(' + IMG + stillBase(m, k) +
+        '-tiny.webp)"><img src="' + IMG + stillBase(m, k) + '-320.webp" alt="" width="320" height="180" decoding="async" /></button>';
     }
     $(".shots-thumbs").innerHTML = th;
     showShot(0);
@@ -452,6 +454,10 @@
       render();
       $("#movies-controls").scrollIntoView({ block: "nearest" });
     });
+    /* снимаем прозрачность по мере загрузки картинок (фон уже виден) */
+    $("#movie-grid").addEventListener("load", function (e) {
+      if (e.target.tagName === "IMG") e.target.classList.add("loaded");
+    }, true);
     initShots();
     render();
     packTimer();
