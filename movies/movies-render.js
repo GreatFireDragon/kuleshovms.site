@@ -85,7 +85,7 @@
       movies: e.seasons.map(function (y, i) {
         return Object.assign({}, e, {
           title: { en: UI.en.season(i + 1), ru: UI.ru.season(i + 1) },
-          season: i + 1, year: y[0], yearEnd: y[1], seasons: null, review: null, top: null,
+          season: i + 1, year: y[0], yearEnd: y[1], seasons: null, review: null, top: null, heavy: null, quality: null,
           img: e.imdb + "-s" + (i + 1),
           url: imdbUrl(e.imdb) + "episodes/?season=" + (i + 1),
         });
@@ -96,7 +96,7 @@
     if (e.seasons) e = seasonPack(e);
     if (!e.movies) return movie(e);
     var i = seq;
-    return { pack: e.pack, show: e.show, imdb: e.imdb, _i: i, _t: titles(e.title), review: e.review, top: e.top, heavy: e.heavy, movies: e.movies.map(movie) };
+    return { pack: e.pack, show: e.show, imdb: e.imdb, _i: i, _t: titles(e.title), review: e.review, quality: e.quality, top: e.top, heavy: e.heavy, movies: e.movies.map(movie) };
   });
   var total = entries.reduce(function (n, e) { return n + (e.movies && !e.show ? e.movies.length : 1); }, 0);
 

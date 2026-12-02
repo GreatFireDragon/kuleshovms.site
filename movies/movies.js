@@ -11,11 +11,9 @@
      stills  — сколько кадров скачано (0 — галереи нет)
      poster  — false, если постера нет (будет нарисована кассета)
      review  — по желанию: строка или { en: "...", ru: "..." }
-     top     — true, если прям ебать супер (плашка «топ» на карточке)
      seasons — у сериала: годы каждого сезона, [[2012, 2013], [2014]] — карточка станет паком сезонов
      tags    — мои теги вида: "series", "anime", "mult" (можно несколько)
      quality — моя оценка: "heavy" (тяжёлый, но ебейший), "cool" (пиздатый/норм), "top" (охуенный, высшая награда)
-     heavy   — true, если тяжёлое, но важное к просмотру (плашка «тяжёлое»)
      img     — имя картинки, если не совпадает с imdb (например, сезоны одного сериала)
      url     — своя ссылка вместо страницы IMDb по imdb
    Пак (несколько фильмов в одной карточке, раскрывается по клику):
@@ -42,28 +40,27 @@ window.MOVIES = [
     title: { en: "Everybody Hates Johan", ru: "Все ненавидят Йохана" },
     year: 2022,
     genres: ["Comedy"],
-    top: true,
   },
   {
     imdb: "tt0480025",
     title: { en: "This Is England", ru: "Это Англия" },
     year: 2006,
     genres: ["Crime", "Drama"],
-    heavy: true,
+    quality: "heavy",
   },
   {
     imdb: "tt0180093",
     title: { en: "Requiem for a Dream", ru: "Реквием по мечте" },
     year: 2000,
     genres: ["Drama"],
-    heavy: true,
+    quality: "heavy",
   },
   {
     imdb: "tt1192431",
     title: { en: "We Are from the Future", ru: "Мы из будущего" },
     year: 2008,
     genres: ["Action", "Drama", "Fantasy", "War"],
-    heavy: true,
+    quality: "heavy",
   },
   {
     pack: "miyazaki",
@@ -112,7 +109,6 @@ window.MOVIES = [
     title: { en: "Office Space", ru: "Офисное пространство" },
     year: 1999,
     genres: ["Comedy"],
-    top: true,
     review: { en: "Just fucking love it.", ru: "Просто обожаю." },
   },
   {
@@ -135,7 +131,7 @@ window.MOVIES = [
   {
     pack: "shinkai",
     title: { en: "Makoto Shinkai Pack", ru: "Пак Макото Синкая" },
-    top: true,
+    quality: "top",
     review: { en: "SHINKAI IS GOD", ru: "СИНКАЙ БОГ" },
     movies: [
       {
@@ -390,7 +386,6 @@ window.MOVIES = [
     title: { en: "Dog Day Afternoon", ru: "Собачий полдень" },
     year: 1975,
     genres: ["Biography", "Crime", "Drama"],
-    top: true,
     review: {
       en: "Underrated classic. Almost nobody's heard of it — but it's a fucking great film.",
       ru: "Недооценённая классика: мало кто слышал, а это ебать супер фильм.",
@@ -399,7 +394,8 @@ window.MOVIES = [
 ];
 
 /* Ютуб-каналы «на чём я вырос» — отдельная секция на странице /movies/.
-   Поля: title {en,ru}, url, img (файл в movies/img/yt/), note {en,ru} — кто это. */
+   Поля: title {en,ru}, url, note {en,ru} — кто это, videos — ровно 3 видео
+   { id, title, img: "ytvids/<id>.webp" } (превью 640×360 в movies/img/ytvids/). */
 window.CHANNELS = [
   {
     title: { en: "Smosh (early)", ru: "СМОШ (ранний)" },
