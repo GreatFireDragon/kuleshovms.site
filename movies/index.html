@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
   <head>
     <title>Фильмы — Кулешов Михаил</title>
     <meta
-      content="Фильмы, которые посмотрел Михаил Кулешов: прям заебатые и просто норм кинчик, со ссылками на IMDb и короткими отзывами."
+      content="Фильмы, которые посмотрел Михаил Кулешов: постеры, жанры, ссылки на IMDb и короткие отзывы."
       name="description"
     />
     <link rel="canonical" href="https://kuleshovms.site/movies/" />
@@ -23,10 +23,10 @@
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/crt.css?v=3" rel="stylesheet" />
     <script src="/layout.js?v=29" defer fetchpriority="high"></script>
-    <link href="/movies/movies.css?v=1" rel="stylesheet" />
+    <link href="/movies/movies.css?v=2" rel="stylesheet" />
     <!-- список фильмов редактируется в /movies/movies.js — при правке поднять ?v= -->
-    <script src="/movies/movies.js?v=1" defer></script>
-    <script src="/movies/movies-render.js?v=1" defer></script>
+    <script src="/movies/movies.js?v=2" defer></script>
+    <script src="/movies/movies-render.js?v=2" defer></script>
   </head>
   <body>
     <a href="#content" id="skip-to-content-link">Skip to content</a>
@@ -36,29 +36,29 @@
         <noscript>Please enable JavaScript to view this website!</noscript>
 
         <section id="movies-intro">
-          <h1>🎬 Кино, которое я посмотрел</h1>
-          <p>
-            Личный список без претензий на критику. Две полки: то, что прям
-            заебато и хочется советовать всем, и просто норм кинчик на вечер.
-            Клик по карточке — страница фильма на IMDb.
-          </p>
-          <div class="movies-jump">
-            <a href="#top">🔥 Заебатые <span class="count" data-count="top">0</span></a>
-            <a href="#ok">👍 Норм кинчик <span class="count" data-count="ok">0</span></a>
+          <div class="movies-head">
+            <h1 id="movies-title">🎬 Movies I've watched</h1>
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+            </div>
           </div>
-          <p class="back"><a href="/">← назад к резюме</a></p>
+          <p id="movies-text"></p>
+          <p class="back"><a href="/" id="movies-back">← back to résumé</a></p>
         </section>
 
-        <section class="movies-cat top" id="top">
-          <h2>🔥 Прям заебатые <span class="count" data-count="top">0</span></h2>
-          <p class="cat-note">Смотреть обязательно. Без вариантов.</p>
-          <div class="movie-grid"></div>
-        </section>
-
-        <section class="movies-cat ok" id="ok">
-          <h2>👍 Норм кинчик <span class="count" data-count="ok">0</span></h2>
-          <p class="cat-note">Не шедевр, но вечер не пропал.</p>
-          <div class="movie-grid"></div>
+        <section id="movies-list">
+          <div id="movies-controls">
+            <input type="search" id="movies-q" autocomplete="off" aria-label="Search" />
+            <label><span id="lbl-genre">Genre</span><select id="movies-genre"></select></label>
+            <label><span id="lbl-decade">Decade</span><select id="movies-decade"></select></label>
+            <label><span id="lbl-sort">Sort</span><select id="movies-sort"></select></label>
+          </div>
+          <div class="movies-status">
+            <span id="movies-count"></span>
+            <button type="button" id="movies-reset" hidden>Reset</button>
+          </div>
+          <div class="movie-grid" id="movie-grid"></div>
         </section>
       </main>
     </div>
