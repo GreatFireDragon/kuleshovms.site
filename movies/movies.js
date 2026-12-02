@@ -406,12 +406,9 @@ window.CHANNELS = [
     url: "https://www.youtube.com/@Smosh",
     note: { en: "the original Smosh, before the split", ru: "оригинальный СМОШ, до разделения" },
     videos: [
-      { id: "YD0nLVZeqto", title: "Smosh Winter Games Trailer | Behind The Scenes", img: "ytvids/smosh-YD0nLVZeqto.webp" },
-      { id: "D6azmeRWwCc", title: "Smosh Winter Games 2026 Trailer", img: "ytvids/smosh-D6azmeRWwCc.webp" },
-      { id: "9ifV8dQTeOs", title: "Thanksgiving Special | Behind The Scenes", img: "ytvids/smosh-9ifV8dQTeOs.webp" },
-      { id: "FJmnGSPAL4A", title: "It's Giving Smosh | A Thanksgiving Special", img: "ytvids/smosh-FJmnGSPAL4A.webp" },
-      { id: "fjv0u2V0q7o", title: "The Smosh Halloween Special (Unrated)", img: "ytvids/smosh-fjv0u2V0q7o.webp" },
-      { id: "jm6wdIV8Cxk", title: "The Smosh Halloween Special | Behind The Scenes", img: "ytvids/smosh-jm6wdIV8Cxk.webp" }
+      { id: "bJXKkxE1Ri0", title: "Smosh - Food Battle 2006", img: "ytvids/bJXKkxE1Ri0.webp" },
+      { id: "YcBJuuYKo_A", title: "MOLESTER MOON", img: "ytvids/YcBJuuYKo_A.webp" },
+      { id: "lJsjJVPeEOo", title: "Smosh - The Best Car EVER", img: "ytvids/lJsjJVPeEOo.webp" }
     ],
   },
   {
@@ -419,12 +416,9 @@ window.CHANNELS = [
     url: "https://www.youtube.com/@hotdiggedydemon",
     note: { en: "Max Gilardi — PONY MOV and more", ru: "Макс Гиларди — PONY MOV и не только" },
     videos: [
-      { id: "L54fnVf1L_E", title: "Can I Beat MIKE TYSON??", img: "ytvids/hotdiggedydemon-L54fnVf1L_E.webp" },
-      { id: "dBHvcW7olPs", title: "Mario's Favorite Game", img: "ytvids/hotdiggedydemon-dBHvcW7olPs.webp" },
-      { id: "We2MsKE5e3c", title: "What Is Fash Ism?", img: "ytvids/hotdiggedydemon-We2MsKE5e3c.webp" },
-      { id: "NZ6FZFega8k", title: "Stimpson Q. Cat (PARODY)", img: "ytvids/hotdiggedydemon-NZ6FZFega8k.webp" },
-      { id: "Y5TIAJnqGbA", title: "WOW, world's BIGGEST house of cards!! (2021 world record)", img: "ytvids/hotdiggedydemon-Y5TIAJnqGbA.webp" },
-      { id: "L0eFLC0xBJg", title: "EATTHERICH.MOV", img: "ytvids/hotdiggedydemon-L0eFLC0xBJg.webp" }
+      { id: "cH-yA8U2XgI", title: "SHED.MOV", img: "ytvids/cH-yA8U2XgI.webp" },
+      { id: "7R7HCAXFBQY", title: "Jerry", img: "ytvids/7R7HCAXFBQY.webp" },
+      { id: "Ymo-Tiwq2pA", title: "WGJ4K Finale Promo 3", img: "ytvids/Ymo-Tiwq2pA.webp" }
     ],
   },
   {
@@ -432,12 +426,9 @@ window.CHANNELS = [
     url: "https://www.youtube.com/@DawnSomewhere",
     note: { en: "by Dawn Somewhere", ru: "от Dawn Somewhere" },
     videos: [
-      { id: "cLn2l6UkxwQ", title: "Inglethom's Rise, Part 8", img: "ytvids/rainbowdash-cLn2l6UkxwQ.webp" },
-      { id: "9KQQ2-BcAL8", title: "TRAILER: Rainbow Dash Presents: The Big Little Pony Hippo Film", img: "ytvids/rainbowdash-9KQQ2-BcAL8.webp" },
-      { id: "tW9_qB5sK3o", title: "Inglethom's Rise, Part 7", img: "ytvids/rainbowdash-tW9_qB5sK3o.webp" },
-      { id: "bcU4kw0zhDY", title: "Inglethom's Rise, Part 6", img: "ytvids/rainbowdash-bcU4kw0zhDY.webp" },
-      { id: "JTVK0TIrgV4", title: "Article Read: Mister Bumpy He Goes Bump in the Night, Part 3", img: "ytvids/rainbowdash-JTVK0TIrgV4.webp" },
-      { id: "nLml5AfbcdI", title: "Inglethom's Rise, Part 5", img: "ytvids/rainbowdash-nLml5AfbcdI.webp" }
+      { id: "UMcA6NvJXmk", title: "Rainbow Dash Presents: Bittersweet", img: "ytvids/UMcA6NvJXmk.webp" },
+      { id: "n7HrijDkfHc", title: "Rainbow Dash Presents: Captain Hook the Biker Gorilla", img: "ytvids/n7HrijDkfHc.webp" },
+      { id: "PH1U87rNR7Q", title: "Rainbow Dash Presents: My Little Dashie", img: "ytvids/PH1U87rNR7Q.webp" }
     ],
   },
   {
@@ -445,12 +436,19 @@ window.CHANNELS = [
     url: "https://www.youtube.com/@Joel-Haver",
     note: { en: "rotoscope films & animations", ru: "ротоскоп-фильмы и анимации" },
     videos: [
-      { id: "OBLOgitYbXg", title: "DIARRHEA UPDATE", img: "ytvids/joelhaver-OBLOgitYbXg.webp" },
-      { id: "C9ECTlYUsWg", title: "The Best New Mount in Elden Ring", img: "ytvids/joelhaver-C9ECTlYUsWg.webp" },
-      { id: "KxoppLofeZw", title: "How to Navigate an Argument With a Friend", img: "ytvids/joelhaver-KxoppLofeZw.webp" },
-      { id: "PdqewxsCLlw", title: "YouTubers Can Make Movies?!?!", img: "ytvids/joelhaver-PdqewxsCLlw.webp" },
-      { id: "9zc2zMHRppU", title: "This video was supposed to be simple.", img: "ytvids/joelhaver-9zc2zMHRppU.webp" },
-      { id: "HrUXW0zT9Q4", title: "The Email", img: "ytvids/joelhaver-HrUXW0zT9Q4.webp" }
+      { id: "h3UA8yfKRFY", title: "The Diarrhea Brothers Save The Day", img: "ytvids/h3UA8yfKRFY.webp" },
+      { id: "jGpwCRLni3M", title: "We Have to Leave Here Together", img: "ytvids/jGpwCRLni3M.webp" },
+      { id: "xT8uX9IMNfM", title: "a very important video about three(?) guys who have a sleepover", img: "ytvids/xT8uX9IMNfM.webp" }
+    ],
+  },
+  {
+    title: { en: "Игрооргии / School 13", ru: "Игрооргии / School 13" },
+    url: "https://www.youtube.com/playlist?list=PLyTnph2RpprzLuU-0BujGeLIIfg9xFD5U",
+    note: { en: "D3 Media × IGM", ru: "D3 Media × IGM" },
+    videos: [
+      { id: "T_m_TB5ogxw", title: "School 13 - Игрооргии: Сезон 2 - Эпизод 3 - Outlast", img: "ytvids/T_m_TB5ogxw.webp" },
+      { id: "hmcy5U1C1Ts", title: "School 13 - Game Orgies: Episode 16 - God of War III", img: "ytvids/hmcy5U1C1Ts.webp" },
+      { id: "c8qnvOfGmYg", title: "School 13 - Игрооргии: Сезон 3 - Эпизод 4 - Fallout 4", img: "ytvids/c8qnvOfGmYg.webp" }
     ],
   },
 ];
