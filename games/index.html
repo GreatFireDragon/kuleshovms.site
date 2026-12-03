@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Games — Кулешов Михаил</title>
+    <meta
+      content="A personal list of games: Disco Elysium, Nancy Drew, Deponia, Portal 2, Enderal, and more."
+      name="description"
+    />
+    <link rel="canonical" href="https://kuleshovms.site/games/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/Layout/sidebar.html?v=25"
+      as="fetch"
+      crossorigin="anonymous"
+      fetchpriority="high"
+    />
+    <link href="/style.css?v=25" rel="stylesheet" />
+    <link href="/fonts.css" rel="stylesheet" />
+    <link href="/crt.css?v=3" rel="stylesheet" />
+    <script src="/layout.js?v=29" defer fetchpriority="high"></script>
+    <link href="/movies/movies.css?v=13" rel="stylesheet" />
+    <link href="/games/games.css?v=1" rel="stylesheet" />
+    <script src="/games/games.js?v=1" defer></script>
+    <script src="/games/games-render.js?v=1" defer></script>
+  </head>
+  <body>
+    <a href="#content" id="skip-to-content-link">Skip to content</a>
+
+    <div class="layout">
+      <main id="content">
+        <noscript>Please enable JavaScript to view this website!</noscript>
+
+        <section id="games-intro">
+          <div class="movies-head">
+            <h1 id="games-title">🎮 Games I've played</h1>
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+            </div>
+          </div>
+          <p id="games-text"></p>
+          <p class="back">
+            <a href="/" id="games-home">← back to résumé</a>
+            <span aria-hidden="true"> · </span>
+            <a href="/movies/" id="games-movies">🎬 Movies</a>
+          </p>
+        </section>
+
+        <section id="games-list">
+          <div id="games-controls">
+            <input type="search" id="games-q" autocomplete="off" aria-label="Search games" />
+            <label><span id="games-genre-label">Genre</span><select id="games-genre"></select></label>
+            <label><span id="games-decade-label">Decade</span><select id="games-decade"></select></label>
+            <label><span id="games-sort-label">Sort</span><select id="games-sort"></select></label>
+          </div>
+          <div class="movies-status">
+            <span id="games-count"></span>
+            <button type="button" id="games-reset" hidden>Reset</button>
+          </div>
+          <div class="movie-grid" id="games-grid"></div>
+        </section>
+      </main>
+    </div>
+    <div id="crt-overlay" aria-hidden="true"></div>
+  </body>
+</html>
