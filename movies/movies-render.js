@@ -22,7 +22,7 @@
       shots: function (n) { return n + (n === 1 ? " shot" : " shots"); },
       prev: "Previous", next: "Next",
       sorts: { added: "Recently added", yearDesc: "Year: newest", yearAsc: "Year: oldest", az: "Title: A → Z", za: "Title: Z → A" },
-      count: function (n, t) { return n === t ? n + (n === 1 ? " film" : " films") : n + " of " + t; },
+      count: function (n, t) { return n === t ? n + (n === 1 ? " title" : " titles") : n + " of " + t + " titles"; },
       empty: "Nothing found. Try other filters.",
       reset: "Reset",
       decadeLabel: function (d) { return d + "s"; },
@@ -52,8 +52,11 @@
       prev: "Назад", next: "Дальше",
       sorts: { added: "Недавно добавленные", yearDesc: "Год: сначала новые", yearAsc: "Год: сначала старые", az: "Название: А → Я", za: "Название: Я → А" },
       count: function (n, t) {
-        var w = n % 10 === 1 && n % 100 !== 11 ? "фильм" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "фильма" : "фильмов";
-        return n === t ? n + " " + w : n + " из " + t;
+        function word(x) {
+          return x % 10 === 1 && x % 100 !== 11 ? "позиция" :
+            x % 10 >= 2 && x % 10 <= 4 && (x % 100 < 10 || x % 100 >= 20) ? "позиции" : "позиций";
+        }
+        return n === t ? n + " " + word(n) : n + " из " + t + " " + word(t);
       },
       empty: "Ничего не нашлось. Попробуй другие фильтры.",
       reset: "Сбросить",
