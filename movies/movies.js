@@ -21,6 +21,15 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    imdb: "tt0903747",
+    title: { en: "Breaking Bad", ru: "Во все тяжкие" },
+    year: 2008,
+    type: "series",
+    genres: ["Crime", "Drama", "Thriller"],
+    tags: ["series"],
+    seasons: [[2008], [2009], [2010], [2011], [2012, 2013]],
+  },
+  {
     imdb: "tt10767426",
     title: { en: "The Text", ru: "Текст" },
     year: 2019,

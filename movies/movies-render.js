@@ -206,7 +206,11 @@
   }
 
   function years(list) {
-    var ys = list.map(function (m) { return m.year; }).filter(Boolean);
+    var ys = list.reduce(function (a, m) {
+      if (m.year) a.push(m.year);
+      if (m.yearEnd) a.push(m.yearEnd);
+      return a;
+    }, []);
     if (!ys.length) return "";
     var a = Math.min.apply(null, ys), b = Math.max.apply(null, ys);
     return a === b ? String(a) : a + "–" + b;
