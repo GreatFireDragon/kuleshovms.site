@@ -704,14 +704,14 @@ img.division-map {
 }
 
 .svc-shot {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
   border-radius: 4px;
-  border: 1.5px dashed var(--sidebar-background-color);
-  font-size: 0.8em;
-  color: var(--sidebar-text-color);
-  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--sidebar-background-color);
+  background: #11151b;
 }
 
 .mega-more {
