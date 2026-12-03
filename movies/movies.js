@@ -21,6 +21,15 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    imdb: "tt3032476",
+    title: { en: "Better Call Saul", ru: "Лучше звоните Солу" },
+    year: 2015,
+    type: "series",
+    genres: ["Crime", "Drama"],
+    tags: ["series"],
+    seasons: [[2015], [2016], [2017], [2018], [2020], [2022]],
+  },
+  {
     imdb: "tt0903747",
     title: { en: "Breaking Bad", ru: "Во все тяжкие" },
     year: 2008,
