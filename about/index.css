@@ -801,16 +801,49 @@ img.lqip-bg {
 
 /* пиксельный аватар на главной: та же рамка, что у мема */
 .intro-photo-col .intro-avatar {
+  position: relative;
   height: 100%;
   width: auto;
   max-width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: contain;
-  image-rendering: pixelated;
+  overflow: hidden;
   border: 4px solid var(--sidebar-background-color);
   border-radius: var(--round-borders);
   box-shadow: 6px 6px 0px var(--sidebar-text-color);
   background: #1a1410;
+}
+
+.intro-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CRT-включение: мерцает и «собирается» из пикселей */
+.intro-avatar .ava-pixel {
+  image-rendering: pixelated;
+  animation: ava-boot 0.8s steps(8) 1;
+}
+
+@keyframes ava-boot {
+  0%   { opacity: 0; filter: brightness(3); }
+  25%  { opacity: 1; filter: brightness(0.4); }
+  40%  { opacity: 0.3; }
+  60%  { opacity: 1; filter: brightness(1.6); }
+  75%  { opacity: 0.6; }
+  100% { opacity: 1; filter: none; }
+}
+
+/* по ховеру депикселизируется в реальное фото */
+.intro-avatar .ava-real {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.intro-avatar:hover .ava-real {
+  opacity: 1;
 }
 
 @media (max-width: 800px) {

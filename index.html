@@ -49,11 +49,11 @@
     <link href="/gaps.css?v=5" rel="stylesheet" />
     <script src="/gaps-variants.js?v=5" defer></script>
     <script src="/gaps-core.js?v=5" defer></script>
-    <script src="/i18n.js?v=4" defer></script>
+    <script src="/i18n.js?v=5" defer></script>
     <script src="/layout.js?v=33" defer fetchpriority="high"></script>
 
     <!-- Additional files: -->
-    <link href="/about/index.css?v=30" rel="stylesheet" />
+    <link href="/about/index.css?v=31" rel="stylesheet" />
     <noscript><style>.lqip img { opacity: 1; }</style></noscript>
   </head>
   <body>
@@ -75,18 +75,27 @@
         <!-- =============================================== -->
         <section id="about-intro">
           <div id="about-intro-grid">
-            <!-- Колонка 1: пиксельный аватар (тот же, что на фавиконе) -->
+            <!-- Колонка 1: пиксельный аватар (тот же, что на фавиконе); по ховеру — реальное фото -->
             <div class="intro-photo-col">
-              <img
-                class="intro-avatar"
-                src="/images/me/avatar-pixel.png"
-                alt="Михаил Кулешов — пиксельный портрет"
-                title="Это я"
-                width="160"
-                height="160"
-                loading="lazy"
-                decoding="async"
-              />
+              <div class="intro-avatar" title="Это я">
+                <img
+                  class="ava-pixel"
+                  src="/images/me/avatar-pixel.png"
+                  alt="Михаил Кулешов — пиксельный портрет"
+                  width="160"
+                  height="160"
+                  decoding="async"
+                />
+                <img
+                  class="ava-real"
+                  src="/images/me/me-portrait-360.webp"
+                  alt="Михаил Кулешов — фото"
+                  width="360"
+                  height="361"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
 
             <!-- Колонка 2: Информация -->
@@ -132,22 +141,22 @@
             <a class="shelf-card" href="/resume/">
               <img src="/images/shelves/resume-640.webp" srcset="/images/shelves/resume-320.webp 320w, /images/shelves/resume-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Резюме: опыт, сервисы, образование" width="640" height="320" loading="lazy" decoding="async" />
               <b data-i18n="mn.r.t">Резюме</b>
-              <em data-i18n="mn.r.d">Опыт в DNS, навайбкоденные сервисы дивизиона, прошлые работы, фото будней и сертификаты</em>
+              <em data-i18n="mn.r.d">Резюме на случай, если придётся искать новую работу</em>
             </a>
             <a class="shelf-card" href="/projects/">
               <img src="/images/shelves/projects-anim.gif" alt="Страница проектов: запись экрана SwitchControl" width="300" height="148" loading="lazy" decoding="async" />
               <b data-i18n="mn.p.t">Проекты</b>
-              <em data-i18n="mn.p.d">Ебейшие сервисы, которые мы навайбкодили — и которые каждый день крутятся в проде дивизиона</em>
+              <em data-i18n="mn.p.d">Сервисы, которые мы навайбкодили — крутятся в проде каждый день</em>
             </a>
             <a class="shelf-card" href="/movies/">
               <img src="/images/shelves/movies-640.webp" srcset="/images/shelves/movies-320.webp 320w, /images/shelves/movies-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница фильмов: постеры и оценки" width="640" height="320" loading="lazy" decoding="async" />
               <b data-i18n="mn.m.t">Фильмы и сериалы</b>
-              <em data-i18n="mn.m.d">Постеры, оценки, паки франшиз и короткие отзывы</em>
+              <em data-i18n="mn.m.d">Что я смотрел и что мне нравится</em>
             </a>
             <a class="shelf-card" href="/games/">
               <img src="/images/shelves/games-640.webp" srcset="/images/shelves/games-320.webp 320w, /images/shelves/games-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница игр: обложки и список" width="640" height="320" loading="lazy" decoding="async" />
               <b data-i18n="mn.g.t">Игры</b>
-              <em data-i18n="mn.g.d">Disco Elysium, Nancy Drew, Enderal и другие полки</em>
+              <em data-i18n="mn.g.d">Во что играл и что мне нравится</em>
             </a>
           </div>
         </section>
