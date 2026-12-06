@@ -172,7 +172,7 @@ window.MOVIES = [
     title: { en: "JoJo's Bizarre Adventure", ru: "Невероятное приключение ДжоДжо" },
     type: "series",
     genres: ["Animation", "Action", "Adventure"],
-    seasons: [[2012, 2013], [2014, 2015], [2016]],
+    seasons: [[2014, 2015], [2016]],
   },
   {
     pack: "weed",
