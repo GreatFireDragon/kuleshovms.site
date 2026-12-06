@@ -25,7 +25,7 @@ window.MOVIES = [
     title: { en: "Trainspotting", ru: "На игле" },
     year: 1996,
     genres: ["Crime", "Drama"],
-    quality: "top",
+    quality: "heavy",
     review: { en: "A straight hit: brutal, stylish, funny.", ru: "Прямое попадание: жёстко, стильно, с юмором." },
   },
   {
