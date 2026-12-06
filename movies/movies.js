@@ -21,6 +21,14 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    imdb: "tt0072288",
+    title: { en: "Thunderbolt and Lightfoot", ru: "Громовик и Лайтфут" },
+    year: 1974,
+    genres: ["Crime", "Comedy", "Drama"],
+    quality: "cool",
+    review: { en: "Eastwood and Bridges, road crime — and an unexpectedly touching ending.", ru: "Иствуд и Бриджес, роуд-криминал — и неожиданно трогательный финал." },
+  },
+  {
     imdb: "tt0117951",
     title: { en: "Trainspotting", ru: "На игле" },
     year: 1996,
