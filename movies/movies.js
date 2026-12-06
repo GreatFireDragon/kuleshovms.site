@@ -21,6 +21,52 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    imdb: "tt0117951",
+    title: { en: "Trainspotting", ru: "На игле" },
+    year: 1996,
+    genres: ["Crime", "Drama"],
+    quality: "top",
+    review: { en: "A straight hit: brutal, stylish, funny.", ru: "Прямое попадание: жёстко, стильно, с юмором." },
+  },
+  {
+    imdb: "tt0120586",
+    title: { en: "American History X", ru: "Американская история X" },
+    year: 1998,
+    genres: ["Crime", "Drama"],
+    quality: "heavy",
+    review: { en: "Thematically close to This Is England — the American take.", ru: "Тематически рядом с «Это Англия», но американский взгляд." },
+  },
+  {
+    imdb: "tt0118715",
+    title: { en: "The Big Lebowski", ru: "Большой Лебовски" },
+    year: 1998,
+    genres: ["Comedy", "Crime"],
+    quality: "top",
+    review: { en: "The cult crime comedy.", ru: "Культовая криминальная комедия." },
+  },
+  {
+    imdb: "tt0829482",
+    title: { en: "Superbad", ru: "SuperПерцы" },
+    year: 2007,
+    genres: ["Comedy"],
+    quality: "cool",
+  },
+  {
+    imdb: "tt0113118",
+    title: { en: "Friday", ru: "Пятница" },
+    year: 1995,
+    genres: ["Comedy", "Drama"],
+    quality: "cool",
+    review: { en: "Same weed-comedy shelf as Superbad.", ru: "Та же полка «травяных» комедий, что и SuperПерцы." },
+  },
+  {
+    imdb: "tt0070666",
+    title: { en: "Serpico", ru: "Серпико" },
+    year: 1973,
+    genres: ["Biography", "Crime", "Drama"],
+    review: { en: "Same Lumet and Pacino as Dog Day Afternoon.", ru: "Тот же Люмет и Пачино, что и в «Собачьем полдне»." },
+  },
+  {
     imdb: "tt3032476",
     title: { en: "Better Call Saul", ru: "Лучше звоните Солу" },
     year: 2015,
