@@ -160,28 +160,28 @@
     byId[m.imdb] = m;
     var url = esc(m.url || imdbUrl(m.imdb));
     var title = esc(m._t[state.lang]);
-    var orig = state.lang === "ru" && m._t.en !== m._t.ru ? '<span class="movie-orig">' + esc(m._t.en) + "</span>" : "";
     var r = review(m);
     var n = m.stills || 0;
     var badges = (m.year ? '<span class="movie-badge">' + yearText(m) + "</span>" : "") +
-      tags(m, t) +
-      qualityBadge(m, t);
+      tags(m, t);
     var poster = posterImg(m, sizes || "(max-width: 600px) 46vw, 190px", eager);
     return (
-      '<article class="movie-card' + (m.type === "series" ? " series" : "") + '">' +
+      '<article class="movie-card' + (m.type === "series" ? " series" : "") + (m.poster === false ? " vhs" : "") + '">' +
         (n
           ? '<button type="button" class="movie-poster has-shots" data-imdb="' + esc(m.imdb) + '" aria-haspopup="dialog" aria-label="' +
               title + " — " + t.shots(n) + '">' + poster + badges +
               '<span class="shots-hint"><span class="shots-play">▶</span><span>' + t.shots(n) + "</span></span>" +
-              '<span class="shots-chip">▶ ' + n + "</span>" +
             "</button>"
           : '<div class="movie-poster">' + poster + badges + "</div>") +
-        '<div class="movie-info">' +
+        '<div class="movie-caption">' +
           '<h3 class="movie-title"><a href="' + url + '" target="_blank" rel="noopener">' + title + "</a></h3>" +
-          orig +
-          (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
-          '<div class="movie-imdb"><a href="' + url + '" target="_blank" rel="noopener">IMDb ↗</a></div>' +
+          '<div class="movie-caption-row">' +
+            qualityBadge(m, t) +
+            (n ? '<span class="shots-chip">▶ ' + n + "</span>" : "") +
+            '<span class="movie-imdb"><a href="' + url + '" target="_blank" rel="noopener">IMDb ↗</a></span>' +
+          "</div>" +
         "</div>" +
+        (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
       "</article>"
     );
   }
@@ -270,15 +270,15 @@
         '<button type="button" class="pack-cover" aria-expanded="false" aria-label="' + title + '">' +
           layers +
           '<span class="pack-count">×' + list.length + "</span>" +
-          '<span class="pack-open-hint">' + (p.show ? "📺 " : "📦 ") + '' + t.packHint + "</span>" +
           (y ? '<span class="movie-badge">' + y + "</span>" : "") +
           tags(p, t) +
           qualityBadge(p, t) +
         "</button>" +
-        '<div class="movie-info">' +
+        '<div class="movie-caption">' +
           '<h3 class="movie-title">' + title + "</h3>" +
-          (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
+          '<div class="movie-caption-row"><span class="pack-hint">' + esc(t.packHint) + "</span></div>" +
         "</div>" +
+        (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
         '<div class="pack-panel" role="region" aria-label="' + title + '">' +
           '<div class="pack-panel-head"><span>' + (p.show ? "📺 " : "📦 ") + title + (y ? ' <span class="pack-years">' + y + "</span>" : "") + "</span>" +
             '<button type="button" class="pack-close" aria-label="' + t.close + '">✕</button></div>' +

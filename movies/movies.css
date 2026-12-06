@@ -147,7 +147,6 @@
   font: inherit;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-bottom: 2px solid var(--sidebar-text-color);
   background: #2a2119;
   line-height: 0;
 }
@@ -229,12 +228,19 @@
   box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
 }
 
-.movie-info {
+/* подпись — градиентная плашка поверх низа постера */
+.movie-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
-  padding: 10px;
+  gap: 5px;
+  padding: 30px 8px 8px;
+  background: linear-gradient(to top, rgba(15, 10, 6, 0.94) 45%, rgba(15, 10, 6, 0.7) 75%, transparent);
+  color: #fff3df;
 }
 
 .movie-title {
@@ -244,19 +250,37 @@
   line-height: 1.25;
 }
 
-.movie-title a,
-.movie-title a:visited {
-  color: var(--text-color);
+.movie-caption .movie-title a,
+.movie-caption .movie-title a:visited {
+  color: #fff3df;
+  text-shadow: 1px 1px 2px #000;
 }
 
-.movie-title a:hover {
-  color: var(--link-color);
+.movie-caption .movie-title a:hover {
+  color: #ffb347;
 }
 
-.movie-orig {
-  font-size: 0.8em;
-  opacity: 0.65;
-  font-style: italic;
+.movie-caption-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* в подписи плашки перестают быть абсолютными */
+.movie-caption .movie-quality,
+.movie-caption .shots-chip {
+  position: static;
+}
+
+.movie-caption .movie-imdb {
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+/* на VHS-карточке название уже нарисовано на кассете */
+.movie-card.vhs .movie-title {
+  display: none;
 }
 
 .movie-genres {
@@ -288,7 +312,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 5;
+  z-index: 6;
   margin: 0;
   max-height: 62%;
   overflow: auto;
@@ -329,11 +353,6 @@
     transform: none;
     pointer-events: auto;
   }
-}
-
-.movie-imdb {
-  margin-top: auto;
-  padding-top: 6px;
 }
 
 .movie-imdb a,
@@ -389,7 +408,6 @@
   aspect-ratio: 2 / 3;
   padding: 0;
   border: 0;
-  border-bottom: 2px solid var(--sidebar-text-color);
   border-radius: calc(var(--round-borders) - 2px) calc(var(--round-borders) - 2px) 0 0;
   overflow: hidden;
   cursor: pointer;
@@ -457,10 +475,9 @@
 .pack-cover .movie-badge { z-index: 4; }
 
 .pack-hint {
-  margin-top: auto;
-  padding-top: 6px;
   font-size: 0.8em;
-  color: var(--link-color);
+  font-style: italic;
+  color: #ffb347;
 }
 
 /* раскрытая панель — поверх сетки */
@@ -541,6 +558,7 @@
 }
 
 .pack-grid .movie-title { font-size: 0.9em; }
+.pack-grid .movie-caption { padding: 20px 6px 6px; }
 .pack-grid .movie-quality { font-size: 0.6em; }
 
 @media (max-width: 600px) {
@@ -550,7 +568,7 @@
     gap: 8px;
   }
 
-  .pack-grid .movie-info { padding: 6px; }
+  .pack-grid .movie-caption { padding: 20px 6px 6px; }
   .pack-grid .movie-title { font-size: 0.8em; }
 
   .pack-panel { padding: 8px 10px 10px; }
@@ -567,8 +585,7 @@
 /* -------- Подсказки «кликни» на постерах -------- */
 .movie-poster.has-shots { cursor: zoom-in; }
 
-.shots-hint,
-.pack-open-hint {
+.shots-hint {
   position: absolute;
   z-index: 5;
   inset: 0;
@@ -589,16 +606,8 @@
   pointer-events: none;
 }
 
-.pack-open-hint {
-  justify-content: flex-end;
-  padding-bottom: 14%;
-  background: linear-gradient(to top, rgba(23, 17, 10, 0.85), transparent 55%);
-}
-
 .movie-poster:hover .shots-hint,
-.movie-poster:focus-visible .shots-hint,
-.pack-cover:hover .pack-open-hint,
-.pack-cover:focus-visible .pack-open-hint { opacity: 1; }
+.movie-poster:focus-visible .shots-hint { opacity: 1; }
 
 .shots-play {
   display: grid;
@@ -706,12 +715,12 @@
 .q-cool { background: #ffcf7d; }
 .q-heavy { background: linear-gradient(160deg, #6b6f7a, #2b2d33); color: #f3efe6; }
 
-/* номер сезона поверх постера, сдвинут выше плашки оценки */
+/* номер сезона поверх постера, под плашкой года */
 .movie-season {
   position: absolute;
   z-index: 3;
-  right: 6px;
-  bottom: 26px;
+  right: 8px;
+  top: 32px;
   color: #ffb347;
   font-family: var(--heading-font);
   font-size: 2.6em;
@@ -741,8 +750,6 @@
   box-shadow: 2px 2px 0 #17110a;
   transition: opacity 0.2s;
 }
-
-.movie-poster:hover .shots-chip { opacity: 0; }
 
 .movie-series {
   position: absolute;

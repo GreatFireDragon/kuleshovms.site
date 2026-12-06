@@ -143,17 +143,17 @@
 
   function card(game, eager, sizes) {
     var title = titles(game.title);
-    var original = state.lang === "ru" && title.en !== title.ru
-      ? '<span class="movie-orig">' + esc(title.en) + "</span>" : "";
     var note = noteText(game.note);
-    return '<article class="movie-card game-card">' +
-      '<div class="movie-poster">' + coverImage(game, eager, sizes) + yearBadge(game) + qualityBadge(game) + "</div>" +
-      '<div class="movie-info">' +
+    return '<article class="movie-card game-card' + (game.cover === false ? " vhs" : "") + '">' +
+      '<div class="movie-poster">' + coverImage(game, eager, sizes) + yearBadge(game) + "</div>" +
+      '<div class="movie-caption">' +
         '<h3 class="movie-title">' + esc(title[state.lang]) + "</h3>" +
-        original +
-        (note ? '<p class="movie-review game-note">' + esc(note) + "</p>" : "") +
-        (game.store ? '<div class="movie-imdb"><a href="' + esc(game.store) + '" target="_blank" rel="noopener">' + UI[state.lang].store + "</a></div>" : "") +
+        '<div class="movie-caption-row">' +
+          qualityBadge(game) +
+          (game.store ? '<span class="movie-imdb"><a href="' + esc(game.store) + '" target="_blank" rel="noopener">' + UI[state.lang].store + "</a></span>" : "") +
+        "</div>" +
       "</div>" +
+      (note ? '<p class="movie-review game-note">' + esc(note) + "</p>" : "") +
     "</article>";
   }
 
@@ -181,14 +181,15 @@
       '<button type="button" class="pack-cover" aria-expanded="false" aria-label="' + esc(title[state.lang]) + '">' +
         layers +
         '<span class="pack-count">×' + list.length + "</span>" +
-        '<span class="pack-open-hint">🎮 ' + UI[state.lang].packHint + "</span>" +
         (years ? '<span class="movie-badge">' + esc(years) + "</span>" : "") +
-        qualityBadge(entry) +
       "</button>" +
-      '<div class="movie-info">' +
+      '<div class="movie-caption">' +
         '<h3 class="movie-title">' + esc(title[state.lang]) + "</h3>" +
-        (note ? '<p class="movie-review game-note">' + esc(note) + "</p>" : "") +
+        '<div class="movie-caption-row">' + qualityBadge(entry) +
+          '<span class="pack-hint">🎮 ' + esc(UI[state.lang].packHint) + "</span>" +
+        "</div>" +
       "</div>" +
+      (note ? '<p class="movie-review game-note">' + esc(note) + "</p>" : "") +
       '<div class="pack-panel" role="region" aria-label="' + esc(title[state.lang]) + '">' +
         '<div class="pack-panel-head"><span>🎮 ' + esc(title[state.lang]) +
           (years ? ' <span class="pack-years">' + esc(years) + "</span>" : "") + "</span>" +
