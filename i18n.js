@@ -15,6 +15,7 @@
     /* общий: сайдбар и модалки (на всех страницах) */
     common: {
       "sb.home": "Home",
+      "sb.resume": "Résumé",
       "sb.pages": "Pages",
       "sb.projects": "Projects",
       "sb.movies": "Movies",
@@ -39,9 +40,18 @@
       "cc.1": "CAM 01 · SALES FLOOR", "cc.2": "CAM 07 · WAREHOUSE", "cc.3": "CAM 29 · STREET", "cc.4": "CAM 12 · SERVER ROOM"
     },
 
-    /* главная */
+    /* главная — меню разделов */
     "/": {
-      "doc.title": "Mikhail Kuleshov — system administrator",
+      "doc.title": "Mikhail Kuleshov",
+      "mn.h": "🗃️ Site sections",
+      "mn.r.t": "Résumé",
+      "mn.r.d": "My time at DNS, the vibe-coded division services, past jobs, workday photos and certificates",
+      "mn.p.t": "Projects",
+      "mn.p.d": "Kickass services we vibe-coded — running in the division's production every day",
+      "mn.m.t": "Movies & shows",
+      "mn.m.d": "Posters, ratings, franchise packs and short reviews",
+      "mn.g.t": "Games",
+      "mn.g.d": "Disco Elysium, Nancy Drew, Enderal and other shelves",
       "h.sub": "System administrator / IT specialist",
       "h.loc": "Location:",
       "h.city": "Moscow, Perovo metro",
@@ -165,6 +175,11 @@
       "fn.back": "← back to résumé"
     }
   };
+
+  /* /resume/ — то же резюме, что было на главной; свой doc.title */
+  EN.resume = {};
+  for (var rk in EN["/"]) EN.resume[rk] = EN["/"][rk];
+  EN.resume["doc.title"] = "Mikhail Kuleshov — system administrator";
 
   var lang = "ru";
   try { lang = localStorage.getItem(LS) || ""; } catch (e) {}
