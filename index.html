@@ -33,7 +33,7 @@
     <link
       rel="preload"
       as="image"
-      href="/images/work/padazhi.webp"
+      href="/images/work/id-card.webp"
       fetchpriority="high"
     />
     <link
@@ -86,31 +86,18 @@
         <section id="about-intro">
           <!-- Сетка: слева фото, справа текст -->
           <div id="about-intro-grid">
-            <!-- Колонка 1: мем «падажжи» (тот же, что на /fun/) -->
+            <!-- Колонка 1: карточка-удостоверение -->
             <div class="intro-photo-col">
-              <div class="gl-padazhi2 intro-padazhi" id="hero-padazhi">
-                <div class="pz-meme">
-                  <img
-                    src="/images/work/padazhi.webp"
-                    alt="Комикс: админ с кофе у сервера — «Так, падажжи, ёбана»"
-                    title="Это я за работой"
-                    width="300"
-                    height="298"
-                    fetchpriority="high"
-                    decoding="async"
-                  />
-                  <p class="pz-top"></p>
-                  <p class="pz-twist"></p>
-                  <b class="pz-punch">ТАК, ПАДАЖЖИ, ЁБАНА</b>
-                </div>
-              </div>
-              <script>
-                // Движок мема живёт в gaps-variants.js (defer — ждём DOMContentLoaded)
-                window.addEventListener("DOMContentLoaded", function () {
-                  var el = document.getElementById("hero-padazhi");
-                  if (el && window.GAP_PADAZHI) window.GAP_PADAZHI(el);
-                });
-              </script>
+              <img
+                src="/images/work/id-card.webp"
+                alt="Входящее удостоверение: Кулешов Михаил Сергеевич"
+                title="Пропуск на объект"
+                class="id-card-photo"
+                width="504"
+                height="336"
+                fetchpriority="high"
+                decoding="async"
+              />
             </div>
 
             <!-- Колонка 2: Информация -->
