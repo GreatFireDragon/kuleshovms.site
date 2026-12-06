@@ -8,9 +8,17 @@
   align-items: stretch;
 }
 
+/* фото справа от текста */
+#about-intro-grid .intro-photo-col {
+  order: 2;
+}
+
 @media (max-width: 800px) {
   #about-intro-grid {
     grid-template-columns: 1fr; /* Одна колонка */
+  }
+  #about-intro-grid .intro-photo-col {
+    order: 0; /* на мобиле фото остаётся сверху */
   }
 }
 
