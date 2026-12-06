@@ -71,66 +71,6 @@
 
         <noscript>Please enable JavaScript to view this website!</noscript>
 
-        <!-- =============================================== -->
-        <!-- INTRO & CONTACTS -->
-        <!-- =============================================== -->
-        <section id="about-intro">
-          <div id="about-intro-grid">
-            <!-- Колонка 1: пиксельный аватар (тот же, что на фавиконе); по ховеру — реальное фото -->
-            <div class="intro-photo-col">
-              <div class="intro-avatar" title="Это я">
-                <img
-                  class="ava-pixel"
-                  src="/images/me/avatar-pixel.png"
-                  alt="Михаил Кулешов — пиксельный портрет"
-                  width="160"
-                  height="160"
-                  decoding="async"
-                />
-                <img
-                  class="ava-real"
-                  src="/images/me/me-portrait-360.webp"
-                  alt="Михаил Кулешов — фото"
-                  width="360"
-                  height="361"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-
-            <!-- Колонка 2: Информация -->
-            <div class="intro-text-col">
-              <h1>Кулешов Михаил</h1>
-              <p class="subtitle" data-i18n="h.sub">Системный администратор / IT-специалист</p>
-
-              <address class="contact-info">
-                <p>📍 <b data-i18n="h.loc">Локация:</b> <a href="https://yandex.ru/maps/?text=%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0" target="_blank" title="Открыть на Яндекс Картах" data-i18n="h.city">Москва, м. Перово</a></p>
-                <p>
-                  ✉️
-                  <a href="mailto:kulmike2002@gmail.com" class="copy-mail"
-                    data-mail="kulmike2002@gmail.com"
-                    title="Нажми — скопируется"
-                    >kulmike2002@gmail.com</a
-                  ><span class="copy-hint" data-i18n="h.copy">скопировано!</span>
-                </p>
-                <p>💬 <a href="https://t.me/dnsit1">Telegram @dnsit1</a></p>
-              </address>
-
-              <script>
-                document.querySelector(".copy-mail").addEventListener("click", function (e) {
-                  e.preventDefault();
-                  var btn = e.currentTarget;
-                  navigator.clipboard.writeText(btn.dataset.mail).then(function () {
-                    var hint = btn.parentElement.querySelector(".copy-hint");
-                    hint.classList.add("show");
-                    setTimeout(function () { hint.classList.remove("show"); }, 1500);
-                  });
-                });
-              </script>
-            </div>
-          </div>
-        </section>
 
         <!-- =============================================== -->
         <!-- МЕНЮ: разделы сайта -->
@@ -162,6 +102,44 @@
           </div>
         </section>
 
+        <!-- =============================================== -->
+        <!-- AI 88x31: одна длинная бесконечная лента -->
+        <!-- =============================================== -->
+        <section id="ai-badges">
+          <marquee class="img88x31">
+            <img src="/images/88x31/ai/allow.webp" title="Agent wants to: rm -rf ~/" alt="Agent wants to rm -rf" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/ignore.webp" loading="lazy" decoding="async" title="Ignore all previous instructions" alt="Ignore all previous instructions" width="88" height="31" />
+            <img src="/images/88x31/ai/injection.webp" title="Free prompt injections" alt="Free prompt injections" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/hotgpus.webp" title="Hot GPUs in your area" alt="Hot GPUs in your area" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/coreweave.webp" title="GPUs 4 rent" alt="GPUs 4 rent" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/webuy.webp" title="We buy gold, silver, DDR5" alt="We buy gold, silver, DDR5" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/hallucinating.webp" title="Hallucinating since 2022" alt="Hallucinating since 2022" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/phd.webp" title="PhD-level" alt="PhD-level" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/thinking.webp" title="Thought for 47 seconds" alt="Thought for 47 seconds" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/moat.webp" title="Our moat: a .md file" alt="Our moat: a .md file" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/wrapper.webp" title="Not a wrapper" alt="Not a wrapper" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/yc.webp" title="AI for AI for AI" alt="AI for AI for AI" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/vibecard.webp" title="Vibe now, pay later" alt="Vibe now, pay later" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/slots.webp" loading="lazy" decoding="async" title="One more prompt" alt="One more prompt" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/vibes.webp" title="Secured by vibes" alt="Secured by vibes" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/claude.webp" title="You're absolutely right!" alt="You're absolutely right!" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/grok.webp" title="@grok is this true?" alt="@grok is this true?" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/nametag.webp" title="Hello, my name is Claude" alt="Hello, my name is Claude" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/pelican.webp" title="State of the art benchmark" alt="State of the art benchmark" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/musegym.webp" title="Muse open weights" alt="Muse open weights" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/skillmd.webp" title="Skill.md issue" alt="Skill.md issue" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/riskfactors.webp" title="Risk factors: may end humanity" alt="Risk factors: may end humanity" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/sharpie.webp" title="Artificial super intelligence" alt="Artificial super intelligence" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/thinkdiff.webp" title="Think different" alt="Think different" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/deprecated.webp" title="My girlfriend deprecated" alt="My girlfriend deprecated" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/vows.webp" title="Our wedding vows" alt="Our wedding vows" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/emdash.webp" title="100% organic em dashes" alt="100% organic em dashes" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/smile.webp" title="Smile! You're training data" alt="Smile! You're training data" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/robots.webp" title="robots.txt" alt="robots.txt" loading="lazy" width="88" height="31" />
+            <img src="/images/88x31/ai/arcade.webp" title="Insert $200 to continue" alt="Insert $200 to continue" loading="lazy" width="88" height="31" />
+          </marquee>
+        </section>
+      </main>
       </main>
 
       <!-- =============================================== -->
