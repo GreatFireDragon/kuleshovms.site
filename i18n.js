@@ -97,17 +97,17 @@
       "shp.d": "Services running in the division's production",
       /* карточки сервисов на главной */
       "sc.t": "Network equipment management",
-      "sc.d": "Web panel for all the division's switches: finds where any device is plugged in within seconds, and configures the port without typing a single command.",
+      "sc.d": "A panel for all the division's switches: collects port configs every hour — finds where a device was and when it went silent by MAC, IP or name.",
       "bp.t": "Portal for store managers",
-      "bp.d": "A store manager sees their branch's network and equipment status — no calls or tickets to IT.",
-      "tv.t": "Store TV management",
-      "tv.d": "What every store's TVs show is configured from a single window — not by hand on each screen.",
+      "bp.d": "A manager sees their branch's network and equipment — no calls to IT. Plus switches and devices with search, software with links to instructions, and broadcast set-top boxes.",
+      "tv.t": "Centralized broadcast",
+      "tv.d": "One controller: all settings of the stores' TV set-top boxes are managed from a single place.",
       "wf.t": "Wi-Fi monitoring",
-      "wf.d": "All store Wi-Fi APs on one screen: you can see which are up, which dropped, and restart them remotely.",
-      "aw.t": "CCTV in the browser",
-      "aw.d": "Every store's cameras open right in the browser, and the system notices which cameras stopped working.",
-      "au.t": "Monitoring automation",
-      "au.d": "A new store joins the monitoring system via one form instead of an hour of manual work, and access credentials for all the hardware assemble themselves."
+      "wf.d": "The controller notices when a new UniFi AP gets plugged into a switch, adopts it and files it into the right folder — and highlights errors.",
+      "aw.t": "Visitor counters & camera health",
+      "aw.d": "Visitors are counted by \"Liniya 8\" instead of the old PC-choking app. The controller onboards a branch in one click: errors, cameras, licenses, NTP.",
+      "au.t": "Automation",
+      "au.d": "A new store joins monitoring via one form instead of an hour of manual work, access credentials assemble themselves, and all the vibe code lives in our own Gitea."
     },
 
     /* /projects/ */
