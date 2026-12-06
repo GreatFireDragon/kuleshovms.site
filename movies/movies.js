@@ -276,14 +276,6 @@ window.MOVIES = [
     seasons: [[2007, 2008], [2011], [2012], [2014]],
   },
   {
-    imdb: "tt2950342",
-    tags: ["series", "mult"],
-    title: { en: "Mr. Pickles", ru: "Мистер Пиклз" },
-    type: "series",
-    genres: ["Animation", "Comedy", "Horror"],
-    seasons: [[2013, 2014], [2016], [2018], [2019]],
-  },
-  {
     imdb: "tt0839188",
     tags: ["series", "mult"],
     title: { en: "Metalocalypse", ru: "Металлопокалипсис" },
