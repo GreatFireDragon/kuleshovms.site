@@ -83,14 +83,6 @@ window.MOVIES = [
     quality: "cool",
   },
   {
-    imdb: "tt0113118",
-    title: { en: "Friday", ru: "Пятница" },
-    year: 1995,
-    genres: ["Comedy", "Drama"],
-    quality: "cool",
-    review: { en: "Same weed-comedy shelf as Superbad.", ru: "Та же полка «травяных» комедий, что и SuperПерцы." },
-  },
-  {
     imdb: "tt0070666",
     title: { en: "Serpico", ru: "Серпико" },
     year: 1973,
