@@ -29,7 +29,7 @@ window.MOVIES = [
     review: { en: "Kevin Smith's universe goes on a road trip. Dumb in the best way.", ru: "Вселенная Кевина Смита в роуд-муви. Туповато — в лучшем смысле." },
   },
   {
-    imdb: "tt0109449",
+    imdb: "tt0109445",
     title: { en: "Clerks", ru: "Клерки" },
     year: 1994,
     genres: ["Comedy"],
