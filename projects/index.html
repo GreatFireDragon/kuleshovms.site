@@ -20,15 +20,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="/Layout/sidebar.html?v=26"
+      href="/Layout/sidebar.html?v=30"
       as="fetch"
       crossorigin="anonymous"
       fetchpriority="high"
     />
-    <link href="/style.css?v=26" rel="stylesheet" />
+    <link href="/style.css?v=27" rel="stylesheet" />
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/crt.css?v=3" rel="stylesheet" />
-    <script src="/layout.js?v=31" defer fetchpriority="high"></script>
+    <script src="/i18n.js?v=1" defer></script>
+    <script src="/layout.js?v=32" defer fetchpriority="high"></script>
     <link href="/about/index.css?v=29" rel="stylesheet" />
     <link href="/projects/projects.css?v=22" rel="stylesheet" />
   </head>
@@ -40,25 +41,25 @@
         <noscript>Please enable JavaScript to view this website!</noscript>
 
         <section id="projects-intro">
-          <h1>🛠️ Ебейшие сервисы, которые мы навайбкодили</h1>
-          <p>
+          <h1 data-i18n="pj.h">🛠️ Ебейшие сервисы, которые мы навайбкодили</h1>
+          <p data-i18n="pj.lead">
             Всё это работает в проде дивизиона Центральный DNS. Кончилась эпоха
             мамкиных программистов — началась эпоха мамкиных вайбкодеров.
             Разумеется, не я один всё это фигачил, но и не без меня. Сервисы
             ебейшие. Жаль, руководство и рубля премии не заплатило.
           </p>
-          <p class="back"><a href="/">← назад к резюме</a></p>
+          <p class="back"><a href="/" data-i18n="pj.back">← назад к резюме</a></p>
         </section>
 
         <!-- Каждый проект: заголовок, суть, что умеет. Скриншоты — без внутренних IP и логинов! -->
 
         <section class="project" id="switchcontrol">
-          <h2>Управление сетевым оборудованием <span class="tech-name">SwitchControl</span></h2>
-          <p class="lead">Веб-панель для всех сетевых коммутаторов дивизиона: за секунды находит, куда подключено любое устройство, и настраивает подключение без ручного ввода команд.</p>
+          <h2><span data-i18n="pj.s1.t">Управление сетевым оборудованием</span> <span class="tech-name">SwitchControl</span></h2>
+          <p class="lead" data-i18n="pj.s1.lead">Веб-панель для всех сетевых коммутаторов дивизиона: за секунды находит, куда подключено любое устройство, и настраивает подключение без ручного ввода команд.</p>
           <ul>
-            <li>Находит, на каком порту висит устройство, по MAC или IP</li>
-            <li>Пресеты портов: камера, точка доступа, касса — в пару кликов</li>
-            <li>Собирает историю конфигов портов каждый час: по MAC, IP или имени устройства находит, где оно было и когда перестало выходить на связь</li>
+            <li data-i18n="pj.s1.b1">Находит, на каком порту висит устройство, по MAC или IP</li>
+            <li data-i18n="pj.s1.b2">Пресеты портов: камера, точка доступа, касса — в пару кликов</li>
+            <li data-i18n="pj.s1.b3">Собирает историю конфигов портов каждый час: по MAC, IP или имени устройства находит, где оно было и когда перестало выходить на связь</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -73,16 +74,16 @@
               <button type="button"><img src="/images/work/sc-search-320.webp" alt="" loading="lazy" /></button>
               <button type="button"><img src="/images/work/sc-help-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>Живой интерфейс: поиск по MAC, порты коммутатора и встроенная шпаргалка</figcaption>
+            <figcaption data-i18n="pj.s1.cap">Живой интерфейс: поиск по MAC, порты коммутатора и встроенная шпаргалка</figcaption>
           </figure>
         </section>
 
         <section class="project" id="branch-portal">
-          <h2>Портал для директоров магазинов <span class="tech-name">Портал управляющих</span></h2>
-          <p class="lead">Директор магазина сам видит состояние сети и техники своего филиала — без звонков и заявок в IT. А ещё свои коммутаторы и устройства с поиском, софт и ПО со ссылками на инструкции, свои приставки централизованного вещания.</p>
+          <h2><span data-i18n="pj.s2.t">Портал для директоров магазинов</span> <span class="tech-name">Портал управляющих</span></h2>
+          <p class="lead" data-i18n="pj.s2.lead">Директор магазина сам видит состояние сети и техники своего филиала — без звонков и заявок в IT. А ещё свои коммутаторы и устройства с поиском, софт и ПО со ссылками на инструкции, свои приставки централизованного вещания.</p>
           <ul>
-            <li>Состояние сети и оборудования своего филиала — без звонка в IT</li>
-            <li>Только чтение: ничего не сломать</li>
+            <li data-i18n="pj.s2.b1">Состояние сети и оборудования своего филиала — без звонка в IT</li>
+            <li data-i18n="pj.s2.b2">Только чтение: ничего не сломать</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -97,17 +98,17 @@
               <button type="button"><img src="/images/work/branch-switches-320.webp" alt="" loading="lazy" /></button>
               <button type="button"><img src="/images/work/branch-portal-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>Запись экрана + скрины: что видит директор своего магазина</figcaption>
+            <figcaption data-i18n="pj.s2.cap">Запись экрана + скрины: что видит директор своего магазина</figcaption>
           </figure>
         </section>
 
 
         <section class="project" id="tvip-control">
-          <h2>Централизованное вещание <span class="tech-name">TVIP Control</span></h2>
-          <p class="lead">Единый контроллер централизованного вещания: все настройки ТВ-приставок магазинов регулируются из одного места.</p>
+          <h2><span data-i18n="pj.s3.t">Централизованное вещание</span> <span class="tech-name">TVIP Control</span></h2>
+          <p class="lead" data-i18n="pj.s3.lead">Единый контроллер централизованного вещания: все настройки ТВ-приставок магазинов регулируются из одного места.</p>
           <ul>
-            <li>Настройка приставок и плейлистов централизованно</li>
-            <li>Вход по корпоративной учётке</li>
+            <li data-i18n="pj.s3.b1">Настройка приставок и плейлистов централизованно</li>
+            <li data-i18n="pj.s3.b2">Вход по корпоративной учётке</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -120,16 +121,16 @@
               <button type="button"><img src="/images/work/tv-detail-320.webp" alt="" loading="lazy" /></button>
               <button type="button"><img src="/images/work/tv-controller-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>Телевизоры всех магазинов — в одном окне</figcaption>
+            <figcaption data-i18n="pj.s3.cap">Телевизоры всех магазинов — в одном окне</figcaption>
           </figure>
         </section>
 
         <section class="project" id="wifi-control">
-          <h2>Мониторинг Wi-Fi <span class="tech-name">Wi-Fi контроллер</span></h2>
-          <p class="lead">UniFi-контроллер — это хорошо, но точки ещё надо найти, подключить и поправить ошибки. Этот сам понимает, когда в коммутатор воткнули новую точку, подключает её и засовывает в нужную папку — а ещё подсвечивает возможные ошибки.</p>
+          <h2><span data-i18n="pj.s4.t">Мониторинг Wi-Fi</span> <span class="tech-name">Wi-Fi контроллер</span></h2>
+          <p class="lead" data-i18n="pj.s4.lead">UniFi-контроллер — это хорошо, но точки ещё надо найти, подключить и поправить ошибки. Этот сам понимает, когда в коммутатор воткнули новую точку, подключает её и засовывает в нужную папку — а ещё подсвечивает возможные ошибки.</p>
           <ul>
-            <li>Автоматически обнаруживает и подключает новые точки UniFi</li>
-            <li>Подсвечивает ошибки конфигурации и отвалившиеся точки</li>
+            <li data-i18n="pj.s4.b1">Автоматически обнаруживает и подключает новые точки UniFi</li>
+            <li data-i18n="pj.s4.b2">Подсвечивает ошибки конфигурации и отвалившиеся точки</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -138,17 +139,17 @@
             <div class="proj-thumbs">
               <button type="button" class="active"><img src="/images/work/wifi-unifi-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>529 точек UniFi на одном экране</figcaption>
+            <figcaption data-i18n="pj.s4.cap">529 точек UniFi на одном экране</figcaption>
           </figure>
         </section>
 
         <section class="project" id="web-awacs">
-          <h2>Счётчик посетителей и здоровье камер <span class="tech-name">Web Awacs</span></h2>
-          <p class="lead">Раньше посетителей считала отдельная программа, которая грузила каждый ПК. Коллега написал модуль, перенёсший этот функционал прямо в «Линию 8», и контроллер к нему — филиал подключается к системе в один клик.</p>
+          <h2><span data-i18n="pj.s5.t">Счётчик посетителей и здоровье камер</span> <span class="tech-name">Web Awacs</span></h2>
+          <p class="lead" data-i18n="pj.s5.lead">Раньше посетителей считала отдельная программа, которая грузила каждый ПК. Коллега написал модуль, перенёсший этот функционал прямо в «Линию 8», и контроллер к нему — филиал подключается к системе в один клик.</p>
           <ul>
-            <li>Сбор счётчиков посетителей из «Линии 8» со всех филиалов в одну панель</li>
-            <li>Мониторинг ошибок, количества камер и лицензий на видеосервере</li>
-            <li>Настройка NTP-сервера на камерах из контроллера</li>
+            <li data-i18n="pj.s5.b1">Сбор счётчиков посетителей из «Линии 8» со всех филиалов в одну панель</li>
+            <li data-i18n="pj.s5.b2">Мониторинг ошибок, количества камер и лицензий на видеосервере</li>
+            <li data-i18n="pj.s5.b3">Настройка NTP-сервера на камерах из контроллера</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -159,17 +160,17 @@
               <button type="button" class="active"><img src="/images/work/awacs-list-320.webp" alt="" loading="lazy" /></button>
               <button type="button"><img src="/images/work/awacs-menu-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>Подключение филиала в один клик: ошибки, камеры, лицензии, NTP</figcaption>
+            <figcaption data-i18n="pj.s5.cap">Подключение филиала в один клик: ошибки, камеры, лицензии, NTP</figcaption>
           </figure>
         </section>
 
         <section class="project" id="helpers">
-          <h2>Автоматизация <span class="tech-name">Zabbix + MobaXterm + Gitea</span></h2>
-          <p class="lead">Тут в целом автоматизация: новый магазин подключается к мониторингу одной формой вместо часа ручной работы, доступы к оборудованию собираются сами, а весь вайбкод лежит в своём Gitea.</p>
+          <h2><span data-i18n="pj.s6.t">Автоматизация</span> <span class="tech-name">Zabbix + MobaXterm + Gitea</span></h2>
+          <p class="lead" data-i18n="pj.s6.lead">Тут в целом автоматизация: новый магазин подключается к мониторингу одной формой вместо часа ручной работы, доступы к оборудованию собираются сами, а весь вайбкод лежит в своём Gitea.</p>
           <ul>
-            <li>Добавление всего оборудования филиала в Zabbix по шаблонам</li>
-            <li>Сессии MobaXterm для всех филиалов собираются сами из таблицы</li>
-            <li>Свой Gitea для удобства вайбкодинга</li>
+            <li data-i18n="pj.s6.b1">Добавление всего оборудования филиала в Zabbix по шаблонам</li>
+            <li data-i18n="pj.s6.b2">Сессии MobaXterm для всех филиалов собираются сами из таблицы</li>
+            <li data-i18n="pj.s6.b3">Свой Gitea для удобства вайбкодинга</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -184,17 +185,17 @@
               <button type="button"><img src="/images/work/monitoring-automation-320.webp" alt="" loading="lazy" /></button>
               <button type="button"><img src="/images/work/repo-soft-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>Свой Gitea, репозиторий софта и автоматические реакции мониторинга</figcaption>
+            <figcaption data-i18n="pj.s6.cap">Свой Gitea, репозиторий софта и автоматические реакции мониторинга</figcaption>
           </figure>
         </section>
 
         <section class="project" id="devline-store">
-          <h2>Учёт лицензий видеонаблюдения <span class="tech-name">DevLine Store</span></h2>
-          <p class="lead">16 тысяч активированных камер на 376 филиалах — и всё это лицензии, которые надо где-то считать. Раньше считали в экселе и пересчитывали вручную.</p>
+          <h2><span data-i18n="pj.s7.t">Учёт лицензий видеонаблюдения</span> <span class="tech-name">DevLine Store</span></h2>
+          <p class="lead" data-i18n="pj.s7.lead">16 тысяч активированных камер на 376 филиалах — и всё это лицензии, которые надо где-то считать. Раньше считали в экселе и пересчитывали вручную.</p>
           <ul>
-            <li>Все ключи по всем филиалам в одной таблице: что активировано, что свободно</li>
-            <li>Перенос и распределение лицензий без цирка с почтой и Excel</li>
-            <li>Видно, где лицензии лежат мёртвым грузом — и где их не хватает</li>
+            <li data-i18n="pj.s7.b1">Все ключи по всем филиалам в одной таблице: что активировано, что свободно</li>
+            <li data-i18n="pj.s7.b2">Перенос и распределение лицензий без цирка с почтой и Excel</li>
+            <li data-i18n="pj.s7.b3">Видно, где лицензии лежат мёртвым грузом — и где их не хватает</li>
           </ul>
           <figure class="proj-gallery">
             <div class="proj-view">
@@ -205,7 +206,7 @@
               <button type="button" class="active"><img src="/images/work/dvs-licenses-320.webp" alt="" loading="lazy" /></button>
               <button type="button"><img src="/images/work/dvs-menu-320.webp" alt="" loading="lazy" /></button>
             </div>
-            <figcaption>Все лицензии видеонаблюдения дивизиона в одном месте</figcaption>
+            <figcaption data-i18n="pj.s7.cap">Все лицензии видеонаблюдения дивизиона в одном месте</figcaption>
           </figure>
         </section>
 

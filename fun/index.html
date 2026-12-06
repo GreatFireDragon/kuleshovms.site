@@ -20,18 +20,19 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="/Layout/sidebar.html?v=26"
+      href="/Layout/sidebar.html?v=30"
       as="fetch"
       crossorigin="anonymous"
       fetchpriority="high"
     />
-    <link href="/style.css?v=26" rel="stylesheet" />
+    <link href="/style.css?v=27" rel="stylesheet" />
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/gaps.css?v=2" rel="stylesheet" />
     <link href="/crt.css?v=3" rel="stylesheet" />
     <script src="/gaps-variants.js?v=4" defer></script>
     <script src="/gaps-core.js?v=4" defer></script>
-    <script src="/layout.js?v=31" defer fetchpriority="high"></script>
+    <script src="/i18n.js?v=1" defer></script>
+    <script src="/layout.js?v=32" defer fetchpriority="high"></script>
     <link href="/about/index.css?v=29" rel="stylesheet" />
     <style>
       /* Всё во всю ширину, кроме компактных вставок — они идут по две в ряд */
@@ -72,12 +73,12 @@
         <noscript>Please enable JavaScript to view this website!</noscript>
 
         <section>
-          <h1>🎪 Хиханьки-хаханьки</h1>
-          <p>
+          <h1 data-i18n="fn.h">🎪 Хиханьки-хаханьки</h1>
+          <p data-i18n="fn.p">
             Сюда переехали все интерактивные вставки с главной — тыкай, ломай,
             чини обратно. Тут змейка, CRT-панель, лампочки, скрепка и всё остальное.
           </p>
-          <p class="back"><a href="/">← назад к резюме</a></p>
+          <p class="back"><a href="/" data-i18n="fn.back">← назад к резюме</a></p>
         </section>
 
         <!-- Вставки: те же .gap-v, что на главной. Порядок крутится по кругу. -->
@@ -95,8 +96,8 @@
           <div class="gap-v gap-news" data-v="news">
             <b class="news-tag">BREAKING</b>
             <div class="txt-ticker"><div class="txt-track">
-              <span>Принтер снова зажевал бумагу — эксперты разводят руками</span><span>Все серверы на связи, админ подозрительно спокоен</span><span>Cursor написал ещё один сервис, пока админ пил кофе</span><span>Учёные: в 90% случаев виноват DNS-сервер</span>
-              <span>Принтер снова зажевал бумагу — эксперты разводят руками</span><span>Все серверы на связи, админ подозрительно спокоен</span><span>Cursor написал ещё один сервис, пока админ пил кофе</span><span>Учёные: в 90% случаев виноват DNS-сервер</span>
+              <span data-i18n="gn.1">Принтер снова зажевал бумагу — эксперты разводят руками</span><span data-i18n="gn.2">Все серверы на связи, админ подозрительно спокоен</span><span data-i18n="gn.3">Cursor написал ещё один сервис, пока админ пил кофе</span><span data-i18n="gn.4">Учёные: в 90% случаев виноват DNS-сервер</span>
+              <span data-i18n="gn.1">Принтер снова зажевал бумагу — эксперты разводят руками</span><span data-i18n="gn.2">Все серверы на связи, админ подозрительно спокоен</span><span data-i18n="gn.3">Cursor написал ещё один сервис, пока админ пил кофе</span><span data-i18n="gn.4">Учёные: в 90% случаев виноват DNS-сервер</span>
             </div></div>
           </div>
 
@@ -120,7 +121,7 @@
           <div class="gap-v gap-uptime" data-v="uptime">
             <span class="up-label">uptime:</span>
             <span class="up-value js-uptime">… days</span>
-            <span class="up-ok">● load average: стабильно</span>
+            <span class="up-ok" data-i18n="g.up">● load average: стабильно</span>
           </div>
 
           <!-- 7. Мини-терминал -->
@@ -130,20 +131,20 @@
 
           <!-- 8. Загрузка опыта -->
           <div class="gap-v gap-loading" data-v="loading">
-            <span>копирование опыта…</span>
+            <span data-i18n="g.ld">копирование опыта…</span>
             <div class="load-bar"><i></i></div>
             <span class="load-pct">0%</span>
-            <span class="load-eta">осталось: считаю…</span>
+            <span class="load-eta" data-i18n="g.le">осталось: считаю…</span>
           </div>
 
           <!-- 9. Лампочки стойки -->
           <div class="gap-v gap-leds" data-v="leds">
-            <span class="led on"></span>сеть
-            <span class="led on d2"></span>серверы
-            <span class="led on d3"></span>камеры
-            <span class="led warn"></span>Wi-Fi
-            <span class="led on d4"></span>сервисы
-            <span class="led on"></span>кофе
+            <span class="led on"></span><span data-i18n="g.l1">сеть</span>
+            <span class="led on d2"></span><span data-i18n="g.l2">серверы</span>
+            <span class="led on d3"></span><span data-i18n="g.l3">камеры</span>
+            <span class="led warn"></span><span data-i18n="g.l4">Wi-Fi</span>
+            <span class="led on d4"></span><span data-i18n="g.l5">сервисы</span>
+            <span class="led on"></span><span data-i18n="g.l6">кофе</span>
           </div>
 
           <!-- 10. Пиксельный кабель -->

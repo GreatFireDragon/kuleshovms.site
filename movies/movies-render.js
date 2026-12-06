@@ -71,7 +71,7 @@
   };
 
   var state = { lang: "en", q: "", genre: "", decade: "", type: "", sort: "added" };
-  try { state.lang = localStorage.getItem("movies-lang") === "ru" ? "ru" : "en"; } catch (e) {}
+  try { state.lang = (localStorage.getItem("site-lang") || localStorage.getItem("movies-lang")) === "ru" ? "ru" : "en"; } catch (e) {}
 
   var seq = 0;
   function titles(t) {
@@ -515,6 +515,14 @@
         try { localStorage.setItem("movies-lang", state.lang); } catch (e) {}
         render();
       });
+    });
+    /* глобальный тоггл в сайдбаре */
+    window.addEventListener("site-lang", function (e) {
+      if (e.detail !== state.lang) {
+        state.lang = e.detail;
+        try { localStorage.setItem("movies-lang", state.lang); } catch (err) {}
+        render();
+      }
     });
     var grid = $("#movie-grid");
     document.addEventListener("click", function (e) {

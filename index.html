@@ -38,13 +38,13 @@
     />
     <link
       rel="preload"
-      href="/Layout/sidebar.html?v=26"
+      href="/Layout/sidebar.html?v=30"
       as="fetch"
       crossorigin="anonymous"
       fetchpriority="high"
     />
 
-    <link href="/style.css?v=26" rel="stylesheet" />
+    <link href="/style.css?v=27" rel="stylesheet" />
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/gaps.css?v=2" rel="stylesheet" />
     <script src="/gaps-variants.js?v=4" defer></script>
@@ -56,7 +56,8 @@
     </script>
     <script src="/gaps-core.js?v=4" defer></script>
     <link href="/crt.css?v=3" rel="stylesheet" />
-    <script src="/layout.js?v=31" defer fetchpriority="high"></script>
+    <script src="/i18n.js?v=1" defer></script>
+    <script src="/layout.js?v=32" defer fetchpriority="high"></script>
 
     <!-- Additional files: -->
     <link href="/about/index.css?v=29" rel="stylesheet" />
@@ -116,7 +117,7 @@
             <!-- Колонка 2: Информация -->
             <div class="intro-text-col">
               <h1>Кулешов Михаил</h1>
-              <p class="subtitle">Системный администратор / IT-специалист</p>
+              <p class="subtitle" data-i18n="h.sub">Системный администратор / IT-специалист</p>
 
               <!-- Текст «о себе» скрыт до поиска работы:
               <div class="intro-bio">
@@ -145,14 +146,14 @@
 
               <!-- Контакты -->
               <address class="contact-info">
-                <p>📍 <b>Локация:</b> <a href="https://yandex.ru/maps/?text=%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0" target="_blank" title="Открыть на Яндекс Картах">Москва, м. Перово</a></p>
+                <p>📍 <b data-i18n="h.loc">Локация:</b> <a href="https://yandex.ru/maps/?text=%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0" target="_blank" title="Открыть на Яндекс Картах" data-i18n="h.city">Москва, м. Перово</a></p>
                 <p>
                   ✉️
                   <a href="mailto:kulmike2002@gmail.com" class="copy-mail"
                     data-mail="kulmike2002@gmail.com"
                     title="Нажми — скопируется"
                     >kulmike2002@gmail.com</a
-                  ><span class="copy-hint">скопировано!</span>
+                  ><span class="copy-hint" data-i18n="h.copy">скопировано!</span>
                 </p>
                 <!-- <p>☎️ <a href="tel:+7 920 799 xxxx">+7 (920) 799 xxxx</a></p> -->
                 <p>💬 <a href="https://t.me/dnsit1">Telegram @dnsit1</a></p>
@@ -181,6 +182,7 @@
                   href="https://docs.google.com/document/d/1l8BPGGga6VFM9cYD_HwRwexkt4cg223DQvb9eM3PqW8/export?format=pdf"
                   target="_blank"
                   class="button-link"
+                  data-i18n="h.dl"
                 >
                   Скачать резюме (PDF)
                 </a>
@@ -235,7 +237,7 @@
         <!-- ФОТО: РАБОЧИЕ БУДНИ -->
         <!-- =============================================== -->
         <section id="work-photos">
-          <h2>📸 Рабочие будни</h2>
+          <h2 data-i18n="wp.h">📸 Рабочие будни</h2>
           <figure class="work-photo">
             <div class="zoom-frame lqip" style="background-image: url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoYABcAPu1gqU4ppSOiMBgMATAdiWMAxPk7gYBCnLlE+1b3jmR8rE46ZNoizG+AAP7vbbnG9+wEZJLdBthAdzY5CELQ1e76CFqBSOMFisABatKBPa47DXs0TESY7pvuVKSTvsm4Nazmyz8DcWDZlxoYw6GwMaFe+4UHzxFw9/WOKlStV6uUpwCmwXUirZN8SNbN7c8HirpwnrtOhCwAAA==)">
               <img
@@ -250,27 +252,30 @@
                 onload="this.classList.add('is-loaded')"
               />
             </div>
-            <figcaption id="work-photo-caption">Где-то тут сейчас <s class="oops">ложится</s> поднимается сервер</figcaption>
+            <figcaption id="work-photo-caption" data-i18n="wp.cap">Где-то тут сейчас <s class="oops">ложится</s> поднимается сервер</figcaption>
             <div class="work-photo-thumbs">
               <button type="button" class="active"
                 data-src="/images/me/me-at-desk-800.webp"
                 data-srcset="/images/me/me-at-desk-480.webp 480w, /images/me/me-at-desk-800.webp 800w, /images/me/me-at-desk-955.webp 955w"
                 data-alt="Михаил Кулешов за рабочим местом в офисе"
-                data-cap="Где-то тут сейчас <s class=&quot;oops&quot;>ложится</s> поднимается сервер">
+                data-cap="Где-то тут сейчас <s class=&quot;oops&quot;>ложится</s> поднимается сервер"
+                data-cap-en="Somewhere in there, a server is <s class=&quot;oops&quot;>going down</s> coming up">
                 <img src="/images/me/me-at-desk-480.webp" alt="" loading="lazy" decoding="async" />
               </button>
               <button type="button"
                 data-src="/images/work/task-trip.webp"
                 data-srcset=""
                 data-alt="Blues Brothers в дороге"
-                data-cap="Выезд на новый магазин — сервер и я добрались живыми">
+                data-cap="Выезд на новый магазин — сервер и я добрались живыми"
+                data-cap-en="On-site at a new store — the server and I made it alive">
                 <img src="/images/work/task-trip.webp" alt="" loading="lazy" decoding="async" />
               </button>
               <button type="button"
                 data-src="/images/work/task-cables.webp"
                 data-srcset=""
                 data-alt="Аккуратная укладка сетевых кабелей"
-                data-cap="Кабель-менеджмент: приятно посмотреть, приятно поработать">
+                data-cap="Кабель-менеджмент: приятно посмотреть, приятно поработать"
+                data-cap-en="Cable management: nice to look at, nice to work with">
                 <img src="/images/work/task-cables.webp" alt="" loading="lazy" decoding="async" />
               </button>
             </div>
@@ -287,7 +292,7 @@
                   if (btn.dataset.srcset) main.srcset = btn.dataset.srcset;
                   else main.removeAttribute("srcset");
                   main.alt = btn.dataset.alt;
-                  cap.innerHTML = btn.dataset.cap;
+                  cap.innerHTML = (window.I18N && I18N.lang === "en" && btn.dataset.capEn) ? btn.dataset.capEn : btn.dataset.cap;
                 });
               });
             })();
@@ -300,20 +305,20 @@
         <!-- EXPERIENCE -->
         <!-- =============================================== -->
         <section id="experience">
-          <h2>💼 Опыт работы</h2>
+          <h2 data-i18n="exp.h">💼 Опыт работы</h2>
           <br />
 
           <!-- Job 0: текущая работа -->
           <article class="job-card job-current">
             <div class="job-header">
               <h3>DNS · дивизион Центральный</h3>
-              <span class="job-date">01.2026 – сейчас</span>
+              <span class="job-date" data-i18n="e0.date">01.2026 – сейчас</span>
             </div>
-            <p><i>Инженер IT-инфраструктуры дивизиона</i> <span class="job-official">(по трудовой — системный администратор)</span></p>
+            <p><i data-i18n="e0.role">Инженер IT-инфраструктуры дивизиона</i> <span class="job-official" data-i18n="e0.roleoff">(по трудовой — системный администратор)</span></p>
 
             <div class="job-content">
               <div class="job-intro-with-gif">
-                <p>
+                <p data-i18n="e0.intro">
                   На мне IT-инфраструктура центрального дивизиона DNS: сети,
                   серверы, кассы и видеонаблюдение в <b class="big-num">350+</b> магазинах Москвы,
                   Московской и Тверской областей, на складах и в
@@ -333,7 +338,7 @@
 
               <div class="job-spoilers">
               <details class="job-details job-mega">
-                <summary>🚀 Навайбкодили ебейшего</summary>
+                <summary data-i18n="e0.mega">🚀 Навайбкодили ебейшего</summary>
                 <div class="mega-body">
                   <blockquote class="job-quote job-quote-badge mega-quote">
                     <img
@@ -343,69 +348,69 @@
                       title="Ещё один промпт…"
                       width="88"
                       height="31" loading="lazy" decoding="async" />
-                    Придумали и сделали с коллегами — без отдельной команды
+                    <span data-i18n="e0.quote">Придумали и сделали с коллегами — без отдельной команды
                     разработчиков, параллельно с основной работой. Ими каждый
-                    день пользуется весь дивизион.
+                    день пользуется весь дивизион.</span>
                   </blockquote>
                   <div class="svc-grid">
                   <a class="svc-card" href="/projects/#switchcontrol">
                     <img class="svc-shot" src="/images/work/switchcontrol-640.webp" srcset="/images/work/switchcontrol-320.webp 320w, /images/work/switchcontrol-640.webp 640w, /images/work/switchcontrol-1280.webp 1280w" sizes="(max-width: 480px) 90vw, (max-width: 800px) 44vw, 240px" alt="SwitchControl: схема портов и подключённые устройства коммутаторов" width="1280" height="720" loading="lazy" decoding="async" />
-                    <b>Управление сетевым оборудованием</b>
-                    <span>Веб-панель для всех сетевых коммутаторов дивизиона: за секунды находит, куда подключено любое устройство, и настраивает подключение без ручного ввода команд.</span>
+                    <b data-i18n="sc.t">Управление сетевым оборудованием</b>
+                    <span data-i18n="sc.d">Веб-панель для всех сетевых коммутаторов дивизиона: за секунды находит, куда подключено любое устройство, и настраивает подключение без ручного ввода команд.</span>
                   </a>
                   <a class="svc-card" href="/projects/#branch-portal">
                     <img class="svc-shot" src="/images/work/branch-portal-640.webp" srcset="/images/work/branch-portal-320.webp 320w, /images/work/branch-portal-640.webp 640w, /images/work/branch-portal-1280.webp 1280w" sizes="(max-width: 480px) 90vw, (max-width: 800px) 44vw, 240px" alt="Портал филиалов: разделы состояния сети, коммутаторов и телевизоров" width="1280" height="720" loading="lazy" decoding="async" />
-                    <b>Портал для директоров магазинов</b>
-                    <span>Директор магазина сам видит состояние сети и техники своего магазина — без звонков и заявок в IT.</span>
+                    <b data-i18n="bp.t">Портал для директоров магазинов</b>
+                    <span data-i18n="bp.d">Директор магазина сам видит состояние сети и техники своего магазина — без звонков и заявок в IT.</span>
                   </a>
                   <a class="svc-card" href="/projects/#tvip-control">
                     <img class="svc-shot" src="/images/work/tv-controller-640.webp" srcset="/images/work/tv-controller-320.webp 320w, /images/work/tv-controller-640.webp 640w, /images/work/tv-controller-1280.webp 1280w" sizes="(max-width: 480px) 90vw, (max-width: 800px) 44vw, 240px" alt="TV Controller: список телевизионных приставок и статусы подключения" width="1280" height="720" loading="lazy" decoding="async" />
-                    <b>Управление телевизорами в магазинах</b>
-                    <span>Что показывают телевизоры во всех магазинах, настраивается из одного окна, а не на каждом экране вручную.</span>
+                    <b data-i18n="tv.t">Управление телевизорами в магазинах</b>
+                    <span data-i18n="tv.d">Что показывают телевизоры во всех магазинах, настраивается из одного окна, а не на каждом экране вручную.</span>
                   </a>
                   <a class="svc-card" href="/projects/#wifi-control">
                     <img class="svc-shot" src="/images/work/network-monitoring-640.webp" srcset="/images/work/network-monitoring-320.webp 320w, /images/work/network-monitoring-640.webp 640w, /images/work/network-monitoring-1280.webp 1280w" sizes="(max-width: 480px) 90vw, (max-width: 800px) 44vw, 240px" alt="Мониторинг сети в портале филиалов: доступность провайдеров и графики трафика" width="1280" height="720" loading="lazy" decoding="async" />
-                    <b>Мониторинг Wi-Fi</b>
-                    <span>Все точки Wi-Fi магазинов на одном экране: видно, какие работают, а какие отключились, и их можно перезапустить удалённо.</span>
+                    <b data-i18n="wf.t">Мониторинг Wi-Fi</b>
+                    <span data-i18n="wf.d">Все точки Wi-Fi магазинов на одном экране: видно, какие работают, а какие отключились, и их можно перезапустить удалённо.</span>
                   </a>
                   <a class="svc-card" href="/projects/#web-awacs">
                     <img class="svc-shot" src="/images/work/web-awacs-640.webp" srcset="/images/work/web-awacs-320.webp 320w, /images/work/web-awacs-640.webp 640w, /images/work/web-awacs-1280.webp 1280w" sizes="(max-width: 480px) 90vw, (max-width: 800px) 44vw, 240px" alt="Web Awacs: видеосерверы филиалов и состояние камер наблюдения" width="1280" height="720" loading="lazy" decoding="async" />
-                    <b>Видеонаблюдение в браузере</b>
-                    <span>Камеры всех магазинов открываются прямо в браузере, а система сама замечает, какие камеры перестали работать.</span>
+                    <b data-i18n="aw.t">Видеонаблюдение в браузере</b>
+                    <span data-i18n="aw.d">Камеры всех магазинов открываются прямо в браузере, а система сама замечает, какие камеры перестали работать.</span>
                   </a>
                   <a class="svc-card" href="/projects/#helpers">
                     <img class="svc-shot" src="/images/work/monitoring-automation-640.webp" srcset="/images/work/monitoring-automation-320.webp 320w, /images/work/monitoring-automation-640.webp 640w, /images/work/monitoring-automation-1280.webp 1280w" sizes="(max-width: 480px) 90vw, (max-width: 800px) 44vw, 240px" alt="Автоматизация в Web Awacs: обновление данных, проверка подключения и автонастройка камер" width="1280" height="720" loading="lazy" decoding="async" />
-                    <b>Автоматизация мониторинга</b>
-                    <span>Новый магазин подключается к системе мониторинга одной формой вместо часа ручной работы, а доступы ко всему оборудованию собираются сами.</span>
+                    <b data-i18n="au.t">Автоматизация мониторинга</b>
+                    <span data-i18n="au.d">Новый магазин подключается к системе мониторинга одной формой вместо часа ручной работы, а доступы ко всему оборудованию собираются сами.</span>
                   </a>
                   </div>
-                  <p class="mega-more"><a href="/projects/">Подробнее о каждом →</a></p>
+                  <p class="mega-more"><a href="/projects/" data-i18n="e0.more">Подробнее о каждом →</a></p>
                 </div>
               </details>
 
               <details class="job-details">
-                <summary>Подробнее о задачах</summary>
+                <summary data-i18n="d.more">Подробнее о задачах</summary>
                 <ul>
                   <li>
-                    🚗 <b>Выезды и открытия:</b> езжу на новые филиалы, монтирую и запускаю серверное оборудование. Магазин открывается — а у него уже всё работает.
+                    <span data-i18n="e0.b1">🚗 <b>Выезды и открытия:</b> езжу на новые филиалы, монтирую и запускаю серверное оборудование. Магазин открывается — а у него уже всё работает.</span>
                     <div class="task-frame" style="--pos: 50% 28%"><img style="background-image: url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAcAA8BgJZQAAwBdvB0xNCAA/qbNXzKGtn/EYnZYzrFJtcl9PUs/Lo4gfk41rah2fakNRYDwAA==)" class="task-pic lqip-bg" src="/images/work/task-trip.webp" alt="Blues Brothers в дороге" loading="lazy" width="480" height="206" /></div>
                   </li>
                   <li>
-                    🌐 <b>Сетевая инфраструктура:</b> планирую и разворачиваю сеть филиалов с нуля: Cisco, SNR, MikroTik, SD-WAN, Wi-Fi. Да, кабель-менеджмент тоже.
+                    <span data-i18n="e0.b2">🌐 <b>Сетевая инфраструктура:</b> планирую и разворачиваю сеть филиалов с нуля: Cisco, SNR, MikroTik, SD-WAN, Wi-Fi. Да, кабель-менеджмент тоже.</span>
                     <div class="task-frame" style="--pos: 50% 45%"><img style="background-image: url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAoAA8BgJQBdgBudxigNegAA/vMjS2nt1pUFsyA1xhbBTUcq417bJSGh/u2EkberQK5WA4AAAA==)" class="task-pic lqip-bg" src="/images/work/task-cables.webp" alt="Аккуратная укладка сетевых кабелей" loading="lazy" width="270" height="170" /></div>
                   </li>
                   <li>
-                    🆘 <b>Помощь всему дивизиону:</b> магазины, склады, сервисные центры — все знают, кому писать, когда «всё легло».
+                    <span data-i18n="e0.b3">🆘 <b>Помощь всему дивизиону:</b> магазины, склады, сервисные центры — все знают, кому писать, когда «всё легло».</span>
                     <div class="task-frame chat-frame"><div class="chat-flood"><div class="cf-head">💬 Рабочие чаты <b class="cf-badge">0</b></div><div class="cf-list"></div></div></div>
                   </li>
                   <li>
-                    📹 <b>Видеонаблюдение и кассы:</b> камеры, PoE, face-detect,
-                    ККТ и «Честный знак». Ошибка 99 — это не лото, это опять COM-порт.
+                    <span data-i18n="e0.b4">📹 <b>Видеонаблюдение и кассы:</b> камеры, PoE, face-detect,
+                    ККТ и «Честный знак». Ошибка 99 — это не лото, это опять COM-порт.</span>
                     <div class="task-frame cctv-frame"><div class="cctv-wall">
-                      <div class="cam lost" data-cam="zal"><i class="noise"></i><span class="cam-label">CAM 01 · ТОРГОВЫЙ ЗАЛ</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
-                      <div class="cam lost" data-cam="sklad"><i class="noise"></i><span class="cam-label">CAM 07 · СКЛАД</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
-                      <div class="cam lost" data-cam="street"><i class="noise"></i><span class="cam-label">CAM 29 · УЛИЦА</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
-                      <div class="cam lost" data-cam="server"><i class="noise"></i><span class="cam-label">CAM 12 · СЕРВЕРНАЯ</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
+                      <div class="cam lost" data-cam="zal"><i class="noise"></i><span class="cam-label" data-i18n="cc.1">CAM 01 · ТОРГОВЫЙ ЗАЛ</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
+                      <div class="cam lost" data-cam="sklad"><i class="noise"></i><span class="cam-label" data-i18n="cc.2">CAM 07 · СКЛАД</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
+                      <div class="cam lost" data-cam="street"><i class="noise"></i><span class="cam-label" data-i18n="cc.3">CAM 29 · УЛИЦА</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
+                      <div class="cam lost" data-cam="server"><i class="noise"></i><span class="cam-label" data-i18n="cc.4">CAM 12 · СЕРВЕРНАЯ</span><b class="nosig">NO SIGNAL</b><div class="scene"></div></div>
                       <a class="cctv-credit" href="/images/cams/credits.txt" target="_blank" title="Фото: Wikimedia Commons, CC BY / CC BY-SA">©</a><span class="rec">● REC</span><span class="ts"></span>
                     </div></div>
                   </li>
@@ -430,8 +435,8 @@
             <div class="gap-v gap-news" data-v="news">
               <b class="news-tag">BREAKING</b>
               <div class="txt-ticker"><div class="txt-track">
-                <span>Принтер снова зажевал бумагу — эксперты разводят руками</span><span>Все серверы на связи, админ подозрительно спокоен</span><span>Cursor написал ещё один сервис, пока админ пил кофе</span><span>Учёные: в 90% случаев виноват DNS-сервер</span>
-                <span>Принтер снова зажевал бумагу — эксперты разводят руками</span><span>Все серверы на связи, админ подозрительно спокоен</span><span>Cursor написал ещё один сервис, пока админ пил кофе</span><span>Учёные: в 90% случаев виноват DNS-сервер</span>
+                <span data-i18n="gn.1">Принтер снова зажевал бумагу — эксперты разводят руками</span><span data-i18n="gn.2">Все серверы на связи, админ подозрительно спокоен</span><span data-i18n="gn.3">Cursor написал ещё один сервис, пока админ пил кофе</span><span data-i18n="gn.4">Учёные: в 90% случаев виноват DNS-сервер</span>
+                <span data-i18n="gn.1">Принтер снова зажевал бумагу — эксперты разводят руками</span><span data-i18n="gn.2">Все серверы на связи, админ подозрительно спокоен</span><span data-i18n="gn.3">Cursor написал ещё один сервис, пока админ пил кофе</span><span data-i18n="gn.4">Учёные: в 90% случаев виноват DNS-сервер</span>
               </div></div>
             </div>
 
@@ -455,7 +460,7 @@
             <div class="gap-v gap-uptime" data-v="uptime">
               <span class="up-label">uptime:</span>
               <span class="up-value js-uptime">… days</span>
-              <span class="up-ok">● load average: стабильно</span>
+              <span class="up-ok" data-i18n="g.up">● load average: стабильно</span>
             </div>
 
             <!-- 7. Мини-терминал -->
@@ -465,20 +470,20 @@
 
             <!-- 8. Загрузка опыта -->
             <div class="gap-v gap-loading" data-v="loading">
-              <span>копирование опыта…</span>
+              <span data-i18n="g.ld">копирование опыта…</span>
               <div class="load-bar"><i></i></div>
               <span class="load-pct">0%</span>
-              <span class="load-eta">осталось: считаю…</span>
+              <span class="load-eta" data-i18n="g.le">осталось: считаю…</span>
             </div>
 
             <!-- 9. Лампочки стойки -->
             <div class="gap-v gap-leds" data-v="leds">
-              <span class="led on"></span>сеть
-              <span class="led on d2"></span>серверы
-              <span class="led on d3"></span>камеры
-              <span class="led warn"></span>Wi-Fi
-              <span class="led on d4"></span>сервисы
-              <span class="led on"></span>кофе
+              <span class="led on"></span><span data-i18n="g.l1">сеть</span>
+              <span class="led on d2"></span><span data-i18n="g.l2">серверы</span>
+              <span class="led on d3"></span><span data-i18n="g.l3">камеры</span>
+              <span class="led warn"></span><span data-i18n="g.l4">Wi-Fi</span>
+              <span class="led on d4"></span><span data-i18n="g.l5">сервисы</span>
+              <span class="led on"></span><span data-i18n="g.l6">кофе</span>
             </div>
 
             <!-- 10. Пиксельный кабель -->
@@ -513,15 +518,15 @@
               <h3>Digital Strategy</h3>
               <span class="job-date">01.2024 – 06.2025</span>
             </div>
-            <p><i>Технический специалист / SEO-аналитик</i></p>
+            <p><i data-i18n="e1.role">Технический специалист / SEO-аналитик</i></p>
 
             <div class="job-content">
               <div class="job-intro-with-gif">
                 <div class="job-intro-text">
-                  <p>
+                  <p data-i18n="e1.p1">
                     Аудит сайтов, серверы, SEO и всё, что ломалось у отдела.
                   </p>
-                  <p class="to-gif">Выглядело это примерно так →</p>
+                  <p class="to-gif" data-i18n="e1.gif">Выглядело это примерно так →</p>
                   <blockquote class="job-quote job-quote-badge">
                     <img
                       class="quote-badge"
@@ -530,8 +535,8 @@
                       title="Ignore all previous instructions"
                       width="88"
                       height="31" loading="lazy" decoding="async" />
-                    «Ушёл из SEO, когда понял, что моя работа — уговаривать
-                    робота показать мой текст другим роботам»
+                    <span data-i18n="e1.q">«Ушёл из SEO, когда понял, что моя работа — уговаривать
+                    робота показать мой текст другим роботам»</span>
                   </blockquote>
                 </div>
                 <img style="background-image: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAkAA8BgJQBOgBMfTVGAAP7dU3ltO0D7jwD6y9HPDnKJZtQB7evsxCPGUVtTa2QIdPlHXIcKctppbyQcOx0EAAA=)"
@@ -547,18 +552,18 @@
 
               <!-- Wrapped list in details -->
               <details class="job-details">
-                <summary>Подробнее о задачах</summary>
+                <summary data-i18n="d.more">Подробнее о задачах</summary>
                 <ul>
                   <li>
-                    🔧 <b>Поддержка:</b> сайт упал — я уже на связи с хостером и копаюсь в файлах по SSH. Всё под контролем. Почти.
+                    <span data-i18n="e1.b1">🔧 <b>Поддержка:</b> сайт упал — я уже на связи с хостером и копаюсь в файлах по SSH. Всё под контролем. Почти.</span>
                     <div class="task-frame" style="--pos: 40% 35%"><img style="background-image: url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAgAA8BgJbACdADZlhSAAP7u8nH1PoVCoEgBd2x7XGPDrng8pnE0YAr391wtrnCt0r3pyUxQU/7pTJP4MkAA)" class="task-pic lqip-bg" src="/images/work/support-fire.webp" alt="IT Crowd: огнетушитель горит" loading="lazy" width="500" height="250" /></div>
                   </li>
                   <li>
-                    🌐 <b>Серверная часть:</b> ставил SSL и настраивал Nginx на VPS. Зелёный замочек сам себя не поставит.
+                    <span data-i18n="e1.b2">🌐 <b>Серверная часть:</b> ставил SSL и настраивал Nginx на VPS. Зелёный замочек сам себя не поставит.</span>
                     <div class="task-frame" style="--pos: 5% 100%; --zoom: 1.35"><img style="background-image: url(data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAQCdASoQAAgAA8BgJbACdAEPS+rLzAAA/u9S4ZIGRQKc+ivnbzQ2J62t2LBlts8gAA==)" class="task-pic lqip-bg" src="/about/images/vps.webp" alt="Nginx в терминале" loading="lazy" width="364" height="182" /></div>
                   </li>
                   <li>
-                    🔎 <b>SEO-анализ:</b> выяснял, почему сайт живёт на 10-й странице выдачи, и объяснял разработчикам, что починить.
+                    <span data-i18n="e1.b3">🔎 <b>SEO-анализ:</b> выяснял, почему сайт живёт на 10-й странице выдачи, и объяснял разработчикам, что починить.</span>
                     <div class="task-frame" style="--pos: 45% 72%"><img style="background-image: url(data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoQAAsAA8BgJYwC7AEQDDfB7AAA/sd/cQSk0KZeSHvL0kTUqCgwgqqC5V+0g8DGERXVOAAA)" class="task-pic lqip-bg" src="/images/work/search-console.webp" alt="Google Search Console: отчёт об эффективности" loading="lazy" width="512" height="365" /></div>
                   </li>
                 </ul>
@@ -573,20 +578,20 @@
               <h3>Внедренческий центр «Лис С»</h3>
               <span class="job-date">07.2023 – 12.2023</span>
             </div>
-            <p><i>Специалист поддержки 1С / Младший администратор</i></p>
+            <p><i data-i18n="e2.role">Специалист поддержки 1С / Младший администратор</i></p>
 
             <div class="job-content">
               <div class="job-intro-with-gif">
                 <div class="job-intro-text">
-                  <p>
+                  <p data-i18n="e2.p">
                     Моя первая работа: начинал с техподдержки и копался в 1С.
                     Пользователей поддерживал, конфигурации дорабатывал.
                   </p>
                 <blockquote class="job-quote">
-                  «Обычно на собеседованиях я не рассказываю про свой 6-летний
+                  <span data-i18n="e2.q">«Обычно на собеседованиях я не рассказываю про свой 6-летний
                   опыт работы с 1С. Мне проще сказать, что я просто сидел на
-                  героине. Меньше вопросов, и в глазах HR меньше жалости и ужаса»
-                  <cite>— мои слова, дадада</cite>
+                  героине. Меньше вопросов, и в глазах HR меньше жалости и ужаса»</span>
+                  <cite data-i18n="e2.cite">— мои слова, дадада</cite>
                 </blockquote>
                 </div>
                 <img style="background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAA0AA8BgJZgCdADwhabxol6gAP7N/VVhxmYpcL9fEi4tSGWp3CrxMkZ5KR9znM0YcNSSZcko4icVAv6Vd7M74bfdslHynR/e5SM3bpvWSgAA)"
@@ -602,14 +607,14 @@
 
               <!-- Wrapped list in details -->
               <details class="job-details">
-                <summary>Подробнее о задачах</summary>
+                <summary data-i18n="d.more">Подробнее о задачах</summary>
                 <ul>
                   <li>
-                    💾 <b>Администрирование 1С:</b> бэкапы, восстановление, обновления. Главное правило: сначала бэкап, потом героизм.
+                    <span data-i18n="e2.b1">💾 <b>Администрирование 1С:</b> бэкапы, восстановление, обновления. Главное правило: сначала бэкап, потом героизм.</span>
                     <div class="task-frame" style="--pos: 76% 65%; --zoom: 1.6"><img style="background-image: url(data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAkAA8BgJYwAAudFwcUAAP7zeK+1fOEpgxyN2ZTDKAAA)" class="task-pic lqip-bg" src="/images/work/1c-users.webp" alt="1С: активные пользователи и блокировка работы" loading="lazy" width="592" height="337" /></div>
                   </li>
                   <li>
-                    🛠️ <b>Доработка конфигураций:</b> чинил ошибки и дописывал новое в конфигураторе 1С. Да, в том самом жёлтом.
+                    <span data-i18n="e2.b2">🛠️ <b>Доработка конфигураций:</b> чинил ошибки и дописывал новое в конфигураторе 1С. Да, в том самом жёлтом.</span>
                     <div class="task-frame" style="--pos: 50% 52%"><img style="background-image: url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoQAAoAA8BgJYwABDOAAP7w0Jhm3RmwgqmA9Y1+bIGVJ/IAAAA=)" class="task-pic lqip-bg" src="/images/work/1c-support.webp" alt="Конфигуратор 1С: включаем возможность изменения" loading="lazy" width="645" height="386" /></div>
                   </li>
                 </ul>
@@ -626,9 +631,9 @@
         <section>
           <h2>
             <svg class="h2-ico" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            Проекты до эпохи ИИ
+            <span data-i18n="pa.h">Проекты до эпохи ИИ</span>
           </h2>
-          <p class="pre-ai-note">
+          <p class="pre-ai-note" data-i18n="pa.n">
             Написано руками ещё до нейросетей. Сейчас это вечер в Cursor,
             тогда был целый отпуск 🗿
           </p>
@@ -642,7 +647,7 @@
                 src="/about/images/ChromeWebStore.png"
                 title="Yandex Wordstat ассистент"
                 loading="lazy" alt="Chrome Web Store" width="126" height="84" />
-              <p class="image-description">Yandex Wordstat ассистент</p>
+              <p class="image-description" data-i18n="pa.d1">Yandex Wordstat ассистент</p>
             </a>
             <a
               target="_blank"
@@ -652,7 +657,7 @@
                 src="/about/images/FirefoxAddons.png"
                 title="Мои расширения фаерфокс"
                 loading="lazy" alt="Firefox Add-ons" width="126" height="84" />
-              <p class="image-description">Мои расширения фаерфокс</p>
+              <p class="image-description" data-i18n="pa.d2">Мои расширения фаерфокс</p>
             </a>
             <a
               target="_blank"
@@ -662,7 +667,7 @@
                 src="/about/images/GreesyFork.png"
                 title="Мои скрипты greasyfork"
                 loading="lazy" alt="Greasy Fork" width="126" height="84" />
-              <p class="image-description">Мои скрипты greasyfork</p>
+              <p class="image-description" data-i18n="pa.d3">Мои скрипты greasyfork</p>
             </a>
             <a
               target="_blank"
@@ -672,7 +677,7 @@
                 src="/about/images/UserStyles.png"
                 title="Мои CSS стили userstyles"
                 loading="lazy" alt="UserStyles.org" width="126" height="84" />
-              <p class="image-description">Мои CSS стили userstyles</p>
+              <p class="image-description" data-i18n="pa.d4">Мои CSS стили userstyles</p>
             </a>
             <a
               target="_blank"
@@ -697,19 +702,19 @@
 
           <div class="misc-container">
             <div>
-              <h3>Образование</h3>
-              Неоконченное высшее
+              <h3 data-i18n="ed.h">Образование</h3>
+              <span data-i18n="ed.d">Неоконченное высшее</span>
               <ul>
-                <li><b>ИТМО</b> — Телекоммуникации</li>
-                <li><b>СПбГУПТД</b> — Прикладная информатика</li>
+                <li data-i18n="ed.1"><b>ИТМО</b> — Телекоммуникации</li>
+                <li data-i18n="ed.2"><b>СПбГУПТД</b> — Прикладная информатика</li>
               </ul>
             </div>
 
             <div>
-              <h3>Языки и права</h3>
+              <h3 data-i18n="lg.h">Языки и права</h3>
               <ul>
-                <li>🇬🇧 <b>Английский</b> знаю отлично, подтвержденный B2</li>
-                <li>🚗 <b>Права</b> + личный автомобиль</li>
+                <li data-i18n="lg.1">🇬🇧 <b>Английский</b> знаю отлично, подтвержденный B2</li>
+                <li data-i18n="lg.2">🚗 <b>Права</b> + личный автомобиль</li>
               </ul>
             </div>
           </div>
@@ -746,23 +751,23 @@
         <!-- Мои полки — ссылки на живые разделы сайта          -->
         <!-- =============================================== -->
         <section id="shelves">
-          <h2>🗃️ Мои полки</h2>
+          <h2 data-i18n="sh.h">🗃️ Мои полки</h2>
           <br />
           <div class="shelf-grid">
             <a class="shelf-card" href="/movies/">
               <img src="/images/shelves/movies-640.webp" srcset="/images/shelves/movies-320.webp 320w, /images/shelves/movies-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница фильмов: постеры и оценки" width="640" height="320" loading="lazy" decoding="async" />
-              <b>Фильмы и сериалы</b>
-              <em>Постеры, оценки, паки франшиз и короткие отзывы</em>
+              <b data-i18n="shm.t">Фильмы и сериалы</b>
+              <em data-i18n="shm.d">Постеры, оценки, паки франшиз и короткие отзывы</em>
             </a>
             <a class="shelf-card" href="/games/">
               <img src="/images/shelves/games-640.webp" srcset="/images/shelves/games-320.webp 320w, /images/shelves/games-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница игр: обложки и список" width="640" height="320" loading="lazy" decoding="async" />
-              <b>Игры</b>
-              <em>Disco Elysium, Nancy Drew, Enderal и другие полки</em>
+              <b data-i18n="shg.t">Игры</b>
+              <em data-i18n="shg.d">Disco Elysium, Nancy Drew, Enderal и другие полки</em>
             </a>
             <a class="shelf-card" href="/projects/">
               <img src="/images/shelves/projects-anim.gif" alt="Страница проектов: запись экрана SwitchControl" width="300" height="148" loading="lazy" decoding="async" />
-              <b>Проекты</b>
-              <em>Сервисы, которые крутятся в проде дивизиона</em>
+              <b data-i18n="shp.t">Проекты</b>
+              <em data-i18n="shp.d">Сервисы, которые крутятся в проде дивизиона</em>
             </a>
           </div>
         </section>

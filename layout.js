@@ -33,7 +33,7 @@ function headerHTML() {
 
 function sidebarHTML_normal() {
   // тот же адрес, что в <link rel="preload"> страницы — иначе предзагрузка пропадает зря
-  let fileUrl = '/Layout/sidebar.html?v=26';
+  let fileUrl = '/Layout/sidebar.html?v=30';
 
   fetch(fileUrl)
     .then(response => {
@@ -47,6 +47,7 @@ function sidebarHTML_normal() {
       makeTickers();
       wireSudoku();
       wireTcoaal();
+      if (window.I18N) I18N.apply(document.querySelector('div.layout'));
     })
     .catch(error => {
       console.error('Error loading the sidebar:', error);
@@ -188,14 +189,15 @@ function openSudoku(extHref) {
   var card = document.createElement("div");
   card.className = "sdk-card";
   card.innerHTML =
-    "<h3>Сможешь решить судоку?</h3>" +
+    '<h3 data-i18n="sb.sudoku">Сможешь решить судоку?</h3>' +
     '<iframe class="sdk-frame" src="' + extHref + '" title="Судоку на sudokupad" loading="lazy"></iframe>' +
     '<div class="sdk-actions">' +
-      '<a href="' + extHref + '" target="_blank" rel="noopener">решать отдельно на sudokupad ↗</a>' +
-      '<button class="sdk-close">закрыть</button>' +
+      '<a href="' + extHref + '" target="_blank" rel="noopener" data-i18n="md.sdk.open">решать отдельно на sudokupad ↗</a>' +
+      '<button class="sdk-close" data-i18n="md.close">закрыть</button>' +
     "</div>";
   ov.appendChild(card);
   document.body.appendChild(ov);
+  if (window.I18N) I18N.apply(ov);
 
   function close() { ov.remove(); document.removeEventListener("keydown", onKey); }
   card.querySelector(".sdk-close").addEventListener("click", close);
@@ -246,13 +248,14 @@ function openTcoaal(steamHref) {
   card.innerHTML =
     "<h3>I love TCOAAL 🖤</h3>" +
     '<img src="/images/88x31/88x31_coffinHug.jpg" alt="The Coffin of Andy and Leyley" />' +
-    "<p>The Coffin of Andy and Leyley — брат и сестра, каннибализм и сверхъестественная путанка. Отличная игра.</p>" +
+    '<p data-i18n="md.tc.p">The Coffin of Andy and Leyley — брат и сестра, каннибализм и сверхъестественная путанка. Отличная игра.</p>' +
     '<div class="tc-actions">' +
-      '<a class="tc-go" href="' + steamHref + '" target="_blank" rel="noopener">перейти на Steam ↗</a>' +
-      '<button class="tc-close">не надо</button>' +
+      '<a class="tc-go" href="' + steamHref + '" target="_blank" rel="noopener" data-i18n="md.tc.go">перейти на Steam ↗</a>' +
+      '<button class="tc-close" data-i18n="md.tc.no">не надо</button>' +
     "</div>";
   ov.appendChild(card);
   document.body.appendChild(ov);
+  if (window.I18N) I18N.apply(ov);
 
   function close() { ov.remove(); document.removeEventListener("keydown", onKey); }
   card.querySelector(".tc-close").addEventListener("click", close);

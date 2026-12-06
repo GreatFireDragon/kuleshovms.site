@@ -240,6 +240,39 @@ aside img:hover {
   }
 }
 
+/* RU/EN переключатель в сайдбаре — тот же «вдавливаемый» стиль, что на /movies/ */
+.site-lang-switch {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.site-lang-switch button {
+  font: inherit;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  color: var(--sidebar-text-color);
+  padding: 3px 14px;
+  cursor: pointer;
+  border: 2px solid var(--sidebar-text-color);
+  border-radius: var(--round-borders);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 3px 3px 0 var(--sidebar-text-color);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.site-lang-switch button:active,
+.site-lang-switch button[aria-pressed="true"] {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--sidebar-text-color);
+}
+
+.site-lang-switch button[aria-pressed="true"] {
+  background: var(--link-color);
+  color: #fff;
+}
+
 /* Sidebar Blockquote: */
 
 .sidebar-section blockquote {

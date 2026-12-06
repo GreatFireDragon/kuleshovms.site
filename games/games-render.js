@@ -70,7 +70,7 @@
   };
 
   var state = { lang: "en", q: "", genre: "", decade: "", sort: "added" };
-  try { state.lang = localStorage.getItem("games-lang") === "ru" ? "ru" : "en"; } catch (e) {}
+  try { state.lang = (localStorage.getItem("site-lang") || localStorage.getItem("games-lang")) === "ru" ? "ru" : "en"; } catch (e) {}
 
   function $(selector) { return document.querySelector(selector); }
   function esc(value) {
@@ -394,6 +394,14 @@
         try { localStorage.setItem("games-lang", state.lang); } catch (e) {}
         render();
       });
+    });
+    /* глобальный тоггл в сайдбаре */
+    window.addEventListener("site-lang", function (e) {
+      if (e.detail !== state.lang) {
+        state.lang = e.detail;
+        try { localStorage.setItem("games-lang", state.lang); } catch (err) {}
+        render();
+      }
     });
     document.addEventListener("click", function (event) {
       if (!event.target.closest("#games-grid .pack")) setOpen(null, false);
