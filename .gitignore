@@ -4,3 +4,4 @@ test-rss-feed.json
 test.py
 # Локальные настройки Claude (dev-сервер)
 .claude/
+.tmp-*
