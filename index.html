@@ -33,7 +33,7 @@
     <link
       rel="preload"
       as="image"
-      href="/images/work/padazhi.webp"
+      href="/images/me/avatar-pixel.png"
       fetchpriority="high"
     />
     <link
@@ -46,14 +46,14 @@
 
     <link href="/style.css?v=27" rel="stylesheet" />
     <link href="/fonts.css" rel="stylesheet" />
-    <link href="/gaps.css?v=4" rel="stylesheet" />
+    <link href="/gaps.css?v=5" rel="stylesheet" />
     <script src="/gaps-variants.js?v=5" defer></script>
     <script src="/gaps-core.js?v=5" defer></script>
     <script src="/i18n.js?v=4" defer></script>
     <script src="/layout.js?v=33" defer fetchpriority="high"></script>
 
     <!-- Additional files: -->
-    <link href="/about/index.css?v=29" rel="stylesheet" />
+    <link href="/about/index.css?v=30" rel="stylesheet" />
     <noscript><style>.lqip img { opacity: 1; }</style></noscript>
   </head>
   <body>
@@ -75,31 +75,18 @@
         <!-- =============================================== -->
         <section id="about-intro">
           <div id="about-intro-grid">
-            <!-- Колонка 1: мем «падажжи» (тот же, что на /fun/) -->
+            <!-- Колонка 1: пиксельный аватар (тот же, что на фавиконе) -->
             <div class="intro-photo-col">
-              <div class="gl-padazhi2 intro-padazhi" id="hero-padazhi">
-                <div class="pz-meme">
-                  <img
-                    src="/images/work/padazhi.webp"
-                    alt="Комикс: админ с кофе у сервера — «Так, падажжи, ёбана»"
-                    title="Это я за работой"
-                    width="300"
-                    height="298"
-                    fetchpriority="high"
-                    decoding="async"
-                  />
-                  <p class="pz-top"></p>
-                  <p class="pz-twist"></p>
-                  <b class="pz-punch">ТАК, ПАДАЖЖИ, ЁБАНА</b>
-                </div>
-              </div>
-              <script>
-                // Движок мема живёт в gaps-variants.js (defer — ждём DOMContentLoaded)
-                window.addEventListener("DOMContentLoaded", function () {
-                  var el = document.getElementById("hero-padazhi");
-                  if (el && window.GAP_PADAZHI) window.GAP_PADAZHI(el);
-                });
-              </script>
+              <img
+                class="intro-avatar"
+                src="/images/me/avatar-pixel.png"
+                alt="Михаил Кулешов — пиксельный портрет"
+                title="Это я"
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
             <!-- Колонка 2: Информация -->
