@@ -774,15 +774,8 @@ window.GAP_VIS = (function () {
     "нахуйблятьнахуйблятьнахуйблятьнахуй, пошли нахуй."
   ];
   put("rant", "нахуйблять (18+)",
-    '<div class="gl-rant"><span class="rant-rec">🔴 REC</span><div class="rant-line"></div><small class="rant-age">18+</small></div>',
-    function (el) {
-      var line = el.querySelector(".rant-line"), k = 0;
-      (function next() {
-        if (!el.isConnected) return;
-        line.classList.remove("show"); void line.offsetWidth;
-        line.textContent = RANT[k++ % RANT.length];
-        line.classList.add("show");
-        setTimeout(next, k % RANT.length === 0 ? 4200 : 2600);
-      })();
-    });
+    '<div class="gl-rant"><span class="rant-rec">🔴 REC</span><div class="txt-ticker rant-marquee"><div class="txt-track">' +
+      RANT.map(function (l) { return "<span>" + l + "</span>"; }).join("") +
+      RANT.map(function (l) { return "<span>" + l + "</span>"; }).join("") +
+      '</div></div><small class="rant-age">18+</small></div>');
 })();
