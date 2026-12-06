@@ -21,6 +21,22 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    imdb: "tt0261392",
+    title: { en: "Jay and Silent Bob Strike Back", ru: "Джей и Молчаливый Боб наносят ответный удар" },
+    year: 2001,
+    genres: ["Comedy"],
+    quality: "cool",
+    review: { en: "Kevin Smith's universe goes on a road trip. Dumb in the best way.", ru: "Вселенная Кевина Смита в роуд-муви. Туповато — в лучшем смысле." },
+  },
+  {
+    imdb: "tt0109449",
+    title: { en: "Clerks", ru: "Клерки" },
+    year: 1994,
+    genres: ["Comedy"],
+    quality: "cool",
+    review: { en: "A day at a convenience store for $27k. Where it all started.", ru: "Один день в магазинчике за $27 000. С этого всё началось." },
+  },
+  {
     pack: "austin-powers",
     title: { en: "Austin Powers Pack", ru: "Пак «Остин Пауэрс»" },
     quality: "cool",
