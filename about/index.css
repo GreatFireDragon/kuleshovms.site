@@ -766,15 +766,44 @@ img.lqip-bg {
 
 .intro-photo-col {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
 }
 
-/* пиксельная карточка-удостоверение — чёткий апскейл */
-.intro-photo-col .id-card-photo {
-  width: 100%;
-  height: auto;
-  image-rendering: pixelated;
+.intro-photo-col .intro-padazhi {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.intro-photo-col .pz-meme {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  border: 4px solid var(--sidebar-background-color);
+  border-radius: var(--round-borders);
+  box-shadow: 6px 6px 0px var(--sidebar-text-color);
+}
+
+/* у картинки мема свои размеры — базовые стили фото колонки не нужны */
+.intro-photo-col .pz-meme img {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.intro-photo-col .pz-meme img:hover {
+  transform: none;
+}
+
+@media (max-width: 800px) {
+  .intro-photo-col .pz-meme {
+    height: auto;
+    width: min(360px, 100%);
+  }
 }
 
 /* -------------------------------------------------------- */

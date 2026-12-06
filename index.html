@@ -33,7 +33,7 @@
     <link
       rel="preload"
       as="image"
-      href="/images/work/id-card.webp"
+      href="/images/work/padazhi.webp"
       fetchpriority="high"
     />
     <link
@@ -59,7 +59,7 @@
     <script src="/layout.js?v=31" defer fetchpriority="high"></script>
 
     <!-- Additional files: -->
-    <link href="/about/index.css?v=28" rel="stylesheet" />
+    <link href="/about/index.css?v=29" rel="stylesheet" />
     <noscript><style>.lqip img { opacity: 1; }</style></noscript>
   </head>
   <body>
@@ -86,18 +86,31 @@
         <section id="about-intro">
           <!-- Сетка: слева фото, справа текст -->
           <div id="about-intro-grid">
-            <!-- Колонка 1: карточка-удостоверение -->
+            <!-- Колонка 1: мем «падажжи» (тот же, что на /fun/) -->
             <div class="intro-photo-col">
-              <img
-                src="/images/work/id-card.webp"
-                alt="Входящее удостоверение: Кулешов Михаил Сергеевич"
-                title="Пропуск на объект"
-                class="id-card-photo"
-                width="504"
-                height="336"
-                fetchpriority="high"
-                decoding="async"
-              />
+              <div class="gl-padazhi2 intro-padazhi" id="hero-padazhi">
+                <div class="pz-meme">
+                  <img
+                    src="/images/work/padazhi.webp"
+                    alt="Комикс: админ с кофе у сервера — «Так, падажжи, ёбана»"
+                    title="Это я за работой"
+                    width="300"
+                    height="298"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                  <p class="pz-top"></p>
+                  <p class="pz-twist"></p>
+                  <b class="pz-punch">ТАК, ПАДАЖЖИ, ЁБАНА</b>
+                </div>
+              </div>
+              <script>
+                // Движок мема живёт в gaps-variants.js (defer — ждём DOMContentLoaded)
+                window.addEventListener("DOMContentLoaded", function () {
+                  var el = document.getElementById("hero-padazhi");
+                  if (el && window.GAP_PADAZHI) window.GAP_PADAZHI(el);
+                });
+              </script>
             </div>
 
             <!-- Колонка 2: Информация -->
@@ -707,7 +720,7 @@
               target="_blank"
               title="Водительские права"
             >
-              <img style="background-image: url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAsAA8BgJYwAAlpMq2AA/gec7hiim0kHDR8yfdX5dFLpJ4yOvfVYMKPmFIAA)" class="lqip-bg" src="/about/images/licence.png" alt="Водительские права" loading="lazy" width="126" height="84" />
+              <img style="background-image: url(data:image/webp;base64,UklGRigCAABXRUJQVlA4TBwCAAAvE0ADAAflKpIkxarq43vk382T8p4C/joaG24k2VaVmfv/x90lJWed7JIiJXV7121k225yzpOXIobqaIkqib3JJMyd/7gd+yODS1ls31Zs1R+hhTGMyhx7rG7Sefnnx/bC8v647jU2vb73M5XF/tTx3ukPZ+dpuXZbU2tw6vSmGHXjr7kz4nLQNQXU2usYtdFBgEgZkaZYSqoiMBQLQoUSgBRaFCAFSqVSqRQgBEghAIEwoEigBCWCECAFBpYglKBUAAqkSEAKSrCiA1QG/5/KWDJoBgEKUYQqQgASEDpSlo+AToBKFWgEBDZQEgIQogBIIIAggyigAyhEISBIFDCKQIAoIBIgRIkWAkLK43yylNj92W5v31/n9f35PVfP6939dGSAsG3b8cS2bduz7S1jeZnLrvntffbllvVf9RueL6L/EwB0Y3qLAiIe48mx6/gcEMnZ59fHHSDdd8zMzaJjmQKS4df3FzsBJrC2ujS/uLACiN1ZCXHR8YPeHh7HfH97dUEBsSqxIDflW+k3trMis850CIj4llGUlxyrPjV38cUKgeSX2szCnLQYrU9TUVNptPW7CAtYHZGfnRRlCQ4JeKzsWTq6iW6oD09PDYu0jvfZNMLL9SmdqtNJdstKSovLXRP6ug7hwA0JMteAJPQQenr0TKrE8l4cYeC/B2OGptY2bOHtkH8cbRubG9hGs9MF/3Tt2fgcAdfOwE8=)" class="lqip-bg" src="/about/images/licence.png" alt="Водительские права" loading="lazy" width="126" height="84" />
             </a>
             <a
               href="/about/pdf/EPT.pdf"
@@ -747,7 +760,7 @@
               <em>Disco Elysium, Nancy Drew, Enderal и другие полки</em>
             </a>
             <a class="shelf-card" href="/projects/">
-              <img src="/images/shelves/projects-640.webp" srcset="/images/shelves/projects-320.webp 320w, /images/shelves/projects-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница проектов: список сервисов" width="640" height="320" loading="lazy" decoding="async" />
+              <img src="/images/shelves/projects-anim.gif" alt="Страница проектов: запись экрана SwitchControl" width="300" height="148" loading="lazy" decoding="async" />
               <b>Проекты</b>
               <em>Сервисы, которые крутятся в проде дивизиона</em>
             </a>
