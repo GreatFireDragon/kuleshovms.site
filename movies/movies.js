@@ -21,6 +21,29 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    imdb: "tt0119472",
+    title: { en: "Knockin' on Heaven's Door", ru: "Достучаться до небес" },
+    year: 1997,
+    genres: ["Action", "Comedy", "Crime"],
+    quality: "cool",
+    review: { en: "Two terminally ill guys, a stolen car and the sea. German, but hits hard.", ru: "Два смертельно больных, угнанная тачка и море. Немецкий, но пробирает." },
+  },
+  {
+    imdb: "tt0099077",
+    title: { en: "Awakenings", ru: "Пробуждение" },
+    year: 1990,
+    genres: ["Biography", "Drama"],
+    review: { en: "De Niro and Williams on real events. Watch with tissues.", ru: "Де Ниро и Уильямс по реальным событиям. Смотреть с платочками." },
+  },
+  {
+    imdb: "tt1542344",
+    title: { en: "127 Hours", ru: "127 часов" },
+    year: 2010,
+    genres: ["Biography", "Drama"],
+    quality: "heavy",
+    review: { en: "One guy, one canyon, one arm. Danny Boyle.", ru: "Один парень, один каньон, одна рука. Дэнни Бойл." },
+  },
+  {
     imdb: "tt0072288",
     title: { en: "Thunderbolt and Lightfoot", ru: "Громовик и Лайтфут" },
     year: 1974,
