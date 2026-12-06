@@ -3,7 +3,7 @@
 (function () {
   var pool = document.getElementById("gap-pool");
   var slots = document.querySelectorAll(".gap-slot");
-  if (!pool || !slots.length) return;
+  if (pool && slots.length) {
 
   // дополнительные вставки (gaps-variants.js)
   var EXTRA = {};
@@ -62,6 +62,7 @@
     slot.appendChild(v);
     init(v);
   });
+  }
 
   function pad(n) { return String(n).padStart(2, "0"); }
 
