@@ -52,7 +52,7 @@
 
 #games-list { overflow: visible; }
 
-.game-note { margin-top: 4px; }
+.game-note { margin: 0; }
 
 @media (max-width: 800px) {
   #games-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -121,6 +121,7 @@
 
 .movie-card {
   --accent: var(--link-color);
+  position: relative;
   display: flex;
   flex-direction: column;
   background: rgba(255, 255, 255, 0.4);
@@ -281,15 +282,53 @@
   color: var(--link-color);
 }
 
+/* отзыв — оверлей поверх постера по ховеру, места в потоке не занимает */
 .movie-review {
-  margin: 4px 0 0;
-  padding: 6px 8px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  background: rgba(0, 0, 0, 0.06);
-  font-size: 0.9em;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0;
+  max-height: 62%;
+  overflow: auto;
+  padding: 8px 10px;
+  border-left: 0;
+  border-bottom: 3px solid var(--accent);
+  border-radius: 0;
+  background: rgba(23, 17, 10, 0.92);
+  color: #fff3df;
+  font-size: 0.85em;
   font-style: italic;
   line-height: 1.35;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.movie-card:hover .movie-review,
+.movie-card:focus-within .movie-review {
+  opacity: 1;
+  transform: none;
+}
+
+/* на тач-устройствах ховера нет — показываем в потоке, как раньше */
+@media (hover: none) {
+  .movie-review {
+    position: static;
+    margin: 4px 0 0;
+    padding: 6px 8px;
+    max-height: none;
+    border-left: 3px solid var(--accent);
+    border-bottom: 0;
+    border-radius: 0 4px 4px 0;
+    background: rgba(0, 0, 0, 0.06);
+    color: inherit;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
 }
 
 .movie-imdb {
