@@ -112,7 +112,7 @@ a:focus {
 /* -------------------------------------------------------- */
 
 .layout {
-  width: 1200px;
+  width: min(1200px, 100%);
   display: grid;
   grid-gap: var(--margin);
   /* grid-template: "header header" auto "leftSidebar main" auto "footer footer" auto / var(--sidebar-width) auto; */
@@ -702,3 +702,55 @@ header img.pixel-avatar {
 
 /* заглушка у значков 88x31 в цитатах, пока грузятся */
 .quote-badge { background: rgba(61, 56, 49, 0.18); }
+
+/* -------------------------------------------------------- */
+/* STICKY SIDEBARS (desktop)                                */
+/* -------------------------------------------------------- */
+
+@media (min-width: 801px) {
+  .left-sidebar,
+  .right-sidebar {
+    align-self: start;
+    position: sticky;
+    top: var(--margin);
+    max-height: calc(100vh - var(--margin) * 2);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* -------------------------------------------------------- */
+/* PRINT: чистое резюме без декора                           */
+/* -------------------------------------------------------- */
+
+@media print {
+  body {
+    padding: 0;
+    background: #fff;
+  }
+  body::before,
+  body::after {
+    display: none;
+  }
+  .layout {
+    width: 100%;
+    grid-template: "header" auto "main" auto "footer" auto / 1fr;
+  }
+  .left-sidebar,
+  .right-sidebar,
+  .gap-slot,
+  #ai-badges,
+  .ticker88,
+  marquee,
+  footer {
+    display: none !important;
+  }
+  main {
+    overflow: visible;
+    padding-right: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title>Хиханьки-хаханьки — Кулешов Михаил</title>
+    <meta
+      content="Полка приколов Михаила Кулешова: все интерактивные вставки с главной страницы — змейка, CRT-панель, падажжи, скрепка и остальное."
+      name="description"
+    />
+    <link rel="canonical" href="https://kuleshovms.site/fun/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kuleshovms.site/fun/" />
+    <meta property="og:title" content="Хиханьки-хаханьки — Кулешов Михаил" />
+    <meta property="og:description" content="Полка приколов Михаила Кулешова: все интерактивные вставки с главной страницы — змейка, CRT-панель, падажжи, скрепка и остальное." />
+    <meta property="og:image" content="https://kuleshovms.site/images/og.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/Layout/sidebar.html?v=26"
+      as="fetch"
+      crossorigin="anonymous"
+      fetchpriority="high"
+    />
+    <link href="/style.css?v=26" rel="stylesheet" />
+    <link href="/fonts.css" rel="stylesheet" />
+    <link href="/gaps.css?v=2" rel="stylesheet" />
+    <link href="/crt.css?v=3" rel="stylesheet" />
+    <script src="/gaps-variants.js?v=4" defer></script>
+    <script src="/gaps-core.js?v=4" defer></script>
+    <script src="/layout.js?v=31" defer fetchpriority="high"></script>
+    <link href="/about/index.css?v=27" rel="stylesheet" />
+    <style>
+      /* Всё во всю ширину, кроме компактных вставок — они идут по две в ряд */
+      .fun-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: dense;
+        gap: 14px;
+      }
+      .fun-grid .gap-slot {
+        grid-column: 1 / -1;
+        align-self: start;
+      }
+      .fun-grid .gap-slot[data-v="padazhi"],
+      .fun-grid .gap-slot[data-v="rack"],
+      .fun-grid .gap-slot[data-v="leds"],
+      .fun-grid .gap-slot[data-v="uptime"],
+      .fun-grid .gap-slot[data-v="loading"],
+      .fun-grid .gap-slot[data-v="cable"],
+      .fun-grid .gap-slot[data-v="rj45"],
+      .fun-grid .gap-slot[data-v="morse"],
+      .fun-grid .gap-slot[data-v="sticky"],
+      .fun-grid .gap-slot[data-v="clippy"] {
+        grid-column: auto;
+      }
+      @media (max-width: 800px) {
+        .fun-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#content" id="skip-to-content-link">Skip to content</a>
+
+    <div class="layout">
+      <main id="content">
+        <noscript>Please enable JavaScript to view this website!</noscript>
+
+        <section>
+          <h1>🎪 Хиханьки-хаханьки</h1>
+          <p>
+            Сюда переехали все интерактивные вставки с главной — тыкай, ломай,
+            чини обратно. Тут змейка, CRT-панель, лампочки, скрепка и всё остальное.
+          </p>
+          <p class="back"><a href="/">← назад к резюме</a></p>
+        </section>
+
+        <!-- Вставки: те же .gap-v, что на главной. Порядок крутится по кругу. -->
+        <template id="gap-pool">
+
+          <!-- 1. Лог сервера -->
+          <div class="gap-v gap-log" data-v="log">
+            <div class="txt-ticker"><div class="txt-track">
+              <span>[ OK ] all systems online</span><span class="bad">[WARN] wifi AP#12 down — уже чиню</span><span>[ OK ] backup done 03:00</span><span>[ OK ] ping 8.8.8.8 4ms</span><span class="bad">[ERR ] printer: paper jam (again)</span><span>[ OK ] camera #29 back online</span><span class="bad">[WARN] coffee level: 7%</span>
+              <span>[ OK ] all systems online</span><span class="bad">[WARN] wifi AP#12 down — уже чиню</span><span>[ OK ] backup done 03:00</span><span>[ OK ] ping 8.8.8.8 4ms</span><span class="bad">[ERR ] printer: paper jam (again)</span><span>[ OK ] camera #29 back online</span><span class="bad">[WARN] coffee level: 7%</span>
+            </div></div>
+          </div>
+
+          <!-- 2. Новостная строка -->
+          <div class="gap-v gap-news" data-v="news">
+            <b class="news-tag">BREAKING</b>
+            <div class="txt-ticker"><div class="txt-track">
+              <span>Принтер снова зажевал бумагу — эксперты разводят руками</span><span>Все серверы на связи, админ подозрительно спокоен</span><span>Cursor написал ещё один сервис, пока админ пил кофе</span><span>Учёные: в 90% случаев виноват DNS-сервер</span>
+              <span>Принтер снова зажевал бумагу — эксперты разводят руками</span><span>Все серверы на связи, админ подозрительно спокоен</span><span>Cursor написал ещё один сервис, пока админ пил кофе</span><span>Учёные: в 90% случаев виноват DNS-сервер</span>
+            </div></div>
+          </div>
+
+          <!-- 3. Значки 88x31 про сисадминство (нарисованы CSS) -->
+          <div class="gap-v gap-badges" data-v="badges">
+            <div class="txt-ticker"><div class="txt-track">
+              <span class="b88 b-dns">IT'S ALWAYS<br>DNS</span><span class="b88 b-off">TRIED TURNING IT<br>OFF AND ON?</span><span class="b88 b-sudo">sudo make me<br>a sandwich</span><span class="b88 b-wom">WORKS ON<br>MY MACHINE</span><span class="b88 b-rtfm">RTFM</span><span class="b88 b-cad">CTRL+ALT+DEL</span><span class="b88 b-ping">ping 4ms<br>✓ ONLINE</span>
+              <span class="b88 b-dns">IT'S ALWAYS<br>DNS</span><span class="b88 b-off">TRIED TURNING IT<br>OFF AND ON?</span><span class="b88 b-sudo">sudo make me<br>a sandwich</span><span class="b88 b-wom">WORKS ON<br>MY MACHINE</span><span class="b88 b-rtfm">RTFM</span><span class="b88 b-cad">CTRL+ALT+DEL</span><span class="b88 b-ping">ping 4ms<br>✓ ONLINE</span>
+            </div></div>
+          </div>
+
+          <!-- 4. Логотипы железа (текстом) -->
+          <div class="gap-v gap-brands" data-v="brands">
+            <div class="txt-ticker"><div class="txt-track">
+              <span class="br-cisco">cisco</span><span class="br-mikrotik">MikroTik</span><span class="br-snr">SNR</span><span class="br-ubnt">UBIQUITI</span><span class="br-yealink">Yealink</span><span class="br-hik">HIKVISION</span><span class="br-zabbix">ZABBIX</span><span class="br-docker">docker</span>
+              <span class="br-cisco">cisco</span><span class="br-mikrotik">MikroTik</span><span class="br-snr">SNR</span><span class="br-ubnt">UBIQUITI</span><span class="br-yealink">Yealink</span><span class="br-hik">HIKVISION</span><span class="br-zabbix">ZABBIX</span><span class="br-docker">docker</span>
+            </div></div>
+          </div>
+
+          <!-- 6. Аптайм -->
+          <div class="gap-v gap-uptime" data-v="uptime">
+            <span class="up-label">uptime:</span>
+            <span class="up-value js-uptime">… days</span>
+            <span class="up-ok">● load average: стабильно</span>
+          </div>
+
+          <!-- 7. Мини-терминал -->
+          <div class="gap-v gap-term" data-v="term">
+            <pre class="js-term"></pre>
+          </div>
+
+          <!-- 8. Загрузка опыта -->
+          <div class="gap-v gap-loading" data-v="loading">
+            <span>копирование опыта…</span>
+            <div class="load-bar"><i></i></div>
+            <span class="load-pct">0%</span>
+            <span class="load-eta">осталось: считаю…</span>
+          </div>
+
+          <!-- 9. Лампочки стойки -->
+          <div class="gap-v gap-leds" data-v="leds">
+            <span class="led on"></span>сеть
+            <span class="led on d2"></span>серверы
+            <span class="led on d3"></span>камеры
+            <span class="led warn"></span>Wi-Fi
+            <span class="led on d4"></span>сервисы
+            <span class="led on"></span>кофе
+          </div>
+
+          <!-- 10. Пиксельный кабель -->
+          <div class="gap-v gap-cable" data-v="cable">
+            <span class="plug"></span>
+            <div class="wire"><i></i><i></i><i></i></div>
+            <span class="plug"></span>
+          </div>
+
+          <!-- 11. Серверная стойка -->
+          <div class="gap-v gap-rack" data-v="rack">
+            <div class="rack-frame">
+              <div class="rack-label">KULESHOV-RACK-01</div>
+              <div class="unit u-switch"><b>SW-01</b><span class="ports"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="unit u-switch"><b>SW-02</b><span class="ports"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="unit u-server"><b>NVR</b><span class="bays"><i></i><i></i><i></i><i></i></span><em class="pwr"></em></div>
+              <div class="unit u-ups"><b>UPS</b><span class="ups-screen">100% ⚡</span><em class="pwr"></em></div>
+            </div>
+          </div>
+
+          <!-- 12. Загрузка BIOS -->
+          <div class="gap-v gap-bios" data-v="bios">
+            <pre class="js-bios"></pre>
+          </div>
+        </template>
+
+        <div class="fun-grid">
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+          <div class="gap-slot"></div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

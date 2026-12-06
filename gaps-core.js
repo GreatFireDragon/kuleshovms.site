@@ -21,6 +21,11 @@
   window.GAP_TYPER = function (el, lines, speed) { typer(el, lines, speed); };
 
   var variants = Array.prototype.slice.call(pool.content.querySelectorAll(".gap-v"));
+  // window.GAP_KEEP — белый список вариантов для страницы (главная держит только
+  // спокойные вставки, весь набор живёт на /fun/)
+  if (window.GAP_KEEP) {
+    variants = variants.filter(function (x) { return window.GAP_KEEP.indexOf(x.dataset.v) > -1; });
+  }
   // «Так, падажжи» показываем всегда, в первом слоте; остальные идут по кругу
   var ALWAYS = ["padazhi"];
   var pinned = variants.filter(function (x) { return ALWAYS.indexOf(x.dataset.v) > -1; });
@@ -53,6 +58,7 @@
 
   slots.forEach(function (slot, k) {
     var v = variants[k % variants.length].cloneNode(true);
+    slot.dataset.v = v.dataset.v;
     slot.appendChild(v);
     init(v);
   });

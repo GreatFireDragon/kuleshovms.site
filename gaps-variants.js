@@ -735,32 +735,34 @@ window.GAP_VIS = (function () {
 
   // ===== «Так, падажжи, ёбана»: мелкий текст сценария, в конце — крупно =====
   var PADAZHI = [
-    ["Сервак пилим бля, шкаф собрал, коммутаторы настроил, SFP воткнул, роутер заводим бля, сетевикам написал, пинг есть, мониторинг зелёный…", "а почему на SFP лампочка не горит"],
-    ["Обновление накатил, перезагрузил, сервисы поднялись бля, логи чистые, мониторинг молчит, все молчат…", "а почему сайт открывается только у меня"],
-    ["Кабели уложил, стяжки подрезал, всё подписал бля, патч-панель как на картинке, фото в чат скинул, все лайкнули…", "а этот кабель откуда остался"],
-    ["Бэкап настроил бля, каждую ночь зелёный, полгода крутится, всё стабильно, всё надёжно…", "а восстанавливать из него кто-нибудь пробовал"],
-    ["Сервер перевёз, в стойку поставил, включил бля, загрузился, RAID зелёный, всё летает…", "а где второй блок питания"],
-    ["Пароли сменил, двухфакторку включил, доступы раздал бля, инструкцию всем разослал…", "а свой пароль я куда записал"]
+    ["Шкаф собрал, свитчи настроил бля, SFP воткнул, роутер завёл, пинг есть…", "а почему на SFP лампочка не горит"],
+    ["Обновление накатил, ребутнул, сервисы поднялись, логи чистые бля…", "а почему сайт открывается только у меня"],
+    ["Кабели уложил, стяжки подрезал, всё подписал, патч-панель — загляденье…", "а этот кабель откуда остался"],
+    ["Бэкап каждую ночь зелёный бля, полгода без сбоев…", "а восстанавливаться из него кто-нибудь пробовал"],
+    ["Сервер в стойку поставил, включил, RAID зелёный, всё летает…", "а где второй блок питания"],
+    ["Пароли сменил, 2FA включил, доступы раздал, инструкцию разослал…", "а свой пароль я куда записал"]
   ];
+  // общий движок мема — используется и вставкой, и интро на главной
+  window.GAP_PADAZHI = function (el) {
+    var top = el.querySelector(".pz-top"), twist = el.querySelector(".pz-twist"), k = Math.floor(rnd(0, PADAZHI.length));
+
+    function play() {
+      if (!el.isConnected) return;
+      var sc = PADAZHI[k++ % PADAZHI.length], i = 0;
+      el.classList.remove("punch", "twist"); top.textContent = ""; twist.textContent = "";
+      (function type() {
+        if (!el.isConnected) return;
+        if (i <= sc[0].length) { top.textContent = sc[0].slice(0, i); i += 1; return setTimeout(type, 55); }
+        setTimeout(function () { twist.textContent = sc[1] + "…"; el.classList.add("twist"); }, 600);
+        setTimeout(function () { el.classList.add("punch"); }, 1800);
+        setTimeout(play, 7000);
+      })();
+    }
+    play();
+  };
   put("padazhi", "так, падажжи",
     '<div class="gl-padazhi2"><div class="pz-meme"><img src="/images/work/padazhi.webp" alt="Так, падажжи, ёбана" width="300" height="298" loading="lazy" /><p class="pz-top"></p><p class="pz-twist"></p><b class="pz-punch">ТАК, ПАДАЖЖИ, ЁБАНА</b></div></div>',
-    function (el) {
-      var top = el.querySelector(".pz-top"), twist = el.querySelector(".pz-twist"), k = Math.floor(rnd(0, PADAZHI.length));
-
-      function play() {
-        if (!el.isConnected) return;
-        var sc = PADAZHI[k++ % PADAZHI.length], i = 0;
-        el.classList.remove("punch", "twist"); top.textContent = ""; twist.textContent = "";
-        (function type() {
-          if (!el.isConnected) return;
-          if (i <= sc[0].length) { top.textContent = sc[0].slice(0, i); i += 2; return setTimeout(type, 30); }
-          setTimeout(function () { twist.textContent = sc[1] + "…"; el.classList.add("twist"); }, 500);
-          setTimeout(function () { el.classList.add("punch"); }, 1700);
-          setTimeout(play, 6200);
-        })();
-      }
-      play();
-    });
+    function (el) { window.GAP_PADAZHI(el); });
 
   // ===== «Нахуйблять»: монолог сисадмина бегущими субтитрами =====
   var RANT = [

@@ -33,9 +33,7 @@
     <link
       rel="preload"
       as="image"
-      href="/images/me/me-portrait-540.webp"
-      imagesrcset="/images/me/me-portrait-360.webp 360w, /images/me/me-portrait-540.webp 540w, /images/me/me-portrait-900.webp 900w"
-      imagesizes="(max-width: 800px) 360px, 420px"
+      href="/images/work/padazhi.webp"
       fetchpriority="high"
     />
     <link
@@ -46,17 +44,22 @@
       fetchpriority="high"
     />
 
-    <link href="/style.css?v=25" rel="stylesheet" />
+    <link href="/style.css?v=26" rel="stylesheet" />
     <link href="/fonts.css" rel="stylesheet" />
     <link href="/gaps.css?v=2" rel="stylesheet" />
-    <script src="/gaps-variants.js?v=3" defer></script>
+    <script src="/gaps-variants.js?v=4" defer></script>
     <script src="/cctv.js?v=4" defer></script>
-    <script src="/gaps-core.js?v=2" defer></script>
+    <script>
+      // На главной оставляем только спокойные вставки-разбивки;
+      // интерактивные приколы живут на /fun/
+      window.GAP_KEEP = ["log", "uptime", "loading", "cable", "rack", "bios", "news"];
+    </script>
+    <script src="/gaps-core.js?v=4" defer></script>
     <link href="/crt.css?v=3" rel="stylesheet" />
-    <script src="/layout.js?v=30" defer fetchpriority="high"></script>
+    <script src="/layout.js?v=31" defer fetchpriority="high"></script>
 
     <!-- Additional files: -->
-    <link href="/about/index.css?v=25" rel="stylesheet" />
+    <link href="/about/index.css?v=27" rel="stylesheet" />
     <noscript><style>.lqip img { opacity: 1; }</style></noscript>
   </head>
   <body>
@@ -83,81 +86,30 @@
         <section id="about-intro">
           <!-- Сетка: слева фото, справа текст -->
           <div id="about-intro-grid">
-            <!-- Колонка 1: Фото -->
+            <!-- Колонка 1: мем «падажжи» (тот же, что на /fun/) -->
             <div class="intro-photo-col">
-              <div class="pan-photo lqip" id="hero-pan" style="background-image: url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoYABgAPu1ur1KppiQiqAgBMB2JZwDA3A+D8h6QVSDU2Nk+CVpCjNRd/zoOxUAA/t3XAfNuxS92QKZm8nlEK7YrdtuahtMD3YRiY65cUWDyztGNF9OURKvdgmXgYU1i5KRzAHJbjJ0GYRN/7k7mXQWVipd2LMyBOZkbC0RZs6CuAPD5fujeprr9zBGeZ16DRncwOnno32g2wAVjroANIAAA)">
-                <img
-                  src="/images/me/me-portrait-540.webp"
-                  srcset="/images/me/me-portrait-360.webp 360w, /images/me/me-portrait-540.webp 540w, /images/me/me-portrait-900.webp 900w"
-                  sizes="(max-width: 800px) 360px, 420px"
-                  alt="Михаил Кулешов, системный администратор, за рабочим местом"
-                  title="Это я за работой"
-                  width="900"
-                  height="903"
-                  fetchpriority="high"
-                  decoding="async"
-                  onload="this.classList.add('is-loaded')"
-                />
+              <div class="gl-padazhi2 intro-padazhi" id="hero-padazhi">
+                <div class="pz-meme">
+                  <img
+                    src="/images/work/padazhi.webp"
+                    alt="Комикс: админ с кофе у сервера — «Так, падажжи, ёбана»"
+                    title="Это я за работой"
+                    width="300"
+                    height="298"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                  <p class="pz-top"></p>
+                  <p class="pz-twist"></p>
+                  <b class="pz-punch">ТАК, ПАДАЖЖИ, ЁБАНА</b>
+                </div>
               </div>
               <script>
-                // По умолчанию фото прижато влево. Ведёшь мышью — плавно едет
-                // за курсором. Убрал мышь — «падает» обратно влево с отскоком.
-                (function () {
-                  var box = document.getElementById("hero-pan");
-                  var img = box.querySelector("img");
-                  var pos = 0, target = 0, raf = null, mode = "idle";
-                  var fallFrom = 0, fallStart = 0, FALL_MS = 900;
-
-                  function bounceOut(t) {
-                    var n = 7.5625, d = 2.75;
-                    if (t < 1 / d) return n * t * t;
-                    if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
-                    if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
-                    return n * (t -= 2.625 / d) * t + 0.984375;
-                  }
-
-                  function draw() {
-                    img.style.objectPosition = pos.toFixed(2) + "% 50%";
-                  }
-
-                  function tick(now) {
-                    if (mode === "follow") {
-                      pos += (target - pos) * 0.15;
-                      if (Math.abs(target - pos) < 0.05) pos = target;
-                    } else if (mode === "fall") {
-                      var t = Math.min(1, (now - fallStart) / FALL_MS);
-                      pos = fallFrom * (1 - bounceOut(t));
-                      if (t >= 1) { pos = 0; mode = "idle"; }
-                    }
-                    draw();
-                    raf = mode === "idle" || (mode === "follow" && pos === target)
-                      ? null
-                      : requestAnimationFrame(tick);
-                  }
-
-                  function run() {
-                    if (!raf) raf = requestAnimationFrame(tick);
-                  }
-
-                  box.addEventListener("mousemove", function (e) {
-                    var r = box.getBoundingClientRect();
-                    var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-                    // Нелинейно: почти всё время видна левая часть (лицо),
-                    // вправо уезжает только у самого правого края
-                    target = Math.pow(x, 4) * 100;
-                    mode = "follow";
-                    run();
-                  });
-
-                  box.addEventListener("mouseleave", function () {
-                    fallFrom = pos;
-                    fallStart = performance.now();
-                    mode = "fall";
-                    run();
-                  });
-
-                  draw();
-                })();
+                // Движок мема живёт в gaps-variants.js (defer — ждём DOMContentLoaded)
+                window.addEventListener("DOMContentLoaded", function () {
+                  var el = document.getElementById("hero-padazhi");
+                  if (el && window.GAP_PADAZHI) window.GAP_PADAZHI(el);
+                });
               </script>
             </div>
 
@@ -196,13 +148,31 @@
                 <p>📍 <b>Локация:</b> <a href="https://yandex.ru/maps/?text=%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0" target="_blank" title="Открыть на Яндекс Картах">Москва, м. Перово</a></p>
                 <p>
                   ✉️
-                  <a href="mailto:kulmike2002@gmail.com"
+                  <a href="mailto:kulmike2002@gmail.com" class="copy-mail"
+                    data-mail="kulmike2002@gmail.com"
+                    title="Нажми — скопируется"
                     >kulmike2002@gmail.com</a
-                  >
+                  ><span class="copy-hint">скопировано!</span>
                 </p>
                 <!-- <p>☎️ <a href="tel:+7 920 799 xxxx">+7 (920) 799 xxxx</a></p> -->
                 <p>💬 <a href="https://t.me/dnsit1">Telegram @dnsit1</a></p>
               </address>
+
+              <script>
+                document.querySelector(".copy-mail").addEventListener("click", function (e) {
+                  e.preventDefault();
+                  var btn = e.currentTarget;
+                  navigator.clipboard.writeText(btn.dataset.mail).then(function () {
+                    var hint = btn.parentElement.querySelector(".copy-hint");
+                    hint.classList.add("show");
+                    setTimeout(function () { hint.classList.remove("show"); }, 1500);
+                  });
+                });
+                // При печати раскрываем все details, чтобы резюме выглядело полным
+                window.addEventListener("beforeprint", function () {
+                  document.querySelectorAll("details").forEach(function (d) { d.setAttribute("open", ""); });
+                });
+              </script>
 
               <br />
               <!-- Кнопка -->
@@ -280,8 +250,48 @@
                 onload="this.classList.add('is-loaded')"
               />
             </div>
-            <figcaption>Где-то тут сейчас <s class="oops">ложится</s> поднимается сервер</figcaption>
+            <figcaption id="work-photo-caption">Где-то тут сейчас <s class="oops">ложится</s> поднимается сервер</figcaption>
+            <div class="work-photo-thumbs">
+              <button type="button" class="active"
+                data-src="/images/me/me-at-desk-800.webp"
+                data-srcset="/images/me/me-at-desk-480.webp 480w, /images/me/me-at-desk-800.webp 800w, /images/me/me-at-desk-955.webp 955w"
+                data-alt="Михаил Кулешов за рабочим местом в офисе"
+                data-cap="Где-то тут сейчас <s class=&quot;oops&quot;>ложится</s> поднимается сервер">
+                <img src="/images/me/me-at-desk-480.webp" alt="" loading="lazy" decoding="async" />
+              </button>
+              <button type="button"
+                data-src="/images/work/task-trip.webp"
+                data-srcset=""
+                data-alt="Blues Brothers в дороге"
+                data-cap="Выезд на новый магазин — сервер и я добрались живыми">
+                <img src="/images/work/task-trip.webp" alt="" loading="lazy" decoding="async" />
+              </button>
+              <button type="button"
+                data-src="/images/work/task-cables.webp"
+                data-srcset=""
+                data-alt="Аккуратная укладка сетевых кабелей"
+                data-cap="Кабель-менеджмент: приятно посмотреть, приятно поработать">
+                <img src="/images/work/task-cables.webp" alt="" loading="lazy" decoding="async" />
+              </button>
+            </div>
           </figure>
+          <script>
+            (function () {
+              var main = document.querySelector(".work-photo .zoom-frame img");
+              var cap = document.getElementById("work-photo-caption");
+              document.querySelectorAll(".work-photo-thumbs button").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  document.querySelectorAll(".work-photo-thumbs button").forEach(function (b) { b.classList.remove("active"); });
+                  btn.classList.add("active");
+                  main.src = btn.dataset.src;
+                  if (btn.dataset.srcset) main.srcset = btn.dataset.srcset;
+                  else main.removeAttribute("srcset");
+                  main.alt = btn.dataset.alt;
+                  cap.innerHTML = btn.dataset.cap;
+                });
+              });
+            })();
+          </script>
         </section>
 
         <div class="gap-slot gap-slot-out"></div>
@@ -556,7 +566,6 @@
             </div>
           </article>
 
-          <div class="gap-slot"></div>
 
           <!-- Job 2 -->
           <article class="job-card">
@@ -678,7 +687,6 @@
           </div>
         </section>
 
-        <div class="gap-slot gap-slot-out"></div>
 
         <!-- =============================================== -->
         <!-- EDUCATION & OTHER -->
@@ -730,6 +738,31 @@
               title="1C специалист по технологическим вопросам крупных внедрений"
             >
               <img style="background-image: url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAsAA8BgJbACdAEVVvr2SAD+8DqU3fRg+klc/K1Uh/+dg//un/rb/OlWk2lVGFpAAA==)" class="lqip-bg" src="/about/images/1C-2.png" alt="Сертификат 1С: специалист по крупным внедрениям" loading="lazy" width="126" height="84" />
+            </a>
+          </div>
+        </section>
+
+        <!-- =============================================== -->
+        <!-- Мои полки — ссылки на живые разделы сайта          -->
+        <!-- =============================================== -->
+        <section id="shelves">
+          <h2>🗃️ Мои полки</h2>
+          <br />
+          <div class="shelf-grid">
+            <a class="shelf-card" href="/movies/">
+              <img src="/images/shelves/movies-640.webp" srcset="/images/shelves/movies-320.webp 320w, /images/shelves/movies-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница фильмов: постеры и оценки" width="640" height="320" loading="lazy" decoding="async" />
+              <b>Фильмы и сериалы</b>
+              <em>Постеры, оценки, паки франшиз и короткие отзывы</em>
+            </a>
+            <a class="shelf-card" href="/games/">
+              <img src="/images/shelves/games-640.webp" srcset="/images/shelves/games-320.webp 320w, /images/shelves/games-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница игр: обложки и список" width="640" height="320" loading="lazy" decoding="async" />
+              <b>Игры</b>
+              <em>Disco Elysium, Nancy Drew, Enderal и другие полки</em>
+            </a>
+            <a class="shelf-card" href="/projects/">
+              <img src="/images/shelves/projects-640.webp" srcset="/images/shelves/projects-320.webp 320w, /images/shelves/projects-640.webp 640w" sizes="(max-width: 800px) 90vw, 280px" alt="Страница проектов: список сервисов" width="640" height="320" loading="lazy" decoding="async" />
+              <b>Проекты</b>
+              <em>Сервисы, которые крутятся в проде дивизиона</em>
             </a>
           </div>
         </section>

@@ -3,9 +3,9 @@
    ========================================= */
 #about-intro-grid {
   display: grid;
-  grid-template-columns: 1fr 2fr; 
-  gap: var(--padding); 
-  align-items: start;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--padding);
+  align-items: stretch;
 }
 
 @media (max-width: 800px) {
@@ -759,3 +759,179 @@ img.lqip-bg {
 
 /* значок GitHub в заголовке (вместо внешнего шрифта devicon) */
 .h2-ico { vertical-align: -0.12em; }
+
+/* -------------------------------------------------------- */
+/* Мем «падажжи» в интро: квадрат на всю высоту блока        */
+/* -------------------------------------------------------- */
+
+.intro-photo-col {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.intro-photo-col .intro-padazhi {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.intro-photo-col .pz-meme {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  border: 4px solid var(--sidebar-background-color);
+  border-radius: var(--round-borders);
+  box-shadow: 6px 6px 0px var(--sidebar-text-color);
+}
+
+/* у картинки мема свои размеры — базовые стили фото колонки не нужны */
+.intro-photo-col .pz-meme img {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.intro-photo-col .pz-meme img:hover {
+  transform: none;
+}
+
+@media (max-width: 800px) {
+  .intro-photo-col .pz-meme {
+    height: auto;
+    width: min(360px, 100%);
+  }
+}
+
+/* -------------------------------------------------------- */
+/* Копирование почты                                         */
+/* -------------------------------------------------------- */
+
+.copy-mail {
+  cursor: pointer;
+  border-bottom: 1px dashed var(--link-color);
+}
+
+.copy-hint {
+  font-size: 0.78em;
+  color: var(--link-color-hover);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+
+.copy-hint.show {
+  opacity: 1;
+}
+
+/* -------------------------------------------------------- */
+/* Мини-галерея «Рабочие будни»                              */
+/* -------------------------------------------------------- */
+
+.work-photo-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.work-photo-thumbs button {
+  padding: 0;
+  border: 2px solid var(--sidebar-background-color);
+  border-radius: var(--round-borders);
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.65;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.work-photo-thumbs button:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.work-photo-thumbs button.active {
+  opacity: 1;
+  border-color: var(--link-color);
+}
+
+.work-photo-thumbs img {
+  display: block;
+  width: 110px;
+  height: 62px;
+  object-fit: cover;
+}
+
+/* -------------------------------------------------------- */
+/* «Мои полки» — ссылки на другие страницы сайта             */
+/* -------------------------------------------------------- */
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.shelf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 4px solid var(--sidebar-background-color);
+  border-radius: var(--round-borders);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 4px 4px 0 var(--sidebar-text-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shelf-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--link-color-hover);
+  text-decoration: none;
+}
+
+.shelf-card .shelf-emoji {
+  font-size: 1.6rem;
+}
+
+.shelf-card b {
+  font-family: var(--heading-font);
+}
+
+.shelf-card em {
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* полка: превью-скриншот страницы */
+.shelf-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 2px solid var(--sidebar-background-color);
+}
+
+/* квадратная версия фото-превью (мем «падажжи») */
+.pan-photo.pan-square {
+  aspect-ratio: 1 / 1;
+}
+
+.pan-photo.pan-square img {
+  image-rendering: auto;
+}
+
+@media (max-width: 800px) {
+  .pan-photo.pan-square {
+    aspect-ratio: 1 / 1;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
