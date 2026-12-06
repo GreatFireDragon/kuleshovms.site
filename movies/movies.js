@@ -416,13 +416,23 @@ window.MOVIES = [
    { id, title, img: "ytvids/<id>.webp" } (превью 640×360 в movies/img/ytvids/). */
 window.CHANNELS = [
   {
-    title: { en: "Smosh (early)", ru: "СМОШ (ранний)" },
-    url: "https://www.youtube.com/@Smosh",
-    note: { en: "the original Smosh, before the split", ru: "оригинальный СМОШ, до разделения" },
+    title: { en: "Rainbow Dash Presents", ru: "Rainbow Dash Presents" },
+    url: "https://www.youtube.com/@DawnSomewhere",
+    note: { en: "by Dawn Somewhere — where it all started", ru: "от Dawn Somewhere — с этого всё началось" },
     videos: [
-      { id: "bJXKkxE1Ri0", title: "Smosh - Food Battle 2006", img: "ytvids/bJXKkxE1Ri0.webp" },
-      { id: "YcBJuuYKo_A", title: "MOLESTER MOON", img: "ytvids/YcBJuuYKo_A.webp" },
-      { id: "lJsjJVPeEOo", title: "Smosh - The Best Car EVER", img: "ytvids/lJsjJVPeEOo.webp" }
+      { id: "UMcA6NvJXmk", title: "Rainbow Dash Presents: Bittersweet", img: "ytvids/UMcA6NvJXmk.webp" },
+      { id: "n7HrijDkfHc", title: "Rainbow Dash Presents: Captain Hook the Biker Gorilla", img: "ytvids/n7HrijDkfHc.webp" },
+      { id: "PH1U87rNR7Q", title: "Rainbow Dash Presents: My Little Dashie", img: "ytvids/PH1U87rNR7Q.webp" }
+    ],
+  },
+  {
+    title: { en: "Игрооргии / School 13", ru: "Игрооргии / School 13" },
+    url: "https://www.youtube.com/playlist?list=PLyTnph2RpprzLuU-0BujGeLIIfg9xFD5U",
+    note: { en: "D3 Media × IGM", ru: "D3 Media × IGM" },
+    videos: [
+      { id: "T_m_TB5ogxw", title: "School 13 - Игрооргии: Сезон 2 - Эпизод 3 - Outlast", img: "ytvids/T_m_TB5ogxw.webp" },
+      { id: "hmcy5U1C1Ts", title: "School 13 - Game Orgies: Episode 16 - God of War III", img: "ytvids/hmcy5U1C1Ts.webp" },
+      { id: "c8qnvOfGmYg", title: "School 13 - Игрооргии: Сезон 3 - Эпизод 4 - Fallout 4", img: "ytvids/c8qnvOfGmYg.webp" }
     ],
   },
   {
@@ -436,16 +446,6 @@ window.CHANNELS = [
     ],
   },
   {
-    title: { en: "Rainbow Dash Presents", ru: "Rainbow Dash Presents" },
-    url: "https://www.youtube.com/@DawnSomewhere",
-    note: { en: "by Dawn Somewhere", ru: "от Dawn Somewhere" },
-    videos: [
-      { id: "UMcA6NvJXmk", title: "Rainbow Dash Presents: Bittersweet", img: "ytvids/UMcA6NvJXmk.webp" },
-      { id: "n7HrijDkfHc", title: "Rainbow Dash Presents: Captain Hook the Biker Gorilla", img: "ytvids/n7HrijDkfHc.webp" },
-      { id: "PH1U87rNR7Q", title: "Rainbow Dash Presents: My Little Dashie", img: "ytvids/PH1U87rNR7Q.webp" }
-    ],
-  },
-  {
     title: { en: "Joel Haver", ru: "Joel Haver" },
     url: "https://www.youtube.com/@Joel-Haver",
     note: { en: "rotoscope films & animations", ru: "ротоскоп-фильмы и анимации" },
@@ -456,13 +456,13 @@ window.CHANNELS = [
     ],
   },
   {
-    title: { en: "Игрооргии / School 13", ru: "Игрооргии / School 13" },
-    url: "https://www.youtube.com/playlist?list=PLyTnph2RpprzLuU-0BujGeLIIfg9xFD5U",
-    note: { en: "D3 Media × IGM", ru: "D3 Media × IGM" },
+    title: { en: "Smosh (early)", ru: "СМОШ (ранний)" },
+    url: "https://www.youtube.com/@Smosh",
+    note: { en: "the original Smosh, before the split", ru: "оригинальный СМОШ, до разделения" },
     videos: [
-      { id: "T_m_TB5ogxw", title: "School 13 - Игрооргии: Сезон 2 - Эпизод 3 - Outlast", img: "ytvids/T_m_TB5ogxw.webp" },
-      { id: "hmcy5U1C1Ts", title: "School 13 - Game Orgies: Episode 16 - God of War III", img: "ytvids/hmcy5U1C1Ts.webp" },
-      { id: "c8qnvOfGmYg", title: "School 13 - Игрооргии: Сезон 3 - Эпизод 4 - Fallout 4", img: "ytvids/c8qnvOfGmYg.webp" }
+      { id: "bJXKkxE1Ri0", title: "Smosh - Food Battle 2006", img: "ytvids/bJXKkxE1Ri0.webp" },
+      { id: "YcBJuuYKo_A", title: "MOLESTER MOON", img: "ytvids/YcBJuuYKo_A.webp" },
+      { id: "lJsjJVPeEOo", title: "Smosh - The Best Car EVER", img: "ytvids/lJsjJVPeEOo.webp" }
     ],
   },
 ];
