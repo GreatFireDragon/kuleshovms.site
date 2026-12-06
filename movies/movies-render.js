@@ -272,11 +272,11 @@
           '<span class="pack-count">×' + list.length + "</span>" +
           (y ? '<span class="movie-badge">' + y + "</span>" : "") +
           tags(p, t) +
-          qualityBadge(p, t) +
         "</button>" +
         '<div class="movie-caption">' +
           '<h3 class="movie-title">' + title + "</h3>" +
-          '<div class="movie-caption-row"><span class="pack-hint">' + esc(t.packHint) + "</span></div>" +
+          '<div class="movie-caption-row">' + qualityBadge(p, t) +
+            '<span class="pack-hint">' + esc(t.packHint) + "</span></div>" +
         "</div>" +
         (r ? '<p class="movie-review">' + esc(r) + "</p>" : "") +
         '<div class="pack-panel" role="region" aria-label="' + title + '">' +

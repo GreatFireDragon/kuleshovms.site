@@ -459,8 +459,8 @@
 .pack-count {
   position: absolute;
   z-index: 4;
-  left: 6px;
-  bottom: 6px;
+  right: 6px;
+  top: 32px;
   padding: 2px 8px;
   border: 2px solid #17110a;
   border-radius: 4px;

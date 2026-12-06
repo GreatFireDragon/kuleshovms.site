@@ -21,6 +21,64 @@
    После правки поднять ?v= у movies.js в movies/index.html. */
 window.MOVIES = [
   {
+    pack: "austin-powers",
+    title: { en: "Austin Powers Pack", ru: "Пак «Остин Пауэрс»" },
+    quality: "cool",
+    review: { en: "Yeah, baby! Mike Myers' spy spoofs.", ru: "Йеа, бэйби! Шпионские пародии Майка Майерса." },
+    movies: [
+      {
+        imdb: "tt0118655",
+        title: { en: "Austin Powers: International Man of Mystery", ru: "Остин Пауэрс: Международный человек-загадка" },
+        year: 1997,
+        genres: ["Adventure", "Comedy"],
+        quality: "cool",
+      },
+      {
+        imdb: "tt0145660",
+        title: { en: "Austin Powers: The Spy Who Shagged Me", ru: "Остин Пауэрс: Шпион, который меня соблазнил" },
+        year: 1999,
+        genres: ["Adventure", "Comedy"],
+        quality: "cool",
+      },
+      {
+        imdb: "tt0295178",
+        title: { en: "Austin Powers: Goldmember", ru: "Остин Пауэрс: Голдмембер" },
+        year: 2002,
+        genres: ["Action", "Adventure", "Comedy"],
+        quality: "cool",
+      },
+    ],
+  },
+  {
+    pack: "naked-gun",
+    title: { en: "The Naked Gun Pack", ru: "Пак «Голый пистолет»" },
+    quality: "cool",
+    review: { en: "Leslie Nielsen, the king of deadpan. Don't call me Shirley.", ru: "Лесли Нильсен — король каменного лица. Не называй меня Ширли." },
+    movies: [
+      {
+        imdb: "tt0095705",
+        title: { en: "The Naked Gun: From the Files of Police Squad!", ru: "Голый пистолет" },
+        year: 1988,
+        genres: ["Comedy", "Crime"],
+        quality: "cool",
+      },
+      {
+        imdb: "tt0102510",
+        title: { en: "The Naked Gun 2½: The Smell of Fear", ru: "Голый пистолет 2½: Запах страха" },
+        year: 1991,
+        genres: ["Action", "Comedy", "Crime"],
+        quality: "cool",
+      },
+      {
+        imdb: "tt0110623",
+        title: { en: "Naked Gun 33⅓: The Final Insult", ru: "Голый пистолет 33⅓: Последний выстрел" },
+        year: 1994,
+        genres: ["Action", "Comedy", "Crime"],
+        quality: "cool",
+      },
+    ],
+  },
+  {
     imdb: "tt0119472",
     title: { en: "Knockin' on Heaven's Door", ru: "Достучаться до небес" },
     year: 1997,
