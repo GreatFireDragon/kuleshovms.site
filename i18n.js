@@ -21,7 +21,7 @@
       "sb.games": "Games",
       "sb.fun": "Fun",
       "sb.contact": "Contact",
-      "sb.tg": "Message me on TG",
+      "sb.tg": "Telegram ↗",
       "sb.sudoku": "Can you solve this sudoku?",
       "md.sdk.open": "solve it on sudokupad ↗",
       "md.close": "close",
@@ -41,6 +41,7 @@
 
     /* главная */
     "/": {
+      "doc.title": "Mikhail Kuleshov — system administrator",
       "h.sub": "System administrator / IT specialist",
       "h.loc": "Location:",
       "h.city": "Moscow, Perovo metro",
@@ -111,6 +112,7 @@
 
     /* /projects/ */
     "projects": {
+      "doc.title": "Projects — Mikhail Kuleshov",
       "pj.h": "🛠️ Kickass services we vibe-coded",
       "pj.lead": "All of this runs in production in the Central division of DNS. The era of basement programmers is over — the era of basement vibe-coders has begun. Not all of it was me alone, but not without me either. The services are kickass. Shame management didn't pay a single ruble of bonus.",
       "pj.back": "← back to résumé",
@@ -157,6 +159,7 @@
 
     /* /fun/ */
     "fun": {
+      "doc.title": "Fun & games — Mikhail Kuleshov",
       "fn.h": "🎪 Fun & games",
       "fn.p": "All the interactive widgets from the main page moved here — poke it, break it, fix it back. Snake, CRT panel, LEDs, Clippy and all the rest.",
       "fn.back": "← back to résumé"
@@ -192,6 +195,10 @@
       });
     });
     document.documentElement.lang = lang === "en" ? "en" : "ru";
+    if (d["doc.title"]) {
+      if (!document._titleRu) document._titleRu = document.title;
+      document.title = lang === "en" ? d["doc.title"] : document._titleRu;
+    }
     document.querySelectorAll(".site-lang-switch button, .lang-switch button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
     });
