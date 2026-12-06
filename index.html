@@ -3,12 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Meta -->
-    <title>Кулешов Михаил</title>
-    <meta content="Кулешов Михаил — системный администратор, IT-специалист. Резюме." name="description" />
+    <title>Кулешов Михаил — системный администратор</title>
+    <meta content="Резюме Михаила Кулешова: системный администратор и IT-специалист, собственные сервисы для IT-инфраструктуры дивизиона." name="description" />
     <link
       rel="canonical"
       href="https://kuleshovms.site/"
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kuleshovms.site/" />
+    <meta property="og:title" content="Кулешов Михаил — системный администратор" />
+    <meta property="og:description" content="Резюме Михаила Кулешова: системный администратор и IT-специалист, собственные сервисы для IT-инфраструктуры дивизиона." />
+    <meta property="og:image" content="https://kuleshovms.site/images/og.png" />
+    <meta name="twitter:card" content="summary" />
 
     <!-- Attributes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,7 +40,7 @@
     />
     <link
       rel="preload"
-      href="/Layout/sidebar.html?v=25"
+      href="/Layout/sidebar.html?v=26"
       as="fetch"
       crossorigin="anonymous"
       fetchpriority="high"
@@ -47,7 +53,7 @@
     <script src="/cctv.js?v=4" defer></script>
     <script src="/gaps-core.js?v=2" defer></script>
     <link href="/crt.css?v=3" rel="stylesheet" />
-    <script src="/layout.js?v=29" defer fetchpriority="high"></script>
+    <script src="/layout.js?v=30" defer fetchpriority="high"></script>
 
     <!-- Additional files: -->
     <link href="/about/index.css?v=25" rel="stylesheet" />
@@ -70,113 +76,6 @@
         <!-- =============================================== -->
         <!-- MAIN CONTENT -->
         <!-- =============================================== -->
-
-        <!-- =============================================== -->
-        <!-- ПЛАШКА "РАБОТУ НЕ ИЩУ" -->
-        <!-- Показывается один раз: после показа в localStorage -->
-        <!-- ставится отметка, и больше плашка не появляется. -->
-        <!-- =============================================== -->
-        <style>
-          #job-status-overlay {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.6);
-            z-index: 99999;
-            display: none; /* по умолчанию скрыта, показывает скрипт */
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-            backdrop-filter: blur(4px);
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-          }
-
-          #job-status-overlay.is-visible {
-            display: flex;
-          }
-
-          .job-status-card {
-            background: #fff8d6;
-            color: #4a3f10;
-            padding: 32px;
-            border-radius: 16px;
-            text-align: center;
-            max-width: 440px;
-            width: 100%;
-            border: 2px solid #f2c94c;
-            box-shadow: 0 0 24px rgba(242, 201, 76, 0.35);
-            font-family: system-ui, -apple-system, sans-serif;
-          }
-
-          .job-status-card h2 {
-            color: #8a6d00;
-            margin: 0 0 12px;
-            font-size: 1.8rem;
-          }
-
-          .job-status-card p {
-            font-size: 1.1rem;
-            line-height: 1.5;
-            margin: 0;
-          }
-
-          .job-status-emoji {
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 8px;
-          }
-
-          .job-status-hint {
-            margin-top: 24px;
-            font-size: 0.85rem;
-            color: #8a7a3a;
-            border-top: 1px solid #f2e2a0;
-            padding-top: 12px;
-          }
-        </style>
-
-        <div id="job-status-overlay" role="dialog" aria-label="Статус поиска работы">
-          <div class="job-status-card">
-            <span class="job-status-emoji">😌</span>
-            <h2>Сейчас работу не ищу</h2>
-            <p>
-              У меня всё хорошо, я работаю.<br />
-              А резюме пусть полежит здесь.
-            </p>
-
-            <div class="job-status-hint">
-              (Нажмите в любом месте, чтобы закрыть)
-            </div>
-          </div>
-        </div>
-
-        <script>
-          (function () {
-            var KEY = "jobStatusNoticeSeen";
-            var overlay = document.getElementById("job-status-overlay");
-            var seen = false;
-            try {
-              seen = localStorage.getItem(KEY) === "1";
-            } catch (e) {}
-            if (seen) return;
-
-            overlay.classList.add("is-visible");
-            try {
-              localStorage.setItem(KEY, "1");
-            } catch (e) {}
-
-            function close() {
-              overlay.style.opacity = "0";
-              setTimeout(function () {
-                overlay.classList.remove("is-visible");
-              }, 300);
-            }
-            overlay.addEventListener("click", close);
-            document.addEventListener("keydown", function (e) {
-              if (e.key === "Escape") close();
-            });
-          })();
-        </script>
 
         <!-- =============================================== -->
         <!-- INTRO & CONTACTS -->
